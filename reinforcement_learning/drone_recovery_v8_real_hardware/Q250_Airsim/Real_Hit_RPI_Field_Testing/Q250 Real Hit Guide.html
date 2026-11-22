@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Q250 Real Hit Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+:root{
+  --bg:#f6f4ee; --card:#ffffff; --fg:#1d2623; --muted:#5b6762; --line:#dcd8cb;
+  --accent:#0b6e6e; --accent-soft:#d9eeec; --warn:#a85a00; --warn-soft:#fbead2;
+  --bad:#b3261e; --bad-soft:#f9dedb; --good:#1f7a3d; --good-soft:#dcf0e2;
+  --code-bg:#17201e; --code-fg:#e4efe9;
+  --c-hit:#c2410c; --c-ppo:#6d3fc4; --c-brake:#b7791f; --c-ret:#0b6e6e;
+  --s-fg:#2f6fb5; --s-as:#d9770a; --grid:#e6e2d6;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121816; --card:#1b2421; --fg:#e6eee9; --muted:#9db0a8; --line:#2f3d38;
+  --accent:#55c4bd; --accent-soft:#17403d; --warn:#f0b35a; --warn-soft:#3b2d14;
+  --bad:#ff8a80; --bad-soft:#40201d; --good:#6fd08e; --good-soft:#16361f;
+  --code-bg:#0b100f; --code-fg:#e4efe9;
+  --c-hit:#ff9a62; --c-ppo:#b79bff; --c-brake:#f0c05a; --c-ret:#55c4bd;
+  --s-fg:#78aef0; --s-as:#f5a53d; --grid:#2a3632; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121816; --card:#1b2421; --fg:#e6eee9; --muted:#9db0a8; --line:#2f3d38;
+  --accent:#55c4bd; --accent-soft:#17403d; --warn:#f0b35a; --warn-soft:#3b2d14;
+  --bad:#ff8a80; --bad-soft:#40201d; --good:#6fd08e; --good-soft:#16361f;
+  --code-bg:#0b100f; --code-fg:#e4efe9;
+  --c-hit:#ff9a62; --c-ppo:#b79bff; --c-brake:#f0c05a; --c-ret:#55c4bd;
+  --s-fg:#78aef0; --s-as:#f5a53d; --grid:#2a3632; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,sans-serif;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:880px;margin:0 auto}
+h1,h2,h3,h4{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,6vw,3rem);letter-spacing:-.02em}
+h2{font-size:1.65rem;margin-top:0;letter-spacing:-.01em}
+h3{font-size:1.2rem;margin:28px 0 8px}
+h4{font-size:1rem;margin:18px 0 6px}
+p{margin:.6em 0;max-width:68ch}
+a{color:var(--accent)}
+code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
+code{font-size:.88em;background:var(--accent-soft);padding:.08em .35em;border-radius:4px;word-break:break-word}
+header.hero{padding:48px 0 20px}
+.eyebrow{font:600 .75rem/1 "Space Grotesk",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.lede{font-size:1.15rem;color:var(--muted);max-width:60ch;margin-top:12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:26px 0 6px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.tile b{display:block;font:700 1.9rem/1.1 "Space Grotesk",sans-serif;color:var(--accent)}
+.tile span{font-size:.85rem;color:var(--muted)}
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);
+  margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:8px max(16px,env(safe-area-inset-left,0px));overflow-x:auto;white-space:nowrap}
+nav.toc a{display:inline-block;text-decoration:none;font-size:.85rem;padding:6px 12px;margin-right:6px;border-radius:99px;border:1px solid var(--line);color:var(--fg);background:var(--card)}
+nav.toc a:hover{border-color:var(--accent);color:var(--accent)}
+section{padding-top:20px;scroll-margin-top:64px}
+.step,h3,[id]{scroll-margin-top:76px}
+section>h2{display:flex;gap:12px;align-items:baseline}
+section>h2 .num{font:600 .9rem "Space Grotesk";color:#fff;background:var(--accent);border-radius:6px;padding:3px 9px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) section>h2 .num{color:#0b100f}}
+:root[data-theme="dark"] section>h2 .num{color:#0b100f}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:16px 0}
+.analogy{border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0}
+.analogy b.t{display:block;font:600 .75rem "Space Grotesk";letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:3px}
+.warn{border-left:4px solid var(--warn);background:var(--warn-soft);border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0}
+.warn b.t{display:block;font:600 .75rem "Space Grotesk";letter-spacing:.1em;text-transform:uppercase;color:var(--warn);margin-bottom:3px}
+.bad{border-left:4px solid var(--bad);background:var(--bad-soft);border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0}
+.bad b.t{display:block;font:600 .75rem "Space Grotesk";letter-spacing:.1em;text-transform:uppercase;color:var(--bad);margin-bottom:3px}
+.step{border:1px solid var(--line);background:var(--card);border-radius:14px;margin:18px 0;overflow:hidden}
+.step>.sh{display:flex;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--accent-soft)}
+.step>.sh .id{font:700 .85rem "Space Grotesk";background:var(--accent);color:#fff;border-radius:6px;padding:3px 9px;flex:none}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .step>.sh .id{color:#0b100f}}
+:root[data-theme="dark"] .step>.sh .id{color:#0b100f}
+.step>.sh h4{margin:0;font-size:1.05rem}
+.step>.sb{padding:6px 18px 16px}
+.where{font-size:.8rem;color:var(--muted);margin:10px 0 0}
+.where b{color:var(--fg)}
+.codewrap{position:relative;margin:8px 0}
+pre{background:var(--code-bg);color:var(--code-fg);border-radius:10px;padding:12px 70px 12px 14px;overflow-x:auto;font-size:.82rem;line-height:1.5;margin:0;white-space:pre}
+.cp{position:absolute;top:8px;right:8px;font:500 .72rem Inter;background:#2c3b36;color:#e4efe9;border:0;border-radius:6px;padding:4px 10px;cursor:pointer}
+.cp:hover{background:#3b5049}
+.cp.ok{background:#1f7a3d}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin:14px 0}
+summary{cursor:pointer;font-weight:600}
+.tw{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{padding:8px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font:600 .72rem "Space Grotesk";letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--bg);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.ok{color:var(--good);font-weight:600}.no{color:var(--bad);font-weight:600}.mid{color:var(--warn);font-weight:600}
+.dt td:first-child{white-space:nowrap}
+.fig{margin:18px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;overflow-x:auto}
+.fig svg{display:block;width:100%;height:auto;min-width:560px}
+.fig.narrow svg{min-width:0}
+.fig figcaption{font-size:.82rem;color:var(--muted);margin-top:8px;max-width:70ch}
+svg text{font-family:Inter,sans-serif;fill:var(--fg)}
+svg .m{fill:var(--muted)}
+svg .box{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+svg .acc{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+svg .ln{stroke:var(--muted);stroke-width:1.5;fill:none}
+svg .grid{stroke:var(--grid);stroke-width:1}
+.pill{display:inline-block;font:600 .72rem "Space Grotesk";padding:2px 9px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.grid2>*{min-width:0}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.calc label{font-size:.75rem;color:var(--muted);display:block}
+.calc input{width:100%;font:500 1rem "JetBrains Mono",monospace;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+/* bar charts */
+.bc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:14px 0}
+.bc h4{margin:0 0 8px}
+.bc .r{display:grid;grid-template-columns:92px minmax(0,1fr);gap:8px;align-items:center;padding:5px 0;border-top:1px solid var(--line)}
+.bc .r:first-of-type{border-top:0}
+.bc .l{font-size:.82rem}
+.bc .bar{display:flex;align-items:center;gap:6px;margin:2px 0}
+.bc .bar i{display:block;height:13px;border-radius:3px;min-width:2px}
+.bc .bar span{font-size:.75rem;color:var(--muted);white-space:nowrap}
+.bc .as i{background:var(--s-as)}.bc .fg i{background:var(--s-fg)}
+/* book layout */
+.book{display:grid;grid-template-columns:270px minmax(0,880px);gap:40px;justify-content:center;max-width:1240px;margin:0 auto}
+#toc{position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;padding:28px 6px 28px 0;font-size:.9rem}
+#toc .tt{font:700 1.05rem "Space Grotesk",sans-serif;margin:0 0 4px}
+#toc .st{font-size:.78rem;color:var(--muted);margin-bottom:14px}
+#toc a{display:flex;gap:10px;align-items:baseline;text-decoration:none;color:var(--fg);padding:6px 10px;border-radius:8px;line-height:1.35}
+#toc a:hover{background:var(--accent-soft)}
+#toc a.ch b{font:600 .75rem "Space Grotesk";color:var(--muted);min-width:1.4em}
+#toc a.ch.cur{background:var(--accent-soft);color:var(--accent);font-weight:600}
+#toc a.ch.cur b{color:var(--accent)}
+#toc .subs{margin:2px 0 8px 22px;border-left:2px solid var(--line);padding-left:6px}
+#toc .subs a{font-size:.8rem;color:var(--muted);padding:4px 8px}
+#toc .subs a.on{color:var(--accent);font-weight:600}
+#toc .subs a i{font:600 .7rem "Space Grotesk";font-style:normal;color:var(--accent);min-width:2em}
+#bar{display:none}
+#scrim{display:none}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:48px 0 8px;padding-top:20px;border-top:1px solid var(--line)}
+.pn a{display:block;text-decoration:none;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;min-width:0}
+.pn a:hover{border-color:var(--accent)}
+.pn a small{display:block;font:600 .7rem "Space Grotesk";letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.pn a b{font:600 1rem "Space Grotesk";color:var(--accent)}
+.pn a.nx{text-align:right;grid-column:2}
+.pn a.pv{grid-column:1}
+#coverToc{margin:30px 0 0}
+#coverToc h3{margin:0 0 12px}
+.ctoc{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.ctoc a{display:flex;gap:12px;text-decoration:none;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}
+.ctoc a:hover{border-color:var(--accent)}
+.ctoc a b.n{font:700 1.4rem "Space Grotesk";color:var(--accent);min-width:1.6em}
+.ctoc a span{display:block;font-size:.82rem;color:var(--muted)}
+.ctoc a strong{display:block}
+.start{display:inline-block;margin-top:18px;background:var(--accent);color:#fff;text-decoration:none;font:600 .95rem "Space Grotesk";padding:10px 20px;border-radius:10px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .start{color:#0b100f}}
+:root[data-theme="dark"] .start{color:#0b100f}
+@media (max-width:980px){
+  .book{display:block}
+  #bar{display:flex;gap:10px;align-items:center;position:sticky;top:env(safe-area-inset-top,0px);z-index:8;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 0;margin-bottom:6px}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+  #bar button{font:600 .85rem Inter;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;padding:6px 12px;cursor:pointer;flex:none}
+  #barTitle{font-size:.85rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #toc{position:fixed;z-index:20;top:0;left:0;height:100vh;height:100dvh;width:min(330px,86vw);background:var(--card);border-right:1px solid var(--line);padding:calc(20px + env(safe-area-inset-top,0px)) 12px 24px max(16px,env(safe-area-inset-left,0px));transform:translateX(-105%);transition:transform .22s}
+  body.open #toc{transform:none}
+  body.open #scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:15}
+}
+@media (prefers-reduced-motion: reduce){#toc{transition:none}}
+/* animation */
+.anim{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:18px 0}
+.anim .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.anim select,.anim button{font:500 .85rem Inter;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);padding:6px 12px;cursor:pointer}
+.anim button.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .anim button.pri{color:#0b100f}}
+:root[data-theme="dark"] .anim button.pri{color:#0b100f}
+.anim input[type=range]{flex:1;min-width:140px;accent-color:var(--accent)}
+.cv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.cv .wide{grid-column:1/-1}
+.cv canvas{width:100%;display:block;background:var(--bg);border:1px solid var(--line);border-radius:10px}
+.phase{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;font-size:.85rem}
+.phase span{padding:3px 10px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+.phase span.on{color:#fff;border-color:transparent}
+.phase span.on.p0{background:var(--c-hit)}.phase span.on.p1{background:var(--c-ppo)}.phase span.on.p2{background:var(--c-brake)}.phase span.on.p3{background:var(--c-ret)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .phase span.on{color:#0b100f}}
+:root[data-theme="dark"] .phase span.on{color:#0b100f}
+.say{font-size:.92rem;margin:8px 0 0;min-height:2.8em}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);margin:6px 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.cheat pre{padding-right:70px}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+@media (max-width:520px){h2{font-size:1.4rem}.step>.sb{padding:4px 12px 14px}.card{padding:14px}}
+/* replay v2 */
+:root{--ground:#cfc6b2}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ground:#4a4234}}
+:root[data-theme="dark"]{--ground:#4a4234}
+.rp{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:16px 0}
+.rp .tabs{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px 10px;align-items:center;margin-bottom:12px}
+.rp .tabs .lab{font:600 .68rem "Space Grotesk",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:right}
+.rp .seg{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.rp button,.rp select{font:500 .82rem Inter,sans-serif;padding:6px 11px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+.rp button:hover{border-color:var(--accent)}
+.rp button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.rp button:focus-visible,.rp select:focus-visible,.rp input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.rp button .dot,#rpOutcome .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:6px;vertical-align:middle}
+.rp .play{font-weight:600;background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.rp .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.rp .ctl input[type=range]{flex:1;min-width:140px;accent-color:var(--accent)}
+.rp .summary{font-size:.85rem;margin:0 0 10px;padding:9px 12px;border-radius:8px;background:var(--bg);border-left:3px solid var(--line);max-width:none}
+.rp .summary.good{border-left-color:var(--good)}.rp .summary.bad{border-left-color:var(--bad)}.rp .summary.warn{border-left-color:var(--warn)}
+.rp .views{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,240px);gap:10px;align-items:start}
+.rp .vlab{font:600 .66rem "Space Grotesk",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 5px}
+.rp canvas{display:block;width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px}
+.rp .legend{margin:10px 0 0}
+.rp .gauges{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}
+.rp .g{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px 10px;min-width:0}
+.rp .g .k{font:600 .6rem "Space Grotesk",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rp .g .v{font:600 1.05rem "JetBrains Mono",monospace;font-variant-numeric:tabular-nums;line-height:1.35}
+.rp .g.hot .v{color:var(--bad)}.rp .g.ok .v{color:var(--good)}.rp .g.mid .v{color:var(--warn)}
+.rp .pills{margin-top:10px;font:500 .78rem "JetBrains Mono",monospace;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.rp .pills b{padding:2px 8px;border-radius:5px;font-weight:600;color:var(--fg);border:1px solid var(--line)}
+.rp .pills b.k-hit{background:var(--bad-soft);color:var(--bad);border-color:transparent}
+.rp .pills b.k-ppo{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+.rp .pills b.k-brake{background:var(--good-soft);color:var(--good);border-color:transparent}
+.rp .pills b.k-return{background:var(--accent-soft);color:var(--s-fg);border-color:transparent}
+.rp .pills b.k-rescue{background:var(--c-ppo);color:#fff;border-color:transparent}
+.rp .notes{margin-top:12px;display:grid;gap:8px}
+.rp .note{padding:9px 12px;border-radius:9px;font-size:.88rem;border-left:3px solid var(--line);background:var(--bg)}
+.rp .note.good{border-left-color:var(--good)}.rp .note.bad{border-left-color:var(--bad)}.rp .note.warn{border-left-color:var(--warn)}
+.rp .note>b:first-child{font:600 .68rem "Space Grotesk",sans-serif;letter-spacing:.08em;display:block;margin-bottom:2px}
+.rp .note.good>b:first-child{color:var(--good)}.rp .note.bad>b:first-child{color:var(--bad)}.rp .note.warn>b:first-child{color:var(--warn)}
+.rp .note p{margin:0;max-width:none}
+#rpOutcome button{font:500 .78rem Inter,sans-serif;padding:3px 7px;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer;margin:3px 3px 0 0}
+#rpOutcome button:hover{border-color:var(--accent)}
+#rpOutcome td{min-width:130px}
+#rpOutcome .sm{font-size:.75rem;color:var(--muted)}
+.rpscroll{max-height:460px;overflow:auto}
+.rpscroll thead th{position:sticky;top:0;z-index:1}
+#rpTable tr.cut td,#rpTable tr.cut td button{color:var(--muted)}
+#rpTable button{font:500 .78rem Inter,sans-serif;padding:2px 8px;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+@media(max-width:680px){.rp .views{grid-template-columns:1fr}.rp .gauges{grid-template-columns:repeat(3,minmax(0,1fr))}.rp .tabs{grid-template-columns:1fr}.rp .tabs .lab{text-align:left}}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .rp button[aria-pressed="true"],:root:not([data-theme="light"]) .rp .pills b.k-rescue{color:#0b100f}}
+:root[data-theme="dark"] .rp button[aria-pressed="true"],:root[data-theme="dark"] .rp .pills b.k-rescue{color:#0b100f}
+#rpTable td{white-space:nowrap}
+.grid2.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:680px){.grid2.pair{grid-template-columns:1fr}}
+
+
+.fig{margin:18px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 10px 4px;overflow-x:auto}
+.fig svg{width:100%;min-width:560px;height:auto;display:block}
+.fig figcaption{font-size:.8rem;color:var(--muted);padding:6px 8px 8px}
+.fig text{font:500 13px Inter,sans-serif;fill:var(--fg);text-anchor:middle}
+.fig text.h{font:700 15px "Space Grotesk",sans-serif}
+.fig text.m{fill:var(--muted);font-size:12px}
+.fig text.lab{fill:var(--accent);font-size:12px;font-weight:600}
+.fig .bx rect{fill:var(--bg);stroke:var(--line);stroke-width:1.5}
+.fig .bx.hl rect{fill:var(--accent-soft);stroke:var(--accent)}
+.fig .ln line{stroke:var(--muted);stroke-width:2}
+.fig .fa{fill:var(--muted)}
+.fig line.br{stroke:var(--line);stroke-width:4;stroke-linecap:round}.fig line.br.hl{stroke:var(--accent)}
+.fig .pad rect{fill:var(--card);stroke:var(--fg);stroke-width:1}.fig .pad text{font-size:11px}
+.fig .w path{fill:none;stroke-width:3}
+.fig .w.tx path{stroke:var(--c-hit)}.fig .w.rx path{stroke:var(--s-fg)}.fig .w.gnd path{stroke:var(--muted)}
+.fig .w.pwr path{stroke:var(--bad)}.fig .w.bat path{stroke:var(--bad);stroke-dasharray:5 4}
+.fig .stick circle{fill:var(--card);stroke:var(--line);stroke-width:2}
+.fig .btn rect{stroke-width:1.5}.fig .btn text{font-size:12px;font-weight:600}
+.fig .btn.hit rect{fill:var(--warn-soft);stroke:var(--c-hit)}.fig .btn.lvl rect{fill:var(--accent-soft);stroke:var(--accent)}
+.fig .ph rect{stroke-width:1.5}
+.fig .ph.you rect{fill:var(--card);stroke:var(--line)}.fig .ph.hit rect{fill:var(--warn-soft);stroke:var(--c-hit)}
+.fig .ph.ppo rect{fill:var(--card);stroke:var(--c-ppo)}.fig .ph.brk rect{fill:var(--card);stroke:var(--c-brake)}
+.fig .ph.ret rect{fill:var(--accent-soft);stroke:var(--c-ret)}
+pre.outp{background:var(--bg);color:var(--fg);border:1px dashed var(--line);padding:10px 14px;font-size:.78rem;margin:8px 0}
+.chk{list-style:none;padding:0;margin:10px 0}.chk li{padding:6px 0 6px 30px;position:relative;border-bottom:1px solid var(--line)}
+.chk li:before{content:"";position:absolute;left:4px;top:10px;width:14px;height:14px;border:2px solid var(--accent);border-radius:4px}
+.tag{display:inline-block;font:600 .7rem "Space Grotesk";letter-spacing:.06em;text-transform:uppercase;border-radius:5px;padding:2px 7px;margin-right:6px;vertical-align:1px}
+.tag.once{background:var(--accent-soft);color:var(--accent)}.tag.chk2{background:var(--good-soft);color:var(--good)}.tag.day{background:var(--warn-soft);color:var(--warn)}
+</style>
+</head><body>
+<div id="scrim"></div>
+<div class="book">
+<aside id="toc" aria-label="Contents"></aside>
+<main class="wrap" id="main">
+<div id="bar"><button id="menuBtn" aria-label="Open contents">&#9776; Contents</button><span id="barTitle"></span></div>
+<section id="cover"><header class="hero">
+<div class="eyebrow">Real drone &middot; in-flight hit test &middot; hit_real.py version e (18 Nov 2026)</div>
+<h1>Hitting the real Q250 in the air</h1>
+<p class="lede">Every step from your PC to the field and back: what to copy, where to type it, what you should see, and what to do if you don't. For the 5-inch Q250 (Matek F405-HDTE, ArduCopter 4.6.0-dev 1e001fa0), the Pi Zero 2 W running <code>round1_final</code>, and your Jumper Bumblebee.</p>
+<div class="tiles">
+<div class="tile"><b>10 m</b><span>hover height for a hit (the script refuses below 8 m)</span></div>
+<div class="tile"><b>2 buttons</b><span>per hit: right = level, then left = hit type</span></div>
+<div class="tile"><b>CH8</b><span>your brake: flick it and the drone is yours at once</span></div>
+<div class="tile"><b>0</b><span>laptop in the field: the Pi starts the script by itself</span></div>
+</div></header><figure class="fig"><svg viewBox="0 0 860 210" role="img" aria-label="The whole job in five stages">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fa"/></marker></defs>
+<g class="bx"><rect x="10" y="30" width="150" height="120" rx="12"/><text x="85" y="60" class="h">1 · PC</text><text x="85" y="88">copy 4 scripts</text><text x="85" y="108">(+ the .onnx)</text><text x="85" y="134" class="m">chapter 2</text></g>
+<g class="bx"><rect x="185" y="30" width="150" height="120" rx="12"/><text x="260" y="60" class="h">2 · Pi</text><text x="260" y="88">serial, packages,</text><text x="260" y="108">hit.service</text><text x="260" y="134" class="m">chapter 3</text></g>
+<g class="bx"><rect x="360" y="30" width="150" height="120" rx="12"/><text x="435" y="60" class="h">3 · FC</text><text x="435" y="88">Mission Planner</text><text x="435" y="108">settings + buttons</text><text x="435" y="134" class="m">chapter 4</text></g>
+<g class="bx"><rect x="535" y="30" width="150" height="120" rx="12"/><text x="610" y="60" class="h">4 · Bench</text><text x="610" y="88">props OFF</text><text x="610" y="108">--check, safety checks</text><text x="610" y="134" class="m">chapters 5–6</text></g>
+<g class="bx hl"><rect x="710" y="30" width="140" height="120" rx="12"/><text x="780" y="60" class="h">5 · Field</text><text x="780" y="88">hover 10 m,</text><text x="780" y="108">press, watch</text><text x="780" y="134" class="m">chapters 7–10</text></g>
+<g class="ln"><line x1="160" y1="90" x2="183" y2="90" marker-end="url(#ar)"/><line x1="335" y1="90" x2="358" y2="90" marker-end="url(#ar)"/><line x1="510" y1="90" x2="533" y2="90" marker-end="url(#ar)"/><line x1="685" y1="90" x2="708" y2="90" marker-end="url(#ar)"/></g>
+<text x="270" y="185" class="m">once (at home, about 1 hour)</text><text x="780" y="185" class="m">every field day</text>
+<line x1="10" y1="168" x2="685" y2="168" class="br"/><line x1="710" y1="168" x2="850" y2="168" class="br hl"/>
+</svg><figcaption>Stages 1–4 are done once at home. If you already did one on the throw days (8–15 Nov) or on 18 Nov, its step says "check" and takes a minute.</figcaption></figure>
+<div class="analogy"><b class="t">Analogy: the driving-school car</b>You drive (take off, climb, hover). The Pi is the instructor with a second set of pedals: it only grabs the car when you press the button, does the emergency manoeuvre, drives back to where it started, and hands the wheel back. You can take the wheel back at any moment by flicking CH8.</div>
+<div class="warn"><b class="t">Which companion computer</b>This guide is for the <b>Raspberry Pi Zero 2 W</b> running <code>hit_real.py</code>, the setup your scripts and your 18 Nov Hit Real Guide use. On 19 Nov you mentioned putting the hit program on an ESP32; if that is the one you will fly, tell me first, because chapters 2, 3 and 5 are different for it (chapters 4 and 6–9 stay the same).</div>
+<div id="coverToc"></div></section>
+<section id="c1"><h2><span class="num">1</span>What you need</h2>
+<p>Check this list before you start. Everything here was built or set up on the throw days; nothing new to buy.</p>
+<h3>Hardware</h3><div class="tw"><table class="dt"><thead><tr><th>Item</th><th>Yours</th><th>Check</th></tr></thead><tbody><tr><td>Drone</td><td>Q250, Matek F405-HDTE, JHEMCU 45A 4-in-1, YSIDO 5045 3-blade props</td><td>props tight, no damage left from 14 Nov</td></tr><tr><td>Companion</td><td>Raspberry Pi Zero 2 W (64-bit, Debian 12, Python 3.11), on a 5 V 3 A BEC</td><td>boots, Wi-Fi to your laptop at home</td></tr><tr><td>GPS</td><td>Radiolink SE100 (u-blox M8)</td><td>10+ satellites outdoors</td></tr><tr><td>Radio</td><td>Jumper Bumblebee, ELRS</td><td>CH6–CH9 and CH11–CH16, see Radio channels below</td></tr><tr><td>Batteries</td><td>4S 1500 mAh</td><td>full (16.8 V)</td></tr><tr><td>Laptop</td><td>ASUS ROG Zephyrus G14 with Mission Planner + PowerShell</td><td>at home only</td></tr></tbody></table></div>
+<h3>Files</h3><div class="tw"><table class="dt"><thead><tr><th>File</th><th>On the PC</th><th>On the Pi (<code>~/Q250_Hardware_Throw_Fly/</code>)</th></tr></thead><tbody><tr><td><code>hit_real.py</code></td><td><code>Q250_Hardware_Real_Hit_Fly\rpi_model_setup\</code></td><td>same folder as the throw script</td></tr><tr><td><code>throw_real.py</code> (g2, 15 Nov)</td><td>same</td><td><code>hit_real.py</code> imports it</td></tr><tr><td><code>impact_check.py</code></td><td>same</td><td><code>hit_real.py</code> imports it</td></tr><tr><td><code>ap_link.py</code></td><td>same</td><td>the link to the flight controller</td></tr><tr><td><code>models/round1_final.onnx</code></td><td><code>Q250_Hardware_Throw_Fly\models\</code> (made by <code>export_ppo_onnx.py</code>)</td><td><code>models/</code> (already there from the throw tests)</td></tr></tbody></table></div><p class="where">The Pi folder is called <code>Q250_Hardware_Throw_Fly</code> even for hits: both scripts live together because <code>hit_real.py</code> imports <code>throw_real.py</code>. <code>sim_pilot.py</code> and <code>radio_pilot.py</code> do not go on the Pi; they are for the simulator.</p>
+<h3>Radio channels</h3><div class="tw"><table class="dt"><thead><tr><th>Channel</th><th>Does</th><th>Set in ArduPilot</th></tr></thead><tbody><tr><td>CH6</td><td>EKF position source: <b>middle = GPS</b> (set before the battery goes in)</td><td><code>RC6_OPTION 90</code></td></tr><tr><td>CH7</td><td>motors off at once, even in the air (last resort)</td><td><code>RC7_OPTION 81</code></td></tr><tr><td>CH8</td><td>flight mode (AltHold, PosHold, …) = <b>your brake</b></td><td><code>FLTMODE_CH 8</code></td></tr><tr><td>CH9</td><td>arm / disarm</td><td><code>RC9_OPTION 154</code></td></tr><tr><td>CH11 / 12 / 13</td><td>LEFT buttons: start a flip / bird / spin hit</td><td>nothing (only the Pi reads them)</td></tr><tr><td>CH14 / 15 / 16</td><td>RIGHT buttons: level easy / medium / hard</td><td><code>RC14–16_OPTION 0</code></td></tr></tbody></table></div><figure class="fig"><svg viewBox="0 0 860 300" role="img" aria-label="Jumper Bumblebee: which button does what">
+<g class="bx"><rect x="150" y="20" width="560" height="260" rx="40"/></g>
+<text x="430" y="52" class="h">Jumper Bumblebee</text>
+<g class="stick"><circle cx="300" cy="190" r="48"/><circle cx="560" cy="190" r="48"/></g>
+<text x="300" y="195" class="m">throttle</text><text x="300" y="212" class="m">keep MIDDLE</text><text x="560" y="195" class="m">roll / pitch</text>
+<g class="btn hit"><rect x="180" y="70" width="64" height="30" rx="8"/><text x="212" y="90">CH11</text><rect x="252" y="70" width="64" height="30" rx="8"/><text x="284" y="90">CH12</text><rect x="324" y="70" width="64" height="30" rx="8"/><text x="356" y="90">CH13</text></g>
+<text x="212" y="118" class="m">flip</text><text x="284" y="118" class="m">bird</text><text x="356" y="118" class="m">spin</text>
+<g class="btn lvl"><rect x="472" y="70" width="64" height="30" rx="8"/><text x="504" y="90">CH14</text><rect x="544" y="70" width="64" height="30" rx="8"/><text x="576" y="90">CH15</text><rect x="616" y="70" width="64" height="30" rx="8"/><text x="648" y="90">CH16</text></g>
+<text x="504" y="118" class="m">easy</text><text x="576" y="118" class="m">medium</text><text x="648" y="118" class="m">hard</text>
+<text x="284" y="146" class="lab">LEFT = start a hit (2nd)</text><text x="576" y="146" class="lab">RIGHT = level (1st)</text>
+<text x="80" y="110" class="m">CH8</text><text x="80" y="128" class="m">mode switch</text><text x="80" y="146" class="m">= your brake</text>
+<text x="780" y="110" class="m">CH9 arm</text><text x="780" y="128" class="m">CH7 motors off</text><text x="780" y="146" class="m">CH6 GPS (middle)</text>
+</svg><figcaption>One hit = a RIGHT button first (level, 1/2/3 high beeps), then ONE LEFT button (the hit). The level stays until you press another right button. Channel numbers are from your 17 Nov setup; the button positions on your radio may differ from this sketch.</figcaption></figure>
+<h3>Wiring</h3><figure class="fig"><svg viewBox="0 0 860 420" role="img" aria-label="Wiring: Pi Zero 2 W to the Matek F405-HDTE">
+<defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fa"/></marker></defs>
+<!-- battery -->
+<g class="bx"><rect x="20" y="20" width="200" height="70" rx="10"/><text x="120" y="50" class="h">4S battery</text><text x="120" y="72" class="m">1500 mAh, 16.8 V full</text></g>
+<!-- BEC -->
+<g class="bx"><rect x="20" y="150" width="200" height="70" rx="10"/><text x="120" y="180" class="h">5 V 3 A BEC</text><text x="120" y="202" class="m">input on the ESC battery pads</text></g>
+<!-- ESC -->
+<g class="bx"><rect x="20" y="280" width="200" height="70" rx="10"/><text x="120" y="310" class="h">4-in-1 ESC</text><text x="120" y="332" class="m">JHEMCU 45A (no 5 V out)</text></g>
+<!-- FC -->
+<g class="bx hl"><rect x="330" y="20" width="220" height="330" rx="12"/><text x="440" y="50" class="h">Matek F405-HDTE</text><text x="440" y="70" class="m">ArduCopter 4.6.0-dev 1e001fa0</text>
+<g class="pad"><rect x="530" y="110" width="40" height="22" rx="4"/><text x="550" y="126">TX3</text><rect x="530" y="140" width="40" height="22" rx="4"/><text x="550" y="156">RX3</text><rect x="530" y="170" width="40" height="22" rx="4"/><text x="550" y="186">GND</text></g>
+<text x="470" y="152" class="m">SERIAL2</text><text x="470" y="170" class="m">2 / 921</text>
+<text x="440" y="240" class="m">ELRS on SERIAL6</text><text x="440" y="260" class="m">GPS on SERIAL3</text><text x="440" y="280" class="m">MTF-01 on SERIAL1</text>
+<text x="440" y="320" class="m">buzzer on the BUZ pads</text></g>
+<!-- Pi -->
+<g class="bx"><rect x="650" y="80" width="190" height="200" rx="12"/><text x="745" y="108" class="h">Pi Zero 2 W</text>
+<g class="pad"><rect x="660" y="120" width="70" height="22" rx="4"/><text x="695" y="136">pin 8 TX</text><rect x="660" y="150" width="70" height="22" rx="4"/><text x="695" y="166">pin 10 RX</text><rect x="660" y="180" width="70" height="22" rx="4"/><text x="695" y="196">pin 6 GND</text>
+<rect x="660" y="220" width="70" height="22" rx="4"/><text x="695" y="236">pin 2 5V</text><rect x="660" y="250" width="70" height="22" rx="4"/><text x="695" y="266">pin 14 GND</text></g>
+<text x="790" y="168" class="m">GPIO</text><text x="790" y="186" class="m">header</text></g>
+<!-- wires -->
+<g class="w tx"><path d="M570,121 C610,121 620,161 660,161"/></g>
+<g class="w rx"><path d="M570,151 C610,151 620,131 660,131"/></g>
+<g class="w gnd"><path d="M570,181 L660,191"/></g>
+<g class="w pwr"><path d="M220,178 L265,178 L265,375 L615,375 L615,231 L660,231"/></g>
+<g class="w gnd"><path d="M220,200 L250,200 L250,392 L630,392 L630,261 L660,261"/></g>
+<g class="w bat"><path d="M120,90 L120,150"/><path d="M60,90 L60,280"/></g>
+<text x="605" y="108" class="lab">crossed: TX → RX</text>
+<text x="440" y="410" class="lab">BEC 5 V → Pi pin 2, GND → pin 14 (not the FC's 5 V pad)</text>
+</svg><figcaption>Same wiring as your Throw &amp; Fly 5-inch Guide (C2) and the 5-inch Sim-to-Real Guide (step 7). Nothing changes for the hit test: <code>hit_real.py</code> uses the same port, the same buzzer and the same model file as <code>throw_real.py</code>.</figcaption></figure></section>
+<section id="c2"><h2><span class="num">2</span>PC: copy the files to the Pi</h2>
+<p>Done at home, with the drone powered on the bench (<b>props OFF</b>) so the Pi is on Wi-Fi. Takes about 5 minutes.</p><div class="step"><div class="sh"><span class="id">P1</span><h4>Power the Pi and find it</h4></div><div class="sb"><p>Props off. Battery in (or USB power on the Pi). Wait about 1 minute for the Pi to boot.</p><p class="where"><b>Where:</b> normal PowerShell on the laptop (not Admin).</p><div class="codewrap"><pre>ping 10.160.112.138</pre><button class="cp">Copy</button></div><div class="tw"><table class="dt"><thead><tr><th>You see</th><th>Means</th><th>Do</th></tr></thead><tbody><tr><td><code>Reply from 10.160.112.138</code></td><td><span class="ok">the Pi is on the network</span></td><td>go to P2</td></tr><tr><td><code>Request timed out</code></td><td><span class="no">Pi not on Wi-Fi yet, or a new address</span></td><td>wait 1 minute; if it still fails, check the address in your router's device list</td></tr></tbody></table></div></div></div><div class="step"><div class="sh"><span class="id">P2</span><h4>Check the PPO model is already on the Pi</h4></div><div class="sb"><p>The <code>.onnx</code> file was copied for the throw tests. Check it is still there, so you don't make it again for nothing.</p><div class="codewrap"><pre>ssh jlukas@10.160.112.138 &quot;ls -l ~/Q250_Hardware_Throw_Fly/models/&quot;</pre><button class="cp">Copy</button></div><div class="tw"><table class="dt"><thead><tr><th>You see</th><th>Means</th><th>Do</th></tr></thead><tbody><tr><td><code>round1_final.onnx</code> about 0.4 MB</td><td><span class="ok">model is there</span></td><td>skip P3, go to P4</td></tr><tr><td><code>No such file or directory</code></td><td><span class="no">new or wiped Pi</span></td><td>do P3</td></tr></tbody></table></div></div></div><div class="step"><div class="sh"><span class="id">P3</span><h4>Only if P2 found nothing: make and copy the model</h4></div><div class="sb"><p class="where"><b>Where:</b> PowerShell, in the throw folder on the PC.</p><div class="codewrap"><pre>cd C:\Users\lukas\Desktop\My_Project\AirSim_Project\reinforcement_learning\drone_recovery_v8_real_hardware\Q250_Hardware_Throw_Fly
+
+py -m pip install onnx onnxruntime
+
+py .\export_ppo_onnx.py</pre><button class="cp">Copy</button></div><p>Expected last lines:</p><pre class="outp">max difference ONNX vs PPO (200 inputs): 0.0000004 (OK)
+Saved models\round1_final.onnx (0.4 MB)</pre><p>Then copy it (makes the folder first):</p><div class="codewrap"><pre>ssh jlukas@10.160.112.138 &quot;mkdir -p ~/Q250_Hardware_Throw_Fly/models&quot;
+
+scp .\models\round1_final.onnx jlukas@10.160.112.138:~/Q250_Hardware_Throw_Fly/models/</pre><button class="cp">Copy</button></div></div></div><div class="step"><div class="sh"><span class="id">P4</span><h4>Copy the four scripts</h4></div><div class="sb"><p class="where"><b>Where:</b> PowerShell, in the hit folder on the PC.</p><div class="codewrap"><pre>cd C:\Users\lukas\Desktop\My_Project\AirSim_Project\reinforcement_learning\drone_recovery_v8_real_hardware\Q250_Hardware_Real_Hit_Fly\rpi_model_setup
+
+scp .\hit_real.py .\throw_real.py .\impact_check.py .\ap_link.py jlukas@10.160.112.138:~/Q250_Hardware_Throw_Fly/</pre><button class="cp">Copy</button></div><p>It asks for the Pi password, then prints one line per file with <code>100%</code>.</p><div class="tw"><table class="dt"><thead><tr><th>You see</th><th>Means</th><th>Do</th></tr></thead><tbody><tr><td>4 lines ending <code>100%</code></td><td><span class="ok">copied</span></td><td>chapter 3</td></tr><tr><td><code>No such file</code></td><td><span class="no">one file is not in this PC folder</span></td><td><code>dir *.py</code> to see what is there; the newest <code>hit_real.py</code> (20 Nov, 719 lines) must be in it</td></tr><tr><td><code>Connection refused</code> / timed out</td><td><span class="no">Pi not reachable</span></td><td>back to P1</td></tr></tbody></table></div></div></div><div class="analogy"><b class="t">Why all four</b><code>hit_real.py</code> is the driver, but it borrows parts from the other three: the PPO runner and the parameter guard from <code>throw_real.py</code>, the hit and recovery maths from <code>impact_check.py</code>, the radio link from <code>ap_link.py</code>. An old copy of any one of them next to a new <code>hit_real.py</code> is like new tyres on an old wheel hub: it may not fit (chapter 11, first row).</div></section>
+<section id="c3"><h2><span class="num">3</span>Pi: set it up for hit days</h2>
+<p>Every command in this chapter is typed <b>on the Pi</b>, through ssh from the laptop. Most steps were done on the throw days: those say <span class="tag chk2">check</span> and only need one command. Steps marked <span class="tag once">once</span> are new for hits.</p><div class="step"><div class="sh"><span class="id">S1</span><h4>Log in to the Pi</h4></div><div class="sb"><p class="where"><b>Where:</b> PowerShell on the laptop.</p><div class="codewrap"><pre>ssh jlukas@10.160.112.138</pre><button class="cp">Copy</button></div><p>The prompt changes to <code>jlukas@…:~ $</code>. Everything below is typed in this window.</p></div></div><div class="step"><div class="sh"><span class="id">S2</span><h4><span class="tag chk2">check</span>The serial port to the flight controller</h4></div><div class="sb"><div class="codewrap"><pre>ls -l /dev/serial0</pre><button class="cp">Copy</button></div><div class="tw"><table class="dt"><thead><tr><th>You see</th><th>Means</th><th>Do</th></tr></thead><tbody><tr><td><code>/dev/serial0 -> ttyAMA0</code></td><td><span class="ok">the fast UART is free for the FC</span></td><td>S3</td></tr><tr><td><code>-> ttyS0</code> or <code>No such file</code></td><td><span class="no">Bluetooth has the UART, or serial is off (new Pi)</span></td><td>run the three lines below, then reboot and check again</td></tr></tbody></table></div><p class="where">Only for a new Pi (from the Throw &amp; Fly guide, C2 ①):</p><div class="codewrap"><pre>sudo raspi-config nonint do_serial_cons 1
+
+sudo raspi-config nonint do_serial_hw 0
+
+echo &quot;dtoverlay=disable-bt&quot; | sudo tee -a /boot/firmware/config.txt
+
+sudo reboot</pre><button class="cp">Copy</button></div></div></div><div class="step"><div class="sh"><span class="id">S3</span><h4><span class="tag chk2">check</span>The Python packages</h4></div><div class="sb"><div class="codewrap"><pre>python3 -c &quot;import numpy, pymavlink, onnxruntime; print(&#x27;ok&#x27;)&quot;</pre><button class="cp">Copy</button></div><div class="tw"><table class="dt"><thead><tr><th>You see</th><th>Means</th><th>Do</th></tr></thead><tbody><tr><td><code>ok</code></td><td><span class="ok">all three installed</span></td><td>S4</td></tr><tr><td><code>ModuleNotFoundError</code></td><td><span class="no">new Pi</span></td><td>run the two lines below, then check again</td></tr></tbody></table></div><div class="codewrap"><pre>sudo apt update &amp;&amp; sudo apt install -y python3-numpy python3-serial python3-lxml python3-pip
+
+pip3 install --break-system-packages pymavlink onnxruntime</pre><button class="cp">Copy</button></div></div></div><div class="step"><div class="sh"><span class="id">S4</span><h4><span class="tag chk2">check</span>The files you just copied</h4></div><div class="sb"><div class="codewrap"><pre>cd ~/Q250_Hardware_Throw_Fly
+
+python3 -c &quot;import throw_real as t, impact_check as i, ap_link; print(&#x27;OK&#x27;, hasattr(t,&#x27;ParamKeeper&#x27;), i.GUID_THRUST_BIT)&quot;
+
+grep -c &quot;e (18 Nov 2026)&quot; hit_real.py
+
+mkdir -p runs</pre><button class="cp">Copy</button></div><div class="tw"><table class="dt"><thead><tr><th>You see</th><th>Means</th><th>Do</th></tr></thead><tbody><tr><td><code>OK True 8</code>, then a number above 0</td><td><span class="ok">new hit_real (version e, 18 Nov) and a matching throw_real (g2)</span></td><td>S5</td></tr><tr><td><code>False</code>, or <code>0</code>, or an error</td><td><span class="no">an old file on the Pi</span></td><td>chapter 2, P4 again</td></tr></tbody></table></div><p class="where">An <code>onnxruntime</code> line about <code>/sys/class/drm/card0</code> may appear: it looks for a graphics card the Pi doesn't have. Ignore it.</p></div></div><div class="step"><div class="sh"><span class="id">S5</span><h4><span class="tag chk2">check</span>The Pi can hear the flight controller</h4></div><div class="sb"><p>Only one program can use the serial port, so stop both autostart services first (an error that a service does not exist is fine).</p><div class="codewrap"><pre>sudo systemctl stop throw hit
+
+python3 -c &quot;from pymavlink import mavutil; m=mavutil.mavlink_connection(&#x27;/dev/serial0&#x27;, baud=921600); hb=m.wait_heartbeat(timeout=10); print(f&#x27;HEARTBEAT OK from system {m.target_system}&#x27; if hb else &#x27;NO HEARTBEAT&#x27;)&quot;</pre><button class="cp">Copy</button></div><div class="tw"><table class="dt"><thead><tr><th>You see</th><th>Means</th><th>Do</th></tr></thead><tbody><tr><td><code>HEARTBEAT OK from system 1</code></td><td><span class="ok">wiring and SERIAL2 work</span></td><td>S6</td></tr><tr><td><code>NO HEARTBEAT</code></td><td><span class="no">TX/RX not crossed, GND missing, FC not powered, or SERIAL2 wrong</span></td><td>wiring in 1.4; chapter 4, M2</td></tr></tbody></table></div></div></div><div class="step"><div class="sh"><span class="id">S6</span><h4><span class="tag once">once</span>Make the hit autostart (hit.service)</h4></div><div class="sb"><p>First see whether you already made it on 18 Nov:</p><div class="codewrap"><pre>systemctl cat hit</pre><button class="cp">Copy</button></div><div class="tw"><table class="dt"><thead><tr><th>You see</th><th>Means</th><th>Do</th></tr></thead><tbody><tr><td>a file starting <code># /etc/systemd/system/hit.service</code> with <code>ExecStart=/usr/bin/python3 -u hit_real.py</code></td><td><span class="ok">already there</span></td><td>skip to S7</td></tr><tr><td><code>No files found for hit.service</code></td><td><span class="no">not made yet</span></td><td>paste the box below (one paste, all lines), then the reload line</td></tr></tbody></table></div><div class="codewrap"><pre>sudo tee /etc/systemd/system/hit.service &gt; /dev/null &lt;&lt; &#x27;END&#x27;
+[Unit]
+Description=Q250 in-flight hit test (hit_real.py)
+After=multi-user.target
+Conflicts=throw.service
+[Service]
+User=jlukas
+WorkingDirectory=/home/jlukas/Q250_Hardware_Throw_Fly
+ExecStart=/usr/bin/python3 -u hit_real.py
+Restart=always
+RestartSec=5
+StandardOutput=append:/home/jlukas/Q250_Hardware_Throw_Fly/runs/hit_console.log
+StandardError=append:/home/jlukas/Q250_Hardware_Throw_Fly/runs/hit_console.log
+[Install]
+WantedBy=multi-user.target
+END</pre><button class="cp">Copy</button></div><div class="codewrap"><pre>sudo systemctl daemon-reload</pre><button class="cp">Copy</button></div><p>What it does: every time the battery goes in, the Pi starts <code>hit_real.py</code> by itself (no laptop). If it stops (no GPS yet, FC still booting), it starts again after 5 s. The printout goes to <code>runs/hit_console.log</code>. <code>Conflicts=throw.service</code> means the throw and hit programs can never run together.</p></div></div><div class="step"><div class="sh"><span class="id">S7</span><h4><span class="tag day">every switch</span>Choose HIT day</h4></div><div class="sb"><p>Done at home, before a hit session. It stays chosen until you choose THROW day.</p><div class="codewrap"><pre>sudo systemctl disable --now throw
+
+sudo systemctl enable hit
+
+systemctl is-enabled throw hit</pre><button class="cp">Copy</button></div><div class="tw"><table class="dt"><thead><tr><th>You see (last command)</th><th>Means</th></tr></thead><tbody><tr><td><code>disabled</code> then <code>enabled</code></td><td><span class="ok">next power-up starts hit_real.py</span></td></tr><tr><td><code>enabled</code> then <code>disabled</code></td><td><span class="no">still THROW day: run the first two lines again</span></td></tr></tbody></table></div><p class="where">Back to throws later: <code>sudo systemctl disable --now hit</code> then <code>sudo systemctl enable throw</code>.</p></div></div><div class="analogy"><b class="t">Analogy: one radio station, two programmes</b>The serial port is one station. <code>throw</code> and <code>hit</code> are two programmes; you choose tonight's programme at home (S7). The jingle at switch-on tells you which one is on air: the throw jingle, or the throw jingle plus <b>one high note</b> for the hit test.</div></section>
+<section id="c4"><h2><span class="num">4</span>Flight controller: Mission Planner</h2>
+<p>Laptop connected to the FC by USB, battery in, <b>props OFF</b>. After changing anything: <b>Write Params</b>, then reboot the FC (unplug and replug).</p><div class="step"><div class="sh"><span class="id">M1</span><h4><span class="tag chk2">check</span>Firmware version</h4></div><div class="sb"><p class="where"><b>Where:</b> Mission Planner → DATA → Messages tab, right after connecting.</p><div class="tw"><table class="dt"><thead><tr><th>You see</th><th>Means</th></tr></thead><tbody><tr><td><code>ArduCopter V4.6.0-dev (1e001fa0)</code></td><td><span class="ok">your working firmware</span></td></tr><tr><td>anything else</td><td><span class="no">stop: the scripts were checked against 1e001fa0 only (Simple mode, Guided thrust, buzzer)</span></td></tr></tbody></table></div></div></div><div class="step"><div class="sh"><span class="id">M2</span><h4><span class="tag chk2">check</span>Settings the Pi and radio need</h4></div><div class="sb"><p class="where"><b>Where:</b> CONFIG → Full Parameter List → type the name in Search.</p><div class="tw"><table class="dt"><thead><tr><th>Parameter</th><th>Must be</th><th>Why</th></tr></thead><tbody><tr><td><code>SERIAL2_PROTOCOL</code> / <code>SERIAL2_BAUD</code></td><td>2 / 921</td><td>Pi link, MAVLink2 at 921600</td></tr><tr><td><code>RC14_OPTION</code>, <code>RC15_OPTION</code>, <code>RC16_OPTION</code></td><td>0</td><td>the level buttons must do nothing in ArduPilot</td></tr><tr><td>no <code>RCx_OPTION</code> equal to 3 or 13</td><td>—</td><td>a Simple-mode switch would override M3</td></tr><tr><td><code>RC6_OPTION</code> / <code>RC7_OPTION</code> / <code>RC9_OPTION</code></td><td>90 / 81 / 154</td><td>GPS source / motors off / arm</td></tr><tr><td><code>FLTMODE_CH</code></td><td>8</td><td>CH8 = mode switch</td></tr><tr><td><code>GUID_OPTIONS</code></td><td>0</td><td>the thrust switch OFF between hits (the script also repairs it, and refuses a hit if it can't)</td></tr></tbody></table></div></div></div><div class="step"><div class="sh"><span class="id">M3</span><h4><span class="tag once">once</span>Simple mode in AltHold and PosHold</h4></div><div class="sb"><p class="where"><b>Where:</b> SETUP → Mandatory Hardware → Flight Modes.</p><p>Tick <b>Simple Mode</b> on the AltHold row and the PosHold row, leave Super Simple unticked, <b>Save Modes</b>. Check in the Full Parameter List: <code>SIMPLE = 6</code>, <code>SUPER_SIMPLE = 0</code>.</p><p><b>Why:</b> after a spin the nose can point anywhere. With Simple mode, forward on the stick is always "away from where you armed", so you never have to work out which way the nose points when you take over.</p></div></div><div class="step"><div class="sh"><span class="id">M4</span><h4><span class="tag chk2">check</span>Motor start values: keep the throw-day values</h4></div><div class="sb"><p>Leave them as they are on throw days. <b>Do not change them for a hit day.</b></p><div class="tw"><table class="dt"><thead><tr><th>Parameter</th><th>Keep</th><th>Why</th></tr></thead><tbody><tr><td><code>MOT_SPIN_ARM</code></td><td>0</td><td>your <code>sim_pilot.py</code> writes 0 at every start and SITL keeps it, so your FlightGear hits were flown with 0</td></tr><tr><td><code>MOT_SPOOL_TIME</code></td><td>0.25</td><td>same: <code>sim_pilot.py</code> writes 0.25</td></tr><tr><td><code>RC5_OPTION</code></td><td>0</td><td>same: <code>sim_pilot.py</code> writes 0 (CH5 does nothing on a hit day)</td></tr></tbody></table></div><div class="tw"><table class="dt"><thead><tr><th>Parameter</th><th>What it does</th><th>During a hit at 10 m</th><th>On the ground</th></tr></thead><tbody><tr><td><code>MOT_SPIN_ARM 0</code></td><td>prop speed while armed and still on the ground</td><td>nothing: in the air the motors are always above it</td><td>props stay <b>still</b> after arming: an armed drone looks like a disarmed one</td></tr><tr><td><code>MOT_SPOOL_TIME 0.25</code></td><td>how fast the motors ramp up from stopped (and down after landing)</td><td>nothing: the ramp is only used when the motors start and stop</td><td>take-off starts a little sooner; motors stop a little quicker after landing</td></tr></tbody></table></div><div class="warn"><b class="t">Because the props don't idle when armed</b>Listen for the arming tone: it is your only sign. Keep the throttle stick low until you take off (AltHold on the ground with the stick at the middle or above spins the props up). Disarm with CH9 right after landing, before you walk to the drone.</div></div></div><div class="step"><div class="sh"><span class="id">M5</span><h4><span class="tag chk2">check</span>Every button reaches the script</h4></div><div class="sb"><p class="where"><b>Where:</b> SETUP → Mandatory Hardware → Radio Calibration. Just watch the bars; you don't need to calibrate again.</p><div class="tw"><table class="dt"><thead><tr><th>Press</th><th>Expected</th><th>If not</th></tr></thead><tbody><tr><td>each LEFT button CH11 / CH12 / CH13</td><td>bar above 1700 while pressed, below 1300 when released</td><td>set the button's output to 100 % on the radio</td></tr><tr><td>each RIGHT button CH14 / CH15 / CH16</td><td>same</td><td>same</td></tr><tr><td>nothing</td><td>CH11–CH16 all low</td><td>a button set as a toggle: set it to momentary on the radio</td></tr></tbody></table></div></div></div></section>
+<section id="c5"><h2><span class="num">5</span>Bench test: props OFF</h2>
+<p>Two tests, both at home. <b>B1–B4</b> proves radio → FC → Pi → buzzer. <b>B5</b> proves the autostart, outdoors. Neither arms the drone or moves a motor.</p><div class="step"><div class="sh"><span class="id">B1</span><h4>Stop the autostart for a moment</h4></div><div class="sb"><p class="where"><b>Where:</b> ssh on the Pi (chapter 3, S1).</p><p>Only one program can use the serial port, and the autostart copy is holding it.</p><div class="codewrap"><pre>sudo systemctl stop hit</pre><button class="cp">Copy</button></div></div></div><div class="step"><div class="sh"><span class="id">B2</span><h4>Start the bench check</h4></div><div class="sb"><div class="codewrap"><pre>cd ~/Q250_Hardware_Throw_Fly
+
+python3 hit_real.py --check</pre><button class="cp">Copy</button></div><p>After about 5 s it prints one line per second, something like:</p><pre class="outp">link OK  IMU 50 Hz  ATT 50 Hz
+CH11 1000 CH12 1000 CH13 1000 | CH14 1000 CH15 1000 CH16 1000 | CH3 1000 | 16.4 V</pre></div></div><div class="step"><div class="sh"><span class="id">B3</span><h4>Press each button and listen</h4></div><div class="sb"><div class="tw"><table class="dt"><thead><tr><th>Do</th><th>Expected</th><th>If not</th></tr></thead><tbody><tr><td>press CH14, then CH15, then CH16</td><td><code>level easy (CH14)</code> + 1 high beep, 2 for CH15, 3 for CH16</td><td>chapter 4, M2 and M5</td></tr><tr><td>press CH13 (then CH11, CH12)</td><td><code>switch CH13 ON -> spin hit</code>, 3 short then 2 long beeps, then the checks</td><td>button not above 1700: M5</td></tr><tr><td>read the checks</td><td><b>armed, flying</b> and <b>height</b> say NO (right: it's on the bench). <b>thrust switch OFF + limits</b> says ok (read only)</td><td>thrust switch NO → <code>GUID_OPTIONS</code> 0 in Mission Planner</td></tr><tr><td>press CH14 last</td><td>1 high beep</td><td>—</td></tr></tbody></table></div><p class="where"><code>--check</code> only listens and beeps. It never writes to the FC, never arms, never moves anything.</p></div></div><div class="step"><div class="sh"><span class="id">B4</span><h4>Stop it and give the port back to autostart</h4></div><div class="sb"><p>Press <b>Ctrl+C</b> in the window, then:</p><div class="codewrap"><pre>sudo systemctl start hit
+
+systemctl status hit --no-pager</pre><button class="cp">Copy</button></div><div class="tw"><table class="dt"><thead><tr><th>You see</th><th>Means</th></tr></thead><tbody><tr><td><code>active (running)</code></td><td><span class="ok">autostart is back</span></td></tr><tr><td><code>inactive</code> / <code>failed</code></td><td><span class="no">read the log: <code>tail -n 30 ~/Q250_Hardware_Throw_Fly/runs/hit_console.log</code></span></td></tr></tbody></table></div></div></div><div class="step"><div class="sh"><span class="id">B5</span><h4>Autostart test (outdoors, props OFF, disarmed)</h4></div><div class="sb"><p>Take the drone outside where it sees the sky (the start sound waits for a GPS position; indoors you hear nothing, which is normal). To protect the SD card, shut the Pi down first:</p><div class="codewrap"><pre>sudo shutdown now</pre><button class="cp">Copy</button></div><p>Wait 10 s. Battery out, CH6 middle, wait 5 s, battery in. Don't touch anything.</p><div class="tw"><table class="dt"><thead><tr><th>After 1–3 min you hear</th><th>Means</th><th>Do</th></tr></thead><tbody><tr><td>1 long + 2 short, then <b>1 high beep</b></td><td><span class="ok">hit_real.py started by itself, level easy</span></td><td>ready for the field</td></tr><tr><td>1 long + 2 short only (no high beep)</td><td><span class="no">the THROW service started</span></td><td>chapter 3, S7</td></tr><tr><td>nothing after 3 min</td><td><span class="no">no GPS yet, or the script stops at start</span></td><td>at home: <code>tail -n 30 ~/Q250_Hardware_Throw_Fly/runs/hit_console.log</code>, send it to me</td></tr></tbody></table></div></div></div></section>
+<section id="c6"><h2><span class="num">6</span>Is it working? Safety checks before you fly</h2>
+<p>Four layers, from the safest to the real thing. Do them in order before the first real hit. Each one proves a piece of the chain, so if something is wrong you find it with the props off or on the ground, not at 10 m.</p><div class="tw"><table class="dt"><thead><tr><th>Layer</th><th>Where</th><th>Props</th><th>Proves</th></tr></thead><tbody><tr><td>W · the script is alive</td><td>home, outdoors</td><td>OFF</td><td>autostart started, the Pi reads every button and switch</td></tr><tr><td>X · your safety switches</td><td>home</td><td>OFF</td><td>CH7 stops the motors, CH9 arms, CH8 changes the mode the Pi sees</td></tr><tr><td>Y · field, on the ground</td><td>field</td><td>ON, disarmed</td><td>radio → FC → Pi → buzzer, today, in this place</td></tr><tr><td>Z · in the air, low</td><td>field, 2–3 m</td><td>ON</td><td>Simple mode, the height refusal, your CH8 brake</td></tr></tbody></table></div><div class="analogy"><b class="t">Analogy: checking a car before a test drive</b>W is turning the key and watching the dashboard light up. X is pressing the brake in the garage. Y is rolling out of the driveway. Z is a slow lap of the car park. Only then the road.</div>
+<h3>W · Watch the script live (home, outdoors, props OFF)</h3><div class="step"><div class="sh"><span class="id">W1</span><h4>Battery in, open the live log</h4></div><div class="sb"><p>Outdoors (the script waits for a GPS position before it starts its loop). CH6 middle, props OFF, battery in. Wait for the start sound: 1 long + 2 short, then 1 high beep. Then on the laptop:</p><div class="codewrap"><pre>ssh jlukas@10.160.112.138
+
+tail -f ~/Q250_Hardware_Throw_Fly/runs/hit_console.log</pre><button class="cp">Copy</button></div><p>This only <b>reads</b> the log; the autostart copy of the script keeps running. A new line every 2 s:</p><pre class="outp">WAIT | level easy | height 0.1 m | POSHOLD disarmed | CH3 1000 | CH11 1000 CH12 1000 CH13 1000 | GPS 6 10 sats | 15.30 V</pre><div class="tw"><table class="dt"><thead><tr><th>Part</th><th>Means</th><th>On the bench it should read</th></tr></thead><tbody><tr><td><code>level easy</code></td><td>the level the next hit will use</td><td>easy (the start level)</td></tr><tr><td><code>height 0.1 m</code></td><td>height above home</td><td>about 0</td></tr><tr><td><code>POSHOLD disarmed</code></td><td>the FC's mode, armed or not</td><td>your CH8 mode, disarmed</td></tr><tr><td><code>CH3 1000</code></td><td>throttle stick</td><td>about 1000 (stick low)</td></tr><tr><td><code>CH11 … CH13</code></td><td>the three left buttons</td><td>1000 each (not pressed)</td></tr><tr><td><code>GPS 6 10 sats</code></td><td>fix type and satellites</td><td>6 (or 3+) and 10 or more</td></tr><tr><td><code>15.30 V</code></td><td>battery</td><td>your battery (16.x V when full)</td></tr></tbody></table></div><p class="where">No new lines after 10 s = the script is not in its loop: press Ctrl+C, then <code>tail -n 30 ~/Q250_Hardware_Throw_Fly/runs/hit_console.log</code> shows why (chapter 11).</p></div></div><div class="step"><div class="sh"><span class="id">W2</span><h4>Press every button, one at a time</h4></div><div class="sb"><p>Keep the log window open. Press, listen, read the log, release.</p><div class="tw"><table class="dt"><thead><tr><th>Press</th><th>You hear</th><th>The log shows</th><th>If not</th></tr></thead><tbody><tr><td>CH15 (right, medium)</td><td>2 high beeps</td><td><code>[level] medium (CH15) - 2 high beep(s)</code>, then <code>level medium</code> in the WAIT lines</td><td>chapter 4, M2 and M5</td></tr><tr><td>CH16 (right, hard)</td><td>3 high beeps</td><td><code>[level] hard (CH16) - 3 high beep(s)</code></td><td>same</td></tr><tr><td>CH14 (right, easy)</td><td>1 high beep</td><td><code>[level] easy (CH14) - 1 high beep(s)</code></td><td>same</td></tr><tr><td>CH13 (left, spin), hold 3 s</td><td>2 long beeps</td><td><code>CH13 2000</code> in the WAIT line, and <code>REFUSED: …</code> naming the check that failed (it is not flying)</td><td>CH13 stays 1000: button below 1700 (M5)</td></tr><tr><td>CH12 (left, bird), hold 3 s</td><td>2 long beeps</td><td><code>CH12 2000</code>, <code>REFUSED: …</code></td><td>same</td></tr><tr><td>CH11 (left, flip), hold 3 s</td><td>2 long beeps</td><td><code>CH11 2000</code>, <code>REFUSED: …</code></td><td>same</td></tr><tr><td>release everything</td><td>nothing</td><td>CH11–CH13 back to 1000</td><td>a button stuck at 2000: set it to momentary on the radio</td></tr></tbody></table></div><p><b>Press CH14 last</b>, so the first real hit is at easy. A <code>REFUSED</code> on the ground is the right answer: it shows the script read the button and its safety check said no.</p></div></div><div class="step"><div class="sh"><span class="id">W3</span><h4>Move CH8 and watch the mode word</h4></div><div class="sb"><div class="tw"><table class="dt"><thead><tr><th>Do</th><th>The log shows</th><th>Proves</th></tr></thead><tbody><tr><td>CH8 to each position, one by one, 3 s each</td><td>the mode word in the WAIT line changes: <code>ALT_HOLD</code>, <code>POSHOLD</code>, …</td><td>the Pi sees your mode switch. This is exactly how it knows you took over</td></tr></tbody></table></div><p>Write down which CH8 position is AltHold and which is PosHold (your Throw &amp; Fly guide, C3b, same idea). Your brake in the air is: <b>PosHold → AltHold</b>.</p><p>Press <b>Ctrl+C</b> to leave the log. That only stops <code>tail</code>, not the script.</p></div></div><h3>X · Your safety switches (home, props OFF)</h3><div class="step"><div class="sh"><span class="id">X1</span><h4>CH7 stops the motors (from your Throw &amp; Fly guide, H6)</h4></div><div class="sb"><p><b>Props OFF.</b> Arm with CH9 in AltHold, raise the throttle a little so the motors turn, then flip CH7.</p><div class="tw"><table class="dt"><thead><tr><th>Expected</th><th>If not</th></tr></thead><tbody><tr><td>motors stop at once</td><td><code>RC7_OPTION 81</code> and the switch assignment on the radio: fix before any flight</td></tr></tbody></table></div><p>Then CH7 back, disarm with CH9. Remember: with <code>MOT_SPIN_ARM 0</code> the motors don't turn when armed with the stick low; the arming tone is the sign (chapter 4, M4).</p></div></div><h3>Y · In the field, on the ground (props ON, disarmed)</h3><div class="tw"><table class="dt"><thead><tr><th>#</th><th>Check</th><th>Pass</th><th>Fail → today</th></tr></thead><tbody><tr><td>1</td><td>props tight, nothing loose, battery full (16.8 V)</td><td>all yes</td><td>no flight</td></tr><tr><td>2</td><td>about 15 m clear around the drone, wind calm, nobody inside, a second person watching if possible</td><td>all yes</td><td>wait or no flight</td></tr><tr><td>3</td><td>drone in the middle, CH6 middle, battery in</td><td>1 long + 2 short, then 1 high beep (within 1–3 min)</td><td>no high beep: throw service is on, no hits today. No sound: no GPS yet, wait; still nothing after 3 min, no flight</td></tr><tr><td>4</td><td>you 1–2 m away: press CH15, CH16, CH14, then CH13</td><td>2 high, 3 high, 1 high, then 2 long beeps</td><td>no beeps: no flight (read the log at home)</td></tr></tbody></table></div><h3>Z · In the air, low (2–3 m)</h3><div class="tw"><table class="dt"><thead><tr><th>#</th><th>Do</th><th>Pass</th><th>Fail</th></tr></thead><tbody><tr><td>1</td><td>stand behind it, nose away from you, arm with CH9 (arming tone), take off in AltHold to 2–3 m</td><td>smooth take-off, holds height</td><td>land</td></tr><tr><td>2</td><td>yaw the nose 90°, push forward</td><td>moves away from you, not sideways (Simple mode)</td><td>land; chapter 4, M3</td></tr><tr><td>3</td><td>press CH13</td><td>nothing happens (REFUSED: below 8 m); 2 long beeps if you can hear them</td><td>anything moves: CH8 at once, land, send me the log</td></tr><tr><td>4</td><td>CH8 to PosHold, wait 5 s, then flick back to AltHold, then PosHold again</td><td>it obeys each flick and stays put</td><td>land: this is your brake, it must work</td></tr><tr><td>5</td><td>PosHold, climb to 10 m, throttle stick to the middle, hover 20–30 s</td><td>steady, no drifting</td><td>land; no hits in this wind / GPS</td></tr></tbody></table></div><div class="warn"><b class="t">Go / no-go for the first hit</b>Every row in W, X, Y and Z passed → first hit = <b>spin easy</b> (chapter 8, rung 1), finger next to CH8. Any row failed → no hits today; fix it at home first.</div>
+<h3>How you know a hit worked</h3><div class="tw"><table class="dt"><thead><tr><th>When</th><th>You see / hear</th><th>Means</th></tr></thead><tbody><tr><td>right after the left button</td><td>the drone starts to tumble within 0.1 s</td><td>checks passed, the hit started (the 3 short beeps are hard to hear at 10 m)</td></tr><tr><td>0.5–2 s later</td><td>level again, slides, then flies back to the spot</td><td>PPO + height hold + fly-back all worked</td></tr><tr><td>at the end</td><td>2 long beeps, it hovers where it was hit</td><td>handed back to you in PosHold</td></tr><tr><td>nothing within 2 s</td><td>it keeps hovering</td><td>REFUSED: land and read the log (chapter 11)</td></tr><tr><td>at home</td><td>one <code>Hit …</code> line per hit in the log</td><td>how to read it: chapter 10, A1</td></tr></tbody></table></div></section>
+<section id="c7"><h2><span class="num">7</span>Field day: one hit, step by step</h2>
+<h3>Before you leave home</h3>
+<ul class="chk"><li>Chapters 5 and 6 (W and X) passed</li><li>HIT day chosen (chapter 3, S7)</li><li>Batteries full (16.8 V)</li><li>Props on and tight, no damage</li><li>Phone to film it (helps me read the logs later)</li><li>A second person if possible: one flies, one watches the area</li></ul>
+<h3>Conditions at the field</h3><div class="tw"><table class="dt"><thead><tr><th>Condition</th><th>Need</th><th>Why</th></tr></thead><tbody><tr><td>Wind</td><td>calm</td><td>the fly-back only pushes 2 m/s</td></tr><tr><td>Space</td><td>about 15 m clear around the hit point, nobody inside</td><td>a hit can slide several metres (chapter 8)</td></tr><tr><td>GPS</td><td>10+ satellites</td><td>the hit needs a 3D fix with 5+, and the fly-back needs a steady position</td></tr><tr><td>Battery</td><td>full</td><td>the script refuses below 14.4 V in the air</td></tr></tbody></table></div><figure class="fig"><svg viewBox="0 0 860 200" role="img" aria-label="Who flies during one hit">
+<g class="ph you"><rect x="10" y="60" width="160" height="60" rx="8"/><text x="90" y="86" class="h">YOU</text><text x="90" y="106">PosHold 10 m</text></g>
+<g class="ph hit"><rect x="175" y="60" width="90" height="60" rx="8"/><text x="220" y="86" class="h">HIT</text><text x="220" y="106">0.5–4 s</text></g>
+<g class="ph ppo"><rect x="270" y="60" width="110" height="60" rx="8"/><text x="325" y="86" class="h">PPO</text><text x="325" y="106">levels it</text></g>
+<g class="ph brk"><rect x="385" y="60" width="120" height="60" rx="8"/><text x="445" y="86" class="h">BRAKE</text><text x="445" y="106">height hold</text></g>
+<g class="ph ret"><rect x="510" y="60" width="200" height="60" rx="8"/><text x="610" y="86" class="h">FLY BACK</text><text x="610" y="106">to the hit point, sit 2 s</text></g>
+<g class="ph you"><rect x="715" y="60" width="135" height="60" rx="8"/><text x="782" y="86" class="h">YOU</text><text x="782" y="106">PosHold again</text></g>
+<text x="175" y="45" class="lab">← left button: 3 short beeps</text><text x="715" y="45" class="lab">2 long beeps →</text>
+<line x1="175" y1="140" x2="710" y2="140" class="br hl"/><text x="442" y="162" class="m">GUIDED: the Pi flies, your sticks do nothing. CH8 flick = yours again at once</text>
+<text x="442" y="186" class="m">(would pass 3 m? → RESCUE at full thrust instead of PPO/BRAKE; counts as a failed hit)</text>
+</svg></figure><h3>The steps</h3><div class="tw"><table class="dt"><thead><tr><th>#</th><th>Who</th><th>Do</th><th>Expected</th></tr></thead><tbody><tr><td>1</td><td>You</td><td>Drone <b>in the middle of the field</b> (that spot becomes the centre for the 5 m check). CH6 middle. Battery in. Don't touch anything</td><td>after 1–3 min: 1 long + 2 short, then 1 high beep = hit_real ready, level easy</td></tr><tr><td>2</td><td>You</td><td>Button test on the ground, disarmed, you 1–2 m away: press CH15, CH16, CH14, then CH13</td><td>2 high, 3 high, 1 high beeps, then 2 long beeps (REFUSED: not flying). Proves radio → FC → Pi → buzzer</td></tr><tr><td>3</td><td>You</td><td>Stand behind the drone, nose pointing away from you, arm with CH9</td><td>arming tone; props stay still (<code>MOT_SPIN_ARM 0</code>). Throttle stays low. This sets "forward" for Simple mode</td></tr><tr><td>4</td><td>You</td><td>Take off in AltHold to 2–3 m. Yaw the nose 90°, push the stick forward</td><td>it moves away from you, not sideways (Simple mode works). If not: land, chapter 4, M3</td></tr><tr><td>5</td><td>You</td><td>Still at 3 m: press CH13</td><td>nothing happens (REFUSED: below 8 m). Proves the refusal with motors running</td></tr><tr><td>6</td><td>You</td><td>CH8 to PosHold, climb to <b>10 m</b>, throttle stick back to the <b>middle</b>, finger next to CH8</td><td>steady hover</td></tr><tr><td>7</td><td>You</td><td>RIGHT button (level), then ONE LEFT button (hit)</td><td>the hit starts within 0.1 s (at 10 m you may not hear the beeps: the drone is your signal). Nothing after 2 s = REFUSED: land, read the log at home</td></tr><tr><td>8</td><td>Pi</td><td>hit → PPO levels it → height hold brakes → flies back to the hit point, sits still 2 s</td><td>tumble 0.5–2 s, level, slides, then flies back</td></tr><tr><td>9</td><td>Pi</td><td>hands back in PosHold</td><td>2 long beeps. It's yours, at the same spot and height</td></tr><tr><td>10</td><td>You</td><td>next hit: steps 7–9. Land before about 14.8 V at hover</td><td>—</td></tr><tr><td>11</td><td>You</td><td>land, disarm (CH9), battery out</td><td>nothing lost: files saved and parameters confirmed after every hit</td></tr></tbody></table></div><h3>Why each check can refuse a hit</h3><p>When you press a left button, all of these must pass, or you get <code>REFUSED</code> and 2 long beeps and nothing happens:</p><div class="tw"><table class="dt"><thead><tr><th>Check</th><th>Needed</th><th>Why</th></tr></thead><tbody><tr><td>flying</td><td>armed and in the air</td><td>never hits a drone on the ground</td></tr><tr><td>your mode</td><td>PosHold or Loiter</td><td>the Pi hands back to this mode</td></tr><tr><td>height</td><td>8 m or more above home</td><td>room to fall and brake</td></tr><tr><td>sticks</td><td>throttle 1400–1600 (middle)</td><td>PosHold holds height when handed back</td></tr><tr><td>GPS / EKF</td><td>3D fix, 5+ satellites, EKF on GPS</td><td>the fly-back needs a position</td></tr><tr><td>battery</td><td>14.4 V or more under load</td><td>enough thrust to brake</td></tr><tr><td>field</td><td>within 5 m of where the battery went in</td><td>keeps hits inside your 10 × 10 m field</td></tr><tr><td>thrust switch + limits</td><td>read from the FC and confirmed</td><td>the 14 Nov fly-away lesson (guards A and B)</td></tr></tbody></table></div></section>
+<section id="c8"><h2><span class="num">8</span>The order of hits, and when to stop</h2>
+<p>The ladder from your Hit Real Guide (H4). Go up one rung only when the rung before was clean. One battery per rung is fine. The "simulator" column is your 20 Nov runs with this same script (version e): AirSim 66 hits, FlightGear 18 hits. The real drone can differ in either direction: the simulators have still air and perfect GPS.</p><div class="tw"><table class="dt"><thead><tr><th>Rung</th><th>Hits</th><th>Height</th><th>Why</th><th>Simulator (20 Nov)</th></tr></thead><tbody><tr><td>1</td><td>spin easy × 2</td><td>10 m</td><td>first real fly-back: watch for <code>[return] back at the hit point</code></td><td>height lost ≤ 0.1 m, slide ≤ 1.3 m</td></tr><tr><td>2</td><td>spin easy + you move CH8 right after the 3 short beeps</td><td>10 m</td><td>proves the take-over on the real drone: <code>you took over</code></td><td>the script lets go at once</td></tr><tr><td>3</td><td>bird easy, flip easy</td><td>10 m</td><td>the first upside-down hits with the fly-back</td><td>bird easy lost 1.6–2.5 m, flip easy 3.3–4.2 m (medians)</td></tr><tr><td>4</td><td>spin, bird, flip medium</td><td>10 m</td><td>—</td><td>—</td></tr><tr><td>5</td><td>spin, bird, flip hard</td><td><b>12 m</b></td><td>your sim bird hard reached 4.66 m from 10.5 m</td><td>flip hard lost 5.0–6.7 m; AirSim rescued 9 of 18 hard flips</td></tr></tbody></table></div><p class="where">Your <code>hit_real.py</code> header (section 8) adds: hard bird and hard flip came closest to the ground, so leave them out at 10 m.</p>
+<div class="warn"><b class="t">Stop for the day if any of these happen</b><code>back NO</code> · <code>NOT CONFIRMED</code> · <code>RESCUED</code> on easy or medium · lowest below 5 m on easy · slide more than 10 m · the fly-back heads the wrong way · anything looks wrong. Then send me the files (chapter 10) before the next flight.</div>
+<div class="analogy"><b class="t">Why spin first</b>A spin keeps the drone flat, so the props always push up: it loses almost no height. A flip turns it upside down, and then the props push it at the ground. Spin first tests the whole chain (buttons, hit, PPO, fly-back, hand-back) with the least to lose.</div></section>
+<section id="c9"><h2><span class="num">9</span>Taking over</h2>
+<p>While the Pi flies, the drone is in GUIDED and your sticks do nothing. <b>CH8 is your brake pedal.</b> ArduPilot only reacts when the switch <b>moves</b>, and it is already on PosHold, so you must flick it.</p><div class="tw"><table class="dt"><thead><tr><th>#</th><th>Do</th></tr></thead><tbody><tr><td>1</td><td>throttle stick to the middle</td></tr><tr><td>2</td><td>flick CH8 to <b>AltHold</b>: it's yours at once, holding height</td></tr><tr><td>3</td><td>if you want PosHold: flick back to PosHold</td></tr></tbody></table></div><div class="tw"><table class="dt"><thead><tr><th>You see</th><th>Do</th></tr></thead><tbody><tr><td>heading for a tree, person, building, road</td><td>CH8 now</td></tr><tr><td>the fly-back goes the wrong way, climbs for no reason, or won't settle</td><td>CH8</td></tr><tr><td>still tumbling after about 2 s (normal 0.5–1.2 s)</td><td>CH8</td></tr><tr><td>about to hit something and nothing else works</td><td>CH7 (motors off, it drops): last resort</td></tr><tr><td>a tumble of under a second that looks scary</td><td>nothing: that's the hit doing its job</td></tr><tr><td>2 long beeps</td><td>nothing: it's already yours in PosHold</td></tr></tbody></table></div><p class="where">Never take over in Stabilize: with the stick in the middle that's about 50 % throttle on a drone that hovers at about 14 %, so it shoots up. If the Pi itself stops in the air, ArduPilot levels and holds height after 3 s by itself; then flick CH8.</p>
+<p>The first 1–2 s of a hit are faster than your thumbs: the script and the rescue handle those. Your job is what the script can't see: obstacles, wind, people.</p></section>
+<section id="c10"><h2><span class="num">10</span>After the session: get the results</h2>
+<p>At home, drone on the bench, props OFF, battery in (so the Pi is on Wi-Fi).</p><div class="step"><div class="sh"><span class="id">A1</span><h4>Quick look on the Pi</h4></div><div class="sb"><p class="where"><b>Where:</b> ssh on the Pi.</p><div class="codewrap"><pre>grep -a &quot;Hit \|REFUSED\|level\|return&quot; ~/Q250_Hardware_Throw_Fly/runs/hit_console.log | tail -n 40
+
+ls -l ~/Q250_Hardware_Throw_Fly/runs/hit_real/</pre><button class="cp">Copy</button></div><p>One <code>Hit …</code> line per hit. Example (your simulator hit 14, 18 Nov):</p><pre class="outp">Hit 14 | bird hard | ppo-policy | turns 1.53/1.47 in 0.58 s | peak rate 23.47 | height lost 5.8 m (lowest 4.66 m) | B hand-over 0.64 s | RECOVERED 0.92 s | drift 10.21 m | back YES 9.4 s | recovered | now POSHOLD</pre><div class="tw"><table class="dt"><thead><tr><th>Part</th><th>Means</th><th>Good</th><th>Look closer if</th></tr></thead><tbody><tr><td>turns 1.53/1.47</td><td>turns done / planned</td><td>about equal</td><td>much less: the 5 m cut stopped it (fine, the safety worked)</td></tr><tr><td>height lost … (lowest …)</td><td>drop from the hit height, lowest point above home</td><td>lowest above 5 m</td><td>lowest below 5 m: next time hit from 12 m</td></tr><tr><td>B hand-over</td><td>s until the PPO had it level and the height hold took over</td><td>0.1–0.7 s (spin about 1.2 s)</td><td>None = never level (rescue or take-over)</td></tr><tr><td>RECOVERED 0.92 s</td><td>level and still</td><td>RECOVERED</td><td>RESCUED = the rescue caught it (counts as failed)</td></tr><tr><td>drift</td><td>furthest from the hit point</td><td>spin under 1 m; bird / flip a few m</td><td>more than 10 m: stop going up the ladder</td></tr><tr><td>back YES 9.4 s</td><td>flew back to the hit point</td><td>YES</td><td>back NO: not within 1 m in 30 s (wind, GPS)</td></tr><tr><td>recovered · now POSHOLD</td><td>how it ended, the mode you got back</td><td>recovered · POSHOLD</td><td>you took over = you moved CH8</td></tr></tbody></table></div><p>The second command lists today's three files with the date in their names.</p><p class="where"><code>grep -a</code> because a pulled battery can leave a few zero bytes at the end of the log.</p></div></div><div class="step"><div class="sh"><span class="id">A2</span><h4>Copy the results to the PC</h4></div><div class="sb"><p class="where"><b>Where:</b> PowerShell on the laptop (not in ssh): type <code>exit</code> first if you're still on the Pi.</p><div class="codewrap"><pre>cd C:\Users\lukas\Desktop\My_Project\AirSim_Project\reinforcement_learning\drone_recovery_v8_real_hardware\Q250_Hardware_Real_Hit_Fly\rpi_model_setup
+
+mkdir runs_real -Force
+
+scp -r jlukas@10.160.112.138:~/Q250_Hardware_Throw_Fly/runs/hit_real .\runs_real\
+
+scp jlukas@10.160.112.138:~/Q250_Hardware_Throw_Fly/runs/hit_console.log .\runs_real\</pre><button class="cp">Copy</button></div><div class="tw"><table class="dt"><thead><tr><th>File</th><th>Holds</th></tr></thead><tbody><tr><td><code>hit_real_&lt;date&gt;.csv</code></td><td>one line per hit: type, level, turns, height before, lowest, lost, recovered, rescued, drift, back, volt</td></tr><tr><td><code>hit_real_&lt;date&gt;_steps.csv</code></td><td>every 50 Hz step: phase, tilt, rate, height, speeds, north/east from the hit point</td></tr><tr><td><code>hit_real_&lt;date&gt;.json</code></td><td>settings (version, limits, hover) + every hit</td></tr><tr><td><code>hit_console.log</code></td><td>every REFUSED, level and return line (refusals are not in the .csv)</td></tr></tbody></table></div></div></div><div class="step"><div class="sh"><span class="id">A3</span><h4>The flight controller's own log</h4></div><div class="sb"><p class="where"><b>Where:</b> Mission Planner, USB connected → DATA → DataFlash Logs → Download DataFlash Log Via Mavlink.</p><p>Pick the newest <code>.bin</code> (the biggest one with today's time). It has the real motor outputs, voltage and current, which the Pi files don't.</p></div></div><div class="step"><div class="sh"><span class="id">A4</span><h4>Send me</h4></div><div class="sb"><p>The three files from A2, <code>hit_console.log</code>, the <code>.bin</code> from A3, and the video if you have it. I'll compare each hit with the simulator, the same way as for the throws.</p></div></div><div class="step"><div class="sh"><span class="id">A5</span><h4>Only if the next day is a throw day</h4></div><div class="sb"><p class="where"><b>Where:</b> ssh on the Pi.</p><div class="codewrap"><pre>sudo systemctl disable --now hit
+
+sudo systemctl enable throw
+
+systemctl is-enabled throw hit</pre><button class="cp">Copy</button></div><p>Expected: <code>enabled</code> then <code>disabled</code>. The motor values are already the throw-day values (chapter 4, M4).</p></div></div></section>
+<section id="c11"><h2><span class="num">11</span>Troubleshooting</h2><div class="tw"><table class="dt"><thead><tr><th>You see</th><th>Cause</th><th>Do</th></tr></thead><tbody><tr><td><code>AttributeError: module 'throw_real' has no attribute 'ParamKeeper'</code></td><td>old <code>throw_real.py</code> next to the new <code>hit_real.py</code></td><td>copy all four again (chapter 2, P4)</td></tr><tr><td><code>No models/round1_final.onnx</code></td><td>model missing on the Pi</td><td>chapter 2, P3</td></tr><tr><td><code>The FC does not send …</code> / <code>NO HEARTBEAT</code></td><td>wiring or <code>SERIAL2</code></td><td>chapter 3, S5; chapter 4, M2</td></tr><tr><td><code>--check</code> says the port is busy / no data</td><td>a service still has the port</td><td><code>sudo systemctl stop throw hit</code></td></tr><tr><td>start tune but no high beep</td><td>the throw service started</td><td>chapter 3, S7 (HIT day)</td></tr><tr><td>no start sound after 3 min</td><td>no GPS yet, or the script stops at start</td><td><code>tail -n 30 ~/Q250_Hardware_Throw_Fly/runs/hit_console.log</code>, send it to me</td></tr><tr><td>no beeps on the right buttons</td><td>button below 1700, or <code>RC14–16_OPTION</code> not 0</td><td>chapter 4, M2 and M5</td></tr><tr><td><code>REFUSED: height</code></td><td>below 8 m</td><td>climb to 10 m</td></tr><tr><td><code>REFUSED: throttle stick middle (CH3 1320)</code></td><td>stick not centred (below 1400 PosHold sinks, above 1600 it climbs)</td><td>centre it</td></tr><tr><td><code>REFUSED: … within 5 m of the start point (6.2 m)</code></td><td>drifted from the middle</td><td>fly back to the middle, press again</td></tr><tr><td><code>REFUSED: GPS 3D fix + EKF GPS</code></td><td>CH6 not middle, or GPS weak</td><td>CH6 middle before the battery goes in; wait for satellites</td></tr><tr><td><code>REFUSED: thrust switch OFF + limits (NO ANSWER)</code></td><td>parameter read lost on the link</td><td>press again; if it repeats, land and check the link</td></tr><tr><td><code>[params] NOT CONFIRMED</code> + 2 long beeps</td><td>the FC didn't echo a setting back</td><td>land; check <code>GUID_OPTIONS</code> is 0 before flying again</td></tr><tr><td><code>back NO</code> on a calm day</td><td>GPS poor, or EKF jumps</td><td>stop for the day; send me the files</td></tr></tbody></table></div></section>
+<section id="c12"><h2><span class="num">12</span>Quick card</h2>
+<p>The whole thing on one screen, once chapters 2–5 have been done.</p><div class="tw"><table class="dt"><thead><tr><th>When</th><th>Where</th><th>Do</th></tr></thead><tbody><tr><td>Night before</td><td>Pi (ssh)</td><td><code>systemctl is-enabled throw hit</code> → disabled, enabled. Charge batteries</td></tr><tr><td>Night before</td><td>Mission Planner</td><td>nothing to change: <code>MOT_SPIN_ARM 0</code>, <code>MOT_SPOOL_TIME 0.25</code> stay as on throw days</td></tr><tr><td>Field</td><td>drone</td><td>middle of the field, CH6 middle, battery in → 1 long + 2 short + 1 high</td></tr><tr><td>Field</td><td>radio</td><td>ground button test: CH15, CH16, CH14, CH13 → 2, 3, 1 high, then 2 long</td></tr><tr><td>Field</td><td>fly</td><td>arm behind it, take off AltHold, Simple-mode test at 3 m, CH13 at 3 m → refused</td></tr><tr><td>Field</td><td>fly</td><td>PosHold, 10 m, stick middle → right button, left button → watch → 2 long beeps</td></tr><tr><td>Field</td><td>stop rules</td><td>chapter 8; finger on CH8 the whole time</td></tr><tr><td>Home</td><td>PC</td><td>copy <code>runs/hit_real</code> + <code>hit_console.log</code>, download the <code>.bin</code>, send them</td></tr></tbody></table></div></section>
+</main></div>
+<script>
+/* ---------- book navigation ---------- */
+(function(){
+  var DESC={"cover": "Start here", "c1": "Hardware, files, channels, wiring", "c2": "ping, model check, scp", "c3": "serial, packages, hit.service, HIT day", "c4": "Firmware, parameters, Simple mode, motor values, buttons", "c5": "--check and the autostart test", "c6": "Live log, every button, CH7/CH8, go / no-go", "c7": "Conditions, the 11 steps, the checks", "c8": "The ladder, stop rules", "c9": "CH8 is your brake", "c10": "Log, scp, .bin, read a Hit line", "c11": "Symptom, cause, fix", "c12": "One screen for the day"};
+  var secs=[].slice.call(document.querySelectorAll('#main > section'));
+  var order=secs.map(function(s){return s.id});
+  var title=function(s){var h=s.querySelector('h2');return h?h.textContent.replace(/^\s*\d+\s*/,'').trim():'Cover'};
+  var toc=document.getElementById('toc'),bar=document.getElementById('barTitle');
+  /* assign ids to sub-targets */
+  var subs={};
+  secs.forEach(function(s){
+    if(s.id==='cover'){subs[s.id]=[];return}
+    var list=[],n=0;
+    s.querySelectorAll('h3,.step').forEach(function(el){
+      n++;var id=s.id+'-'+n;el.id=id;
+      var lab,tag='';
+      if(el.classList.contains('step')){tag=el.querySelector('.id').textContent;var hh=el.querySelector('h4').cloneNode(true);[].forEach.call(hh.querySelectorAll('.tag'),function(z){z.remove()});lab=hh.textContent}
+      else{lab=el.textContent.replace(/\u00a0/g,' ').trim()}
+      list.push({id:id,tag:tag,lab:lab,el:el});
+    });
+    subs[s.id]=list;
+  });
+  /* contents sidebar */
+  var h='<div class="tt">Q250 Real Hit Guide</div><div class="st">Real drone, in-flight hits</div>';
+  h+='<a class="ch" href="#cover" data-ch="cover"><b>&#9733;</b>Cover</a>';
+  secs.forEach(function(s,i){
+    if(s.id==='cover')return;
+    h+='<div data-g="'+s.id+'"><a class="ch" href="#'+s.id+'" data-ch="'+s.id+'"><b>'+i+'</b><span>'+title(s)+'</span></a><div class="subs" hidden>';
+    subs[s.id].forEach(function(x){h+='<a href="#'+x.id+'" data-sub="'+x.id+'">'+(x.tag?'<i>'+x.tag+'</i>':'')+'<span>'+x.lab.replace(/^[A-Z]\d\s*/,'')+'</span></a>'});
+    h+='</div></div>';
+  });
+  toc.innerHTML=h;
+  /* cover contents grid */
+  var c='<h3>Contents</h3><div class="ctoc">';
+  secs.forEach(function(s,i){if(s.id==='cover')return;c+='<a href="#'+s.id+'"><b class="n">'+i+'</b><div><strong>'+title(s)+'</strong><span>'+DESC[s.id]+'</span></div></a>'});
+  c+='</div><a class="start" href="#c1">Start reading &rarr;</a>';
+  document.getElementById('coverToc').innerHTML=c;
+  /* prev / next */
+  secs.forEach(function(s,i){
+    var d=document.createElement('div');d.className='pn';
+    var p=secs[i-1],n=secs[i+1],t='';
+    if(p)t+='<a class="pv" href="#'+p.id+'"><small>&larr; Previous</small><b>'+title(p)+'</b></a>';
+    if(n)t+='<a class="nx" href="#'+n.id+'"><small>Next &rarr;</small><b>'+title(n)+'</b></a>';
+    else t+='<a class="nx" href="#cover"><small>The end</small><b>Back to the cover</b></a>';
+    d.innerHTML=t;s.appendChild(d);
+  });
+  function cur(){return order.indexOf((location.hash||'#cover').slice(1).split('-')[0])}
+  function show(scrollTo){
+    var id=(location.hash||'#cover').slice(1),ch=id.split('-')[0];
+    if(order.indexOf(ch)<0){ch='cover';id='cover'}
+    secs.forEach(function(s){s.hidden=(s.id!==ch)});
+    toc.querySelectorAll('a.ch').forEach(function(a){a.classList.toggle('cur',a.dataset.ch===ch)});
+    toc.querySelectorAll('.subs').forEach(function(d){d.hidden=(d.parentNode.dataset.g!==ch)});
+    var i=order.indexOf(ch);bar.textContent=ch==='cover'?'Cover':'Chapter '+i+' of '+(order.length-1)+' · '+title(secs[i]);
+    document.body.classList.remove('open');
+    window.dispatchEvent(new Event('resize'));
+    var target=id!==ch?document.getElementById(id):null;
+    if(target)target.scrollIntoView();else if(scrollTo!==false)window.scrollTo(0,0);
+    spy();
+  }
+  function spy(){
+    var ch=order[cur()<0?0:cur()],act=null;
+    (subs[ch]||[]).forEach(function(x){if(x.el.getBoundingClientRect().top<140)act=x.id});
+    toc.querySelectorAll('.subs a').forEach(function(a){a.classList.toggle('on',a.dataset.sub===act)});
+  }
+  var tk=false;addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(function(){tk=false;spy()})}});
+  addEventListener('hashchange',function(){show()});
+  document.getElementById('menuBtn').onclick=function(){document.body.classList.add('open')};
+  document.getElementById('scrim').onclick=function(){document.body.classList.remove('open')};
+  addEventListener('keydown',function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey)return;var t=(e.target.tagName||'').toLowerCase();if(t==='input'||t==='select'||t==='textarea')return;
+    var i=cur();if(e.key==='ArrowRight'&&i<order.length-1)location.hash=order[i+1];if(e.key==='ArrowLeft'&&i>0)location.hash=order[i-1];
+    if(e.key==='Escape')document.body.classList.remove('open');
+  });
+  show(false);
+})();
+</script>
+<script>
+document.addEventListener('click',function(e){
+  var b=e.target.closest('.cp'); if(!b) return;
+  var el=b.parentNode.querySelector('pre'); var txt=el.innerText;
+  function done(){var o=b.textContent;b.textContent='Copied';b.classList.add('ok');setTimeout(function(){b.textContent=o;b.classList.remove('ok')},1400)}
+  function fallback(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r)}
+  try{navigator.clipboard.writeText(txt).then(done,fallback)}catch(x){fallback()}
+});
+</script></body></html>
