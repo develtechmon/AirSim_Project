@@ -1,0 +1,13 @@
+n,type,level,mode,date,planned_turns,turns,impact_s,hit_cut,peak_rate_rads,peak_tilt_deg,height_before_m,lowest_m,height_lost_m,b_handover_s,recovered,recovered_s,rescued,ended,back_mode,drift_m,returned,return_s,back_err_m,volt
+1,spin,medium,ppo-policy,2026-11-30T03:26:03,2.19,2.19,2.05,False,11.35,0.6,10.4,10.39,0.01,1.24,True,1.24,False,recovered,POSHOLD,0.34,True,3.3,0.06,15.3
+2,bird,medium,ppo-policy,2026-11-30T03:26:15,0.95,0.96,0.4,False,22.38,169.4,10.43,8.72,1.7,0.39,True,0.39,False,recovered,POSHOLD,1.6,True,4.5,0.06,15.3
+3,flip,medium,ppo-policy,2026-11-30T03:26:28,1.84,1.86,0.73,False,23.0,170.7,10.45,7.7,2.75,0.32,True,0.47,False,recovered,POSHOLD,3.57,True,5.9,0.1,15.3
+4,spin,medium,ppo-policy,2026-11-30T03:26:51,1.82,0.62,1.07,False,7.26,0.4,10.35,10.35,0.0,,False,,False,you took over,ALT_HOLD,0.01,False,0.0,,15.3
+5,spin,hard,ppo-policy,2026-11-30T03:28:01,2.63,2.65,2.3,False,11.47,0.4,10.3,10.29,0.01,1.17,True,1.26,False,recovered,POSHOLD,0.28,True,3.4,0.08,15.3
+6,bird,hard,ppo-policy,2026-11-30T03:28:18,1.22,1.23,0.48,False,21.37,171.8,10.34,6.69,3.64,0.54,True,0.73,False,recovered,POSHOLD,8.46,True,9.3,0.15,15.3
+7,flip,hard,ppo-policy,2026-11-30T03:28:32,2.71,2.64,0.95,True,24.46,176.6,10.36,4.96,5.4,0.37,True,0.64,False,recovered,POSHOLD,2.06,True,6.0,0.14,15.3
+8,spin,hard,ppo-policy,2026-11-30T03:28:55,2.76,0.62,1.07,False,7.27,0.3,10.49,10.48,0.0,,False,,False,you took over,ALT_HOLD,0.02,False,0.0,,15.3
+9,spin,hard,ppo-policy,2026-11-30T03:29:45,2.71,2.76,2.36,False,11.53,0.3,10.33,10.31,0.01,1.2,True,1.29,False,recovered,POSHOLD,0.25,True,3.4,0.07,15.3
+10,bird,hard,ppo-policy,2026-11-30T03:30:02,1.2,1.2,0.48,False,20.63,168.7,10.36,6.82,3.54,0.51,True,0.7,False,recovered,POSHOLD,7.8,True,9.1,0.14,15.3
+11,flip,hard,ppo-policy,2026-11-30T03:30:16,2.64,2.56,0.92,True,23.2,177.4,10.4,4.68,5.72,0.42,True,0.67,False,recovered,POSHOLD,1.67,True,6.1,0.14,15.3
+12,spin,hard,ppo-policy,2026-11-30T03:30:38,2.76,0.57,1.03,False,6.91,0.3,10.2,10.2,0.0,,False,,False,you took over,ALT_HOLD,0.02,False,0.0,,15.3
