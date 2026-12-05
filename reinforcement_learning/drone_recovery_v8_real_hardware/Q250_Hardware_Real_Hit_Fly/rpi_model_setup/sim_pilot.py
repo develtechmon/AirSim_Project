@@ -77,7 +77,7 @@ os.environ["MAVLINK20"] = "1"
 from pymavlink import mavutil
 
 ALTHOLD, POSHOLD = 1300, 1425          # CH8 positions for FLTMODE2 (AltHold) and FLTMODE3 (PosHold)
-YOUR_VALUES = {"FLTMODE1": 0, "FLTMODE2": 2, "FLTMODE3": 16, "FLTMODE4": 0, "FLTMODE5": 0, "FLTMODE6": 5,
+YOUR_VALUES = {"FLTMODE1": 0, "FLTMODE2": 2, "FLTMODE3": 16, "FLTMODE4": 0, "FLTMODE5": 6, "FLTMODE6": 5,
                "FLTMODE_CH": 8, "RC9_OPTION": 154, "MOT_SPIN_ARM": 0, "MOT_SPOOL_TIME": 0.25, "RC5_OPTION": 0,
                "SIM_BATT_VOLTAGE": 15.3, "SIM_IMU_POS_Z": 0.02, "RC7_OPTION": 81}
 THROWS = {"up": ((0, 0, -30), (0, 0, 0)),          # field C: straight up
