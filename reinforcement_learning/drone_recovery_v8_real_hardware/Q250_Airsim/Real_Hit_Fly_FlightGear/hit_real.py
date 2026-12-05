@@ -4,6 +4,7 @@ hit_real.py - IN-FLIGHT HIT TEST: you hover the 5-inch Q250, flip a switch, the 
 The real-drone twin of impact_check.py. SITL 13 Nov 2026 (b): PPO + Option B from 10 m - 21 hits, 0 ground contact.
 Same Pi, wiring, model and link as throw_real.py (it imports its helpers - keep both files in the folder).
 Version 12 Nov 2026 (a): first version. Recovery = PPO + Option B (PPO levels, height hold brakes, ArduPilot holds).
+Version 5 Dec 2026 (f): the field circle is centred where you ARM (not where the script started) and is 30 m (s. 13).
 Version 13 Nov 2026 (b): RESCUE FIX + 10 m SETTINGS (section 8). (a) only ended the full-thrust rescue when 'calm'
 (not moving up OR down) - full thrust makes it climb, so it never ended: SITL rescue at 10 m climbed to 243 m.
 (b) switches full thrust OFF as soon as it is upright and climbing (tilt < 30, rising > 0.3 m/s); ArduPilot's
@@ -25,7 +26,7 @@ GUIDED hold (which knows the real hover) then holds the height. SITL: never abov
     | RETURN_OK_M  | 1.0                  | e: m from the hit point that counts as 'back'                |
     | MIN_VOLT     | 14.4                 | V in the air under load (4S, 3.6 V per cell)                 |
 
-1. HOW TO RUN  (Pi, folder Q250_Hardware_Throw_Fly)
+1. HOW TO RUN  (Pi, folder Q250_Hardware_Hit_Fly)
 ------------------------------------------------------------------------------------------------------
     FIELD: AUTOSTART, no laptop (section 12). Battery in -> the Pi starts hit_real.py by itself ->
     start tune + 1 HIGH beep (= hit_real, level easy) -> fly. Printout: runs/hit_console.log.
@@ -34,17 +35,18 @@ GUIDED hold (which knows the real hover) then holds the height. SITL: never abov
 
     sudo systemctl stop throw hit
 
-    tmux new -s hit
+    cd ~/Q250_Hardware_Hit_Fly
 
-    cd ~/Q250_Hardware_Throw_Fly
+    MAVLINK20=1 python3 hit_real.py --check        (bench: link, the 6 buttons, buzzer - never arms, never moves)
 
-    python3 hit_real.py --check                    (bench: link, the 6 buttons, buzzer - never arms, never moves)
+    MAVLINK20=1 python3 hit_real.py                (PPO + Option B; starts at easy, change level with the right buttons)
 
-    python3 hit_real.py                            (PPO + Option B; starts at easy, change level with the right buttons)
+    MAVLINK20=1 python3 hit_real.py --level medium (only sets the STARTING level - the right buttons still change it)
 
-    python3 hit_real.py --level medium             (only sets the STARTING level - the right buttons still change it)
+    MAVLINK20=1 python3 hit_real.py --mode attitude-rule   (the rule, for comparison - same hits)
 
-    python3 hit_real.py --mode attitude-rule       (the rule, for comparison - same hits)
+    MAVLINK20=1 = "the FC talks MAVLink 2" (5 Dec): without it the beeps can be silent for a whole run.
+    hit.service sets it for the autostart (Environment=MAVLINK20=1).
 
     SITL test (WSL, simulator running): add --conn tcp:127.0.0.1:5762 --baud 115200 - the ONLY difference.
     After the session: the autostart you chose for the day starts again at the next power-up (section 12).
@@ -53,7 +55,8 @@ GUIDED hold (which knows the real hover) then holds the height. SITL: never abov
 ------------------------------------------------------------------------------------------------------
     | You hear          | Means                                            | Do                            |
     |-------------------|--------------------------------------------------|-------------------------------|
-    | 1 long + 2 short  | Pi started, PPO (1 long + 1 short = rule)        | wait for the high beep(s)     |
+    | 1 long + 1 short  | Pi started (the 2nd short of the PPO tune is cut | wait for the high beep(s)     |
+    |                   | by the high beep - PPO and rule sound the same)  |                               |
     | THEN 1 HIGH beep  | ...and it is HIT_REAL (level easy). throw_real    | take off yourself, PosHold    |
     |                   | never plays this - no high beep = THROW service  |                               |
     | 3 short beeps     | checks passed - the hit starts NOW               | hands off the sticks (middle) |
@@ -89,6 +92,8 @@ GUIDED hold (which knows the real hover) then holds the height. SITL: never abov
     | 4 | sticks                 | throttle 1400-1600 (middle)   | PosHold holds height when handed back    |
     | 5 | GPS / EKF              | 3D fix >= 5 sats, EKF GPS     | GUIDED hold needs a position             |
     | 6 | battery                | >= 14.4 V (under load)        | enough thrust to brake                   |
+    | 7 | centre                 | <= FIELD_R_M (30 m) from where| safety net only (f: you choose a safe    |
+    |   |                        | you ARMED                     | spot by eye; section 13)                 |
 
 5. TAKE OVER / ABORT  (any time)
 ------------------------------------------------------------------------------------------------------
@@ -162,7 +167,7 @@ GUIDED hold (which knows the real hover) then holds the height. SITL: never abov
     | Number        | Value | Means                                                                        |
     |---------------|-------|------------------------------------------------------------------------------|
     | FIELD_R_M     | 5.0 m | the spot where you START the script is the middle of the field. A hit further  |
-    |               |       | than this from it is REFUSED - fly back to the middle, then switch ON          |
+    |               |       | than this from it is REFUSED (f, 5 Dec: where you ARM, and 30 m - s. 13)       |
     | DRIFT_MAX_M   | 4.0 m | drift from the HIT POINT. Past this the 10 s GUIDED hold is skipped and the    |
     |               |       | drone is handed back to your mode as soon as it is level, so you can fly back  |
     | DRIFT_WARN_M  | 2.5 m | only printed: "[drift] 2.8 m from the hit point"                               |
@@ -223,17 +228,40 @@ GUIDED hold (which knows the real hover) then holds the height. SITL: never abov
     the two can never run together - one serial port). You choose the job of the day AT HOME:
     | Day        | Commands (Pi, at home)                                      | Start sound in the field      |
     |------------|-------------------------------------------------------------|-------------------------------|
-    | HIT day    | sudo systemctl disable --now throw                          | 1 long + 2 short, then 1 HIGH |
+    | HIT day    | sudo systemctl disable --now throw                          | 1 long + 1 short, then 1 HIGH |
     |            | sudo systemctl enable hit                                   |                               |
     | THROW day  | sudo systemctl disable --now hit                            | 1 long + 2 short only         |
     |            | sudo systemctl enable throw                                 |                               |
     | check      | systemctl is-enabled throw hit                              | one 'enabled', one 'disabled' |
-    Power the drone up IN THE MIDDLE OF THE FIELD: the spot where the script starts = the centre for the
-    5 m check. If it ever restarts (crash), the new spot is where the drone is then.
+    f (5 Dec): the centre for the 5 m check is where you ARM (section 13). Arm on your marker.
     Crash / no GPS yet -> systemd starts it again after 5 s. Printout: runs/hit_console.log (read at home:
     grep -a "Hit \|REFUSED\|level\|return" runs/hit_console.log | tail -n 40).
     systemctl stop hit = Ctrl+C: parameters put back + confirmed, files saved. Pulling the battery loses
     nothing either: the files are written after EVERY hit, and the parameters are confirmed after every hit.
+
+13. VERSION f (5 Dec 2026): THE FIELD CIRCLE IS CENTRED WHERE YOU ARM, AND IS 30 m
+------------------------------------------------------------------------------------------------------
+    Field test 5 Dec: 13 presses, 9 REFUSED "within 5 m of the start point" (5.5 - 14.4 m) although you
+    hovered over your marker. The centre was saved when the script STARTED = the first GPS position
+    (battery put in indoors and carried out; the first GPS fix is also a few metres off).
+    | What               | e (18 Nov)                              | f (5 Dec)                                |
+    |--------------------|-----------------------------------------|------------------------------------------|
+    | centre of the      | where the script started (first GPS fix)| where you ARM (CH9). Every new arming     |
+    | circle             |                                         | moves it (land on the marker, re-arm)    |
+    |                    |                                         | Before the first arming: the start spot  |
+    | printout           | -                                       | "[centre] armed here - this spot is now  |
+    |                    |                                         | the centre of the 30 m circle"           |
+    | WAIT line          | ... | height 17.2 m | ...               | ... | height 17.2 m | centre 3.4 m | ...  |
+    | refusal text       | within 5 m of the start point (7.0 m)   | within 30 m of the centre (35.0 m)       |
+    | FIELD_R_M          | 5 m - you cannot judge 5 m from the     | 30 m - YOU choose a safe spot by eye; the|
+    |                    | ground at 10-17 m (5 Dec: 9 refusals at | check only stops a hit if something is   |
+    |                    | 5.5 - 14.4 m)                           | badly wrong (GPS jump, drifted far away) |
+    Keep about 25-30 m of open space around the spot where you start a hit: the real easy flip (5 Dec)
+    slid 19 m before it flew back. The fly-back target is still the HIT point of THAT hit (spot =
+    link.pos at the start of every one_hit), never the arming point: hit at A -> back to A, move to B,
+    hit at B -> back to B (5 Dec real: 0.22 m and 0.13 m from two different hit points).
+    Nothing else changes: the hit, the recovery, the fly-back, every other check.
+    SITL check: your usual  py .\sim_pilot.py hits --level easy  and  py .\sim_pilot.py hitsafety .
 """
 
 import argparse
@@ -267,8 +295,8 @@ RETURN_OK_M = 1.0          # e: m from the hit point = 'back' (fly_back uses 0.5
 RETURN_STILL_S = 2.0       # e: s it must sit still at the hit point before it is handed back to you
 RECOVER_MAX_S = 8.0        # s: not calm by then -> GUIDED hold anyway
 MIN_VOLT = 14.4            # V in the air under load (4S)
-FIELD_R_M = 5.0            # c (16 Nov): m. Half of your 10 x 10 m field. A hit further than this from the
-                           #   START POINT (where the script was started) is REFUSED - fly back to the middle first.
+FIELD_R_M = 30.0           # f (5 Dec): m. A hit further than this from where you ARMED is REFUSED. A safety net only:
+                           #   you choose a safe spot by eye (c, 16 Nov: 5 m from the start point - too tight).
 DRIFT_WARN_M = 2.5         # c: m - printed once as a warning, nothing else happens (e: it flies back anyway)
 PILOT_MODES = ("POSHOLD", "LOITER")
 STICK_MID = (1400, 1600)   # throttle stick in the middle (PosHold holds height)
@@ -339,7 +367,7 @@ def checks(link, keeper, guid, limits, home, repair=True):
            ("GPS 3D fix + EKF GPS", fix >= 3 and sats >= tr.MIN_SATS and tr.ekf_gps(link), f"fix {fix}, {sats} sats, EKF {'yes' if tr.ekf_gps(link) else 'NO'}"),
            (f"battery >= {MIN_VOLT} V", tr.volts(link) >= MIN_VOLT, f"{tr.volts(link):.2f} V"),
            ("thrust switch OFF + limits", sw_ok, sw_txt),                      # c (guard B)
-           (f"within {FIELD_R_M:.0f} m of the start point", d is not None and d <= FIELD_R_M, f"{d:.1f} m" if d is not None else "no position")]   # c (10 x 10 m field)
+           (f"within {FIELD_R_M:.0f} m of the centre", d is not None and d <= FIELD_R_M, f"{d:.1f} m" if d is not None else "no position")]   # c (10 x 10 m field); f: centre = arming spot
     return all(c[1] for c in out), out
 
 
@@ -627,12 +655,13 @@ def main(args):
         raise SystemExit("Could not read the ATC_ACCEL limits - not hitting without them")
     keeper = tr.ParamKeeper(link)                                # c (guard A)
     link.update()
-    home = link.pos.copy()                                       # c: the middle of your field = where you start me
+    home = link.pos.copy()                                       # c: the middle of your field = where you start me ...
+    was_armed = link.armed                                       # f (5 Dec): ... until you ARM - then where you armed
     rng = np.random.RandomState(int(time.time()))
     OUT.mkdir(parents=True, exist_ok=True)
     base = OUT / f"hit_real_{datetime.datetime.now().strftime('%Y%m%d_%H%M%S')}"
     meta = {"date": datetime.datetime.now().isoformat(timespec="seconds"), "mode": args.mode, "level": args.level,
-            "hover": hover, "model": net.source if net else None, "version": "e (18 Nov 2026)", "option_b": True,
+            "hover": hover, "model": net.source if net else None, "version": "f (5 Dec 2026)", "option_b": True, "centre": "where you arm (f)",
             "min_height_m": MIN_HEIGHT_M, "cut_height_m": CUT_HEIGHT_M, "rescue_m": RESCUE_M,
             "field_r_m": FIELD_R_M, "return_max_s": RETURN_MAX_S, "return_ok_m": RETURN_OK_M,
             "hit_ch": HIT_CH, "level_ch": LEVEL_CH, "limits": limits, "guid_options": guid, "rate_ff": ff}
@@ -646,13 +675,17 @@ def main(args):
     time.sleep(1.6)                                              # e-18Nov autostart: let the start tune finish, then
     tr.beep(link, TUNE_LEVEL[level])                             #   1/2/3 HIGH beeps = this is hit_real (not throw_real)
     print(f"[start] start tune + {list(LEVEL_CH.values()).index(level) + 1} high beep(s) = hit_real ready, level {level}")
-    print(f"Pi READY - the spot where you started me is the middle of the field (a hit further than "
+    print(f"Pi READY - ARM on your marker: where you arm is the centre of the field (a hit further than "
           f"{FIELD_R_M:.0f} m from it is refused).")
     print("Take off yourself, climb to 10 m, CH8 POSHOLD, sticks middle. RIGHT button = level (1/2/3 high beeps), "
           "then LEFT button = hit (CH11 flip / CH12 bird / CH13 spin). Ctrl+C to end.")
     try:
         while True:
             link.update()
+            if link.armed and not was_armed and link.pos is not None:   # f (5 Dec): centre = where you ARM
+                home = link.pos.copy()
+                print(f"[centre] armed here - this spot is now the centre of the {FIELD_R_M:.0f} m circle")
+            was_armed = link.armed
             for ch, lv in LEVEL_CH.items():                      # d: right buttons set the level
                 v = tr.rc(link, ch)
                 if v > tr.CH_HIGH >= was[ch]:
@@ -688,7 +721,9 @@ def main(args):
                 tr.ask_data_again(link)
                 h = rel_height(link)
                 fix, sats = tr.gps(link)
-                print(f"WAIT | level {level} | height {('%.1f m' % h) if h is not None else '-'} | {link.mode} {'ARMED' if link.armed else 'disarmed'} | "
+                dc = flat_dist(link.pos, home) if link.pos is not None and home is not None else None   # f
+                print(f"WAIT | level {level} | height {('%.1f m' % h) if h is not None else '-'} | "
+                      f"centre {('%.1f m' % dc) if dc is not None else '-'} | {link.mode} {'ARMED' if link.armed else 'disarmed'} | "
                       f"CH3 {tr.rc(link, 3)} | CH11 {tr.rc(link, 11)} CH12 {tr.rc(link, 12)} CH13 {tr.rc(link, 13)} | "
                       f"GPS {fix} {sats} sats | {tr.volts(link):.2f} V")
                 t_print = time.time()
