@@ -195,7 +195,7 @@ ALT_OK = 3.0               # m
 HSPEED_OK = 3.0            # m/s
 RETURN_MAX_S = 60.0        # s max to fly back to the start point between impacts
 CAP = 3.0                  # impact never longer than CAP x planned time
-HIT = "lead"               # how the impact is made (section 10): "lead" = attitude target LEAD_DEG ahead + body rate
+HIT = "rate"               # how the impact is made (section 10): "lead" = attitude target LEAD_DEG ahead + body rate
                            #   (no stumble), "rate" = old body-rate-only hit (Stage_3_v1 / AirSim results)
 LEAD_DEG = 30.0            # deg the attitude target leads the drone; <= 30 keeps ArduPilot's full spin command
 LEAD_FF_OFF = True         # lead hit: ATC_RATE_FF_ENAB = 0 during the hit only, so ArduPilot uses our target directly

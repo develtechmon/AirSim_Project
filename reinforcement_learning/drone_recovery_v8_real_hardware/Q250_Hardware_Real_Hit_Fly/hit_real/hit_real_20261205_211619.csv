@@ -1,0 +1,10 @@
+n,type,level,mode,date,planned_turns,turns,impact_s,hit_cut,peak_rate_rads,peak_tilt_deg,height_before_m,lowest_m,height_lost_m,b_handover_s,recovered,recovered_s,rescued,ended,back_mode,drift_m,returned,return_s,back_err_m,volt
+1,spin,easy,ppo-policy,2026-12-05T21:17:21,1.46,1.48,1.04,False,11.8,13.3,13.46,13.28,0.18,0.47,True,0.7,False,recovered,POSHOLD,3.47,True,6.0,0.25,15.06
+2,flip,easy,ppo-policy,2026-12-05T21:17:53,1.65,1.67,1.16,False,23.5,119.2,13.7,8.65,5.05,0.8,True,1.2,False,recovered,POSHOLD,28.44,True,19.4,0.15,14.96
+3,bird,easy,ppo-policy,2026-12-05T21:18:21,0.76,0.77,0.59,False,17.88,146.5,14.78,7.42,7.36,0.68,True,1.32,False,recovered,POSHOLD,8.87,True,8.4,0.24,14.88
+4,spin,medium,ppo-policy,2026-12-05T21:18:40,1.93,1.96,1.33,False,11.97,13.2,15.92,15.83,0.09,0.3,True,0.48,False,recovered,POSHOLD,3.13,True,5.7,0.18,14.86
+5,flip,medium,ppo-policy,2026-12-05T21:19:26,1.97,1.99,1.19,False,21.32,123.1,17.13,15.04,2.09,0.4,True,0.66,False,recovered,POSHOLD,29.47,True,21.2,0.13,14.76
+6,bird,medium,ppo-policy,2026-12-05T21:19:46,0.95,1.0,0.79,False,19.78,115.6,17.59,12.26,5.33,1.04,True,1.28,False,recovered,POSHOLD,4.72,True,6.6,0.11,14.7
+7,spin,hard,ppo-policy,2026-12-05T21:20:07,2.78,2.8,1.8,False,12.44,21.8,19.46,19.28,0.18,0.32,True,0.6,False,recovered,POSHOLD,6.12,True,7.4,0.25,14.66
+8,flip,hard,ppo-policy,2026-12-05T21:20:37,2.95,2.96,1.97,False,20.81,122.4,19.4,17.26,2.14,0.52,True,0.7,False,recovered,POSHOLD,28.61,True,19.5,0.1,14.64
+9,bird,hard,ppo-policy,2026-12-05T21:21:05,1.12,1.17,0.92,False,20.63,150.5,19.62,14.99,4.63,0.48,True,0.74,False,recovered,POSHOLD,17.64,True,14.1,0.13,14.6
