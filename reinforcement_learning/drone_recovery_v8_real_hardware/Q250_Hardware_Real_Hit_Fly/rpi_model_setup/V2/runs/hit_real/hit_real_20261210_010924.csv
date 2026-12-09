@@ -1,0 +1,5 @@
+n,type,level,mode,date,planned_turns,turns,impact_s,hit_cut,peak_rate_rads,peak_tilt_deg,height_before_m,lowest_m,height_lost_m,b_handover_s,recovered,recovered_s,rescued,ended,back_mode,drift_m,returned,return_s,back_err_m,volt
+1,spin,easy,ppo-policy,2026-12-10T01:11:58,1.78,1.04,3.37,False,2.13,0.2,10.32,10.3,0.02,0.15,True,0.15,False,recovered,POSHOLD,0.21,True,2.0,0.05,15.3
+2,bird,easy,ppo-policy,2026-12-10T01:12:09,0.88,0.88,0.43,False,15.65,159.0,10.32,8.61,1.71,0.15,True,0.36,False,recovered,POSHOLD,0.98,True,4.0,0.09,15.3
+3,flip,easy,ppo-policy,2026-12-10T01:12:23,1.51,1.54,0.65,False,17.08,178.5,10.24,5.85,4.39,0.54,True,0.82,False,recovered,POSHOLD,4.33,True,6.3,0.14,15.3
+4,spin,easy,ppo-policy,2026-12-10T01:12:46,1.68,0.27,1.08,False,2.13,0.2,10.44,10.42,0.02,,False,,False,you took over,ALT_HOLD,0.02,False,0.0,,15.3

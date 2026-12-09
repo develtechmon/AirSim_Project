@@ -1,0 +1,344 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Q250 Wind Test Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+:root{
+  --bg:#f6f4ee; --card:#ffffff; --fg:#1d2623; --muted:#5b6762; --line:#dcd8cb;
+  --accent:#0b6e6e; --accent-soft:#d9eeec; --warn:#a85a00; --warn-soft:#fbead2;
+  --bad:#b3261e; --bad-soft:#f9dedb; --good:#1f7a3d; --good-soft:#dcf0e2;
+  --code-bg:#17201e; --code-fg:#e4efe9;
+  --c-hit:#c2410c; --c-ppo:#6d3fc4; --c-brake:#b7791f; --c-ret:#0b6e6e;
+  --s-fg:#2f6fb5; --s-as:#d9770a; --grid:#e6e2d6;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121816; --card:#1b2421; --fg:#e6eee9; --muted:#9db0a8; --line:#2f3d38;
+  --accent:#55c4bd; --accent-soft:#17403d; --warn:#f0b35a; --warn-soft:#3b2d14;
+  --bad:#ff8a80; --bad-soft:#40201d; --good:#6fd08e; --good-soft:#16361f;
+  --code-bg:#0b100f; --code-fg:#e4efe9;
+  --c-hit:#ff9a62; --c-ppo:#b79bff; --c-brake:#f0c05a; --c-ret:#55c4bd;
+  --s-fg:#78aef0; --s-as:#f5a53d; --grid:#2a3632; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121816; --card:#1b2421; --fg:#e6eee9; --muted:#9db0a8; --line:#2f3d38;
+  --accent:#55c4bd; --accent-soft:#17403d; --warn:#f0b35a; --warn-soft:#3b2d14;
+  --bad:#ff8a80; --bad-soft:#40201d; --good:#6fd08e; --good-soft:#16361f;
+  --code-bg:#0b100f; --code-fg:#e4efe9;
+  --c-hit:#ff9a62; --c-ppo:#b79bff; --c-brake:#f0c05a; --c-ret:#55c4bd;
+  --s-fg:#78aef0; --s-as:#f5a53d; --grid:#2a3632; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,sans-serif;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:880px;margin:0 auto}
+h1,h2,h3,h4{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,6vw,3rem);letter-spacing:-.02em}
+h2{font-size:1.65rem;margin-top:0;letter-spacing:-.01em}
+h3{font-size:1.2rem;margin:28px 0 8px}
+h4{font-size:1rem;margin:18px 0 6px}
+p{margin:.6em 0;max-width:68ch}
+a{color:var(--accent)}
+code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
+code{font-size:.88em;background:var(--accent-soft);padding:.08em .35em;border-radius:4px;word-break:break-word}
+header.hero{padding:48px 0 20px}
+.eyebrow{font:600 .75rem/1 "Space Grotesk",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.lede{font-size:1.15rem;color:var(--muted);max-width:60ch;margin-top:12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:26px 0 6px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.tile b{display:block;font:700 1.9rem/1.1 "Space Grotesk",sans-serif;color:var(--accent)}
+.tile span{font-size:.85rem;color:var(--muted)}
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);
+  margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:8px max(16px,env(safe-area-inset-left,0px));overflow-x:auto;white-space:nowrap}
+nav.toc a{display:inline-block;text-decoration:none;font-size:.85rem;padding:6px 12px;margin-right:6px;border-radius:99px;border:1px solid var(--line);color:var(--fg);background:var(--card)}
+nav.toc a:hover{border-color:var(--accent);color:var(--accent)}
+section{padding-top:20px;scroll-margin-top:64px}
+.step,h3,[id]{scroll-margin-top:76px}
+section>h2{display:flex;gap:12px;align-items:baseline}
+section>h2 .num{font:600 .9rem "Space Grotesk";color:#fff;background:var(--accent);border-radius:6px;padding:3px 9px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) section>h2 .num{color:#0b100f}}
+:root[data-theme="dark"] section>h2 .num{color:#0b100f}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:16px 0}
+.analogy{border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0}
+.analogy b.t{display:block;font:600 .75rem "Space Grotesk";letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:3px}
+.warn{border-left:4px solid var(--warn);background:var(--warn-soft);border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0}
+.warn b.t{display:block;font:600 .75rem "Space Grotesk";letter-spacing:.1em;text-transform:uppercase;color:var(--warn);margin-bottom:3px}
+.bad{border-left:4px solid var(--bad);background:var(--bad-soft);border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0}
+.bad b.t{display:block;font:600 .75rem "Space Grotesk";letter-spacing:.1em;text-transform:uppercase;color:var(--bad);margin-bottom:3px}
+.step{border:1px solid var(--line);background:var(--card);border-radius:14px;margin:18px 0;overflow:hidden}
+.step>.sh{display:flex;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--accent-soft)}
+.step>.sh .id{font:700 .85rem "Space Grotesk";background:var(--accent);color:#fff;border-radius:6px;padding:3px 9px;flex:none}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .step>.sh .id{color:#0b100f}}
+:root[data-theme="dark"] .step>.sh .id{color:#0b100f}
+.step>.sh h4{margin:0;font-size:1.05rem}
+.step>.sb{padding:6px 18px 16px}
+.where{font-size:.8rem;color:var(--muted);margin:10px 0 0}
+.where b{color:var(--fg)}
+.codewrap{position:relative;margin:8px 0}
+pre{background:var(--code-bg);color:var(--code-fg);border-radius:10px;padding:12px 70px 12px 14px;overflow-x:auto;font-size:.82rem;line-height:1.5;margin:0;white-space:pre}
+.cp{position:absolute;top:8px;right:8px;font:500 .72rem Inter;background:#2c3b36;color:#e4efe9;border:0;border-radius:6px;padding:4px 10px;cursor:pointer}
+.cp:hover{background:#3b5049}
+.cp.ok{background:#1f7a3d}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin:14px 0}
+summary{cursor:pointer;font-weight:600}
+.tw{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{padding:8px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font:600 .72rem "Space Grotesk";letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--bg);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.ok{color:var(--good);font-weight:600}.no{color:var(--bad);font-weight:600}.mid{color:var(--warn);font-weight:600}
+.dt td:first-child{white-space:nowrap}
+.fig{margin:18px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;overflow-x:auto}
+.fig svg{display:block;width:100%;height:auto;min-width:560px}
+.fig.narrow svg{min-width:0}
+.fig figcaption{font-size:.82rem;color:var(--muted);margin-top:8px;max-width:70ch}
+svg text{font-family:Inter,sans-serif;fill:var(--fg)}
+svg .m{fill:var(--muted)}
+svg .box{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+svg .acc{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+svg .ln{stroke:var(--muted);stroke-width:1.5;fill:none}
+svg .grid{stroke:var(--grid);stroke-width:1}
+.pill{display:inline-block;font:600 .72rem "Space Grotesk";padding:2px 9px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.grid2>*{min-width:0}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.calc label{font-size:.75rem;color:var(--muted);display:block}
+.calc input{width:100%;font:500 1rem "JetBrains Mono",monospace;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+/* bar charts */
+.bc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:14px 0}
+.bc h4{margin:0 0 8px}
+.bc .r{display:grid;grid-template-columns:92px minmax(0,1fr);gap:8px;align-items:center;padding:5px 0;border-top:1px solid var(--line)}
+.bc .r:first-of-type{border-top:0}
+.bc .l{font-size:.82rem}
+.bc .bar{display:flex;align-items:center;gap:6px;margin:2px 0}
+.bc .bar i{display:block;height:13px;border-radius:3px;min-width:2px}
+.bc .bar span{font-size:.75rem;color:var(--muted);white-space:nowrap}
+.bc .as i{background:var(--s-as)}.bc .fg i{background:var(--s-fg)}
+/* book layout */
+.book_unused{display:grid;grid-template-columns:270px minmax(0,880px);gap:40px;justify-content:center;max-width:1240px;margin:0 auto}
+#toc{position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;padding:28px 6px 28px 0;font-size:.9rem}
+#toc .tt{font:700 1.05rem "Space Grotesk",sans-serif;margin:0 0 4px}
+#toc .st{font-size:.78rem;color:var(--muted);margin-bottom:14px}
+#toc a{display:flex;gap:10px;align-items:baseline;text-decoration:none;color:var(--fg);padding:6px 10px;border-radius:8px;line-height:1.35}
+#toc a:hover{background:var(--accent-soft)}
+#toc a.ch b{font:600 .75rem "Space Grotesk";color:var(--muted);min-width:1.4em}
+#toc a.ch.cur{background:var(--accent-soft);color:var(--accent);font-weight:600}
+#toc a.ch.cur b{color:var(--accent)}
+#toc .subs{margin:2px 0 8px 22px;border-left:2px solid var(--line);padding-left:6px}
+#toc .subs a{font-size:.8rem;color:var(--muted);padding:4px 8px}
+#toc .subs a.on{color:var(--accent);font-weight:600}
+#toc .subs a i{font:600 .7rem "Space Grotesk";font-style:normal;color:var(--accent);min-width:2em}
+#bar{display:none}
+#scrim{display:none}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:48px 0 8px;padding-top:20px;border-top:1px solid var(--line)}
+.pn a{display:block;text-decoration:none;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;min-width:0}
+.pn a:hover{border-color:var(--accent)}
+.pn a small{display:block;font:600 .7rem "Space Grotesk";letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.pn a b{font:600 1rem "Space Grotesk";color:var(--accent)}
+.pn a.nx{text-align:right;grid-column:2}
+.pn a.pv{grid-column:1}
+#coverToc{margin:30px 0 0}
+#coverToc h3{margin:0 0 12px}
+.ctoc{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.ctoc a{display:flex;gap:12px;text-decoration:none;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}
+.ctoc a:hover{border-color:var(--accent)}
+.ctoc a b.n{font:700 1.4rem "Space Grotesk";color:var(--accent);min-width:1.6em}
+.ctoc a span{display:block;font-size:.82rem;color:var(--muted)}
+.ctoc a strong{display:block}
+.start{display:inline-block;margin-top:18px;background:var(--accent);color:#fff;text-decoration:none;font:600 .95rem "Space Grotesk";padding:10px 20px;border-radius:10px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .start{color:#0b100f}}
+:root[data-theme="dark"] .start{color:#0b100f}
+@media (max-width:980px){
+  .book{display:block}
+  #bar{display:flex;gap:10px;align-items:center;position:sticky;top:env(safe-area-inset-top,0px);z-index:8;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 0;margin-bottom:6px}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+  #bar button{font:600 .85rem Inter;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;padding:6px 12px;cursor:pointer;flex:none}
+  #barTitle{font-size:.85rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #toc{position:fixed;z-index:20;top:0;left:0;height:100vh;height:100dvh;width:min(330px,86vw);background:var(--card);border-right:1px solid var(--line);padding:calc(20px + env(safe-area-inset-top,0px)) 12px 24px max(16px,env(safe-area-inset-left,0px));transform:translateX(-105%);transition:transform .22s}
+  body.open #toc{transform:none}
+  body.open #scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:15}
+}
+@media (prefers-reduced-motion: reduce){#toc{transition:none}}
+/* animation */
+.anim{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:18px 0}
+.anim .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.anim select,.anim button{font:500 .85rem Inter;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);padding:6px 12px;cursor:pointer}
+.anim button.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .anim button.pri{color:#0b100f}}
+:root[data-theme="dark"] .anim button.pri{color:#0b100f}
+.anim input[type=range]{flex:1;min-width:140px;accent-color:var(--accent)}
+.cv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.cv .wide{grid-column:1/-1}
+.cv canvas{width:100%;display:block;background:var(--bg);border:1px solid var(--line);border-radius:10px}
+.phase{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;font-size:.85rem}
+.phase span{padding:3px 10px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+.phase span.on{color:#fff;border-color:transparent}
+.phase span.on.p0{background:var(--c-hit)}.phase span.on.p1{background:var(--c-ppo)}.phase span.on.p2{background:var(--c-brake)}.phase span.on.p3{background:var(--c-ret)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .phase span.on{color:#0b100f}}
+:root[data-theme="dark"] .phase span.on{color:#0b100f}
+.say{font-size:.92rem;margin:8px 0 0;min-height:2.8em}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);margin:6px 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.cheat pre{padding-right:70px}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+@media (max-width:520px){h2{font-size:1.4rem}.step>.sb{padding:4px 12px 14px}.card{padding:14px}}
+/* replay v2 */
+:root{--ground:#cfc6b2}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ground:#4a4234}}
+:root[data-theme="dark"]{--ground:#4a4234}
+.rp{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:16px 0}
+.rp .tabs{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px 10px;align-items:center;margin-bottom:12px}
+.rp .tabs .lab{font:600 .68rem "Space Grotesk",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:right}
+.rp .seg{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.rp button,.rp select{font:500 .82rem Inter,sans-serif;padding:6px 11px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+.rp button:hover{border-color:var(--accent)}
+.rp button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.rp button:focus-visible,.rp select:focus-visible,.rp input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.rp button .dot,#rpOutcome .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:6px;vertical-align:middle}
+.rp .play{font-weight:600;background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.rp .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.rp .ctl input[type=range]{flex:1;min-width:140px;accent-color:var(--accent)}
+.rp .summary{font-size:.85rem;margin:0 0 10px;padding:9px 12px;border-radius:8px;background:var(--bg);border-left:3px solid var(--line);max-width:none}
+.rp .summary.good{border-left-color:var(--good)}.rp .summary.bad{border-left-color:var(--bad)}.rp .summary.warn{border-left-color:var(--warn)}
+.rp .views{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,240px);gap:10px;align-items:start}
+.rp .vlab{font:600 .66rem "Space Grotesk",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 5px}
+.rp canvas{display:block;width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px}
+.rp .legend{margin:10px 0 0}
+.rp .gauges{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}
+.rp .g{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px 10px;min-width:0}
+.rp .g .k{font:600 .6rem "Space Grotesk",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rp .g .v{font:600 1.05rem "JetBrains Mono",monospace;font-variant-numeric:tabular-nums;line-height:1.35}
+.rp .g.hot .v{color:var(--bad)}.rp .g.ok .v{color:var(--good)}.rp .g.mid .v{color:var(--warn)}
+.rp .pills{margin-top:10px;font:500 .78rem "JetBrains Mono",monospace;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.rp .pills b{padding:2px 8px;border-radius:5px;font-weight:600;color:var(--fg);border:1px solid var(--line)}
+.rp .pills b.k-hit{background:var(--bad-soft);color:var(--bad);border-color:transparent}
+.rp .pills b.k-ppo{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+.rp .pills b.k-brake{background:var(--good-soft);color:var(--good);border-color:transparent}
+.rp .pills b.k-return{background:var(--accent-soft);color:var(--s-fg);border-color:transparent}
+.rp .pills b.k-rescue{background:var(--c-ppo);color:#fff;border-color:transparent}
+.rp .notes{margin-top:12px;display:grid;gap:8px}
+.rp .note{padding:9px 12px;border-radius:9px;font-size:.88rem;border-left:3px solid var(--line);background:var(--bg)}
+.rp .note.good{border-left-color:var(--good)}.rp .note.bad{border-left-color:var(--bad)}.rp .note.warn{border-left-color:var(--warn)}
+.rp .note>b:first-child{font:600 .68rem "Space Grotesk",sans-serif;letter-spacing:.08em;display:block;margin-bottom:2px}
+.rp .note.good>b:first-child{color:var(--good)}.rp .note.bad>b:first-child{color:var(--bad)}.rp .note.warn>b:first-child{color:var(--warn)}
+.rp .note p{margin:0;max-width:none}
+#rpOutcome button{font:500 .78rem Inter,sans-serif;padding:3px 7px;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer;margin:3px 3px 0 0}
+#rpOutcome button:hover{border-color:var(--accent)}
+#rpOutcome td{min-width:130px}
+#rpOutcome .sm{font-size:.75rem;color:var(--muted)}
+.rpscroll{max-height:460px;overflow:auto}
+.rpscroll thead th{position:sticky;top:0;z-index:1}
+#rpTable tr.cut td,#rpTable tr.cut td button{color:var(--muted)}
+#rpTable button{font:500 .78rem Inter,sans-serif;padding:2px 8px;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+@media(max-width:680px){.rp .views{grid-template-columns:1fr}.rp .gauges{grid-template-columns:repeat(3,minmax(0,1fr))}.rp .tabs{grid-template-columns:1fr}.rp .tabs .lab{text-align:left}}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .rp button[aria-pressed="true"],:root:not([data-theme="light"]) .rp .pills b.k-rescue{color:#0b100f}}
+:root[data-theme="dark"] .rp button[aria-pressed="true"],:root[data-theme="dark"] .rp .pills b.k-rescue{color:#0b100f}
+#rpTable td{white-space:nowrap}
+.grid2.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:680px){.grid2.pair{grid-template-columns:1fr}}
+
+
+.fig{margin:18px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 10px 4px;overflow-x:auto}
+.fig svg{width:100%;min-width:560px;height:auto;display:block}
+.fig figcaption{font-size:.8rem;color:var(--muted);padding:6px 8px 8px}
+.fig text{font:500 13px Inter,sans-serif;fill:var(--fg);text-anchor:middle}
+.fig text.h{font:700 15px "Space Grotesk",sans-serif}
+.fig text.m{fill:var(--muted);font-size:12px}
+.fig text.lab{fill:var(--accent);font-size:12px;font-weight:600}
+.fig .bx rect{fill:var(--bg);stroke:var(--line);stroke-width:1.5}
+.fig .bx.hl rect{fill:var(--accent-soft);stroke:var(--accent)}
+.fig .ln line{stroke:var(--muted);stroke-width:2}
+.fig .fa{fill:var(--muted)}
+.fig line.br{stroke:var(--line);stroke-width:4;stroke-linecap:round}.fig line.br.hl{stroke:var(--accent)}
+.fig .pad rect{fill:var(--card);stroke:var(--fg);stroke-width:1}.fig .pad text{font-size:11px}
+.fig .w path{fill:none;stroke-width:3}
+.fig .w.tx path{stroke:var(--c-hit)}.fig .w.rx path{stroke:var(--s-fg)}.fig .w.gnd path{stroke:var(--muted)}
+.fig .w.pwr path{stroke:var(--bad)}.fig .w.bat path{stroke:var(--bad);stroke-dasharray:5 4}
+.fig .stick circle{fill:var(--card);stroke:var(--line);stroke-width:2}
+.fig .btn rect{stroke-width:1.5}.fig .btn text{font-size:12px;font-weight:600}
+.fig .btn.hit rect{fill:var(--warn-soft);stroke:var(--c-hit)}.fig .btn.lvl rect{fill:var(--accent-soft);stroke:var(--accent)}
+.fig .ph rect{stroke-width:1.5}
+.fig .ph.you rect{fill:var(--card);stroke:var(--line)}.fig .ph.hit rect{fill:var(--warn-soft);stroke:var(--c-hit)}
+.fig .ph.ppo rect{fill:var(--card);stroke:var(--c-ppo)}.fig .ph.brk rect{fill:var(--card);stroke:var(--c-brake)}
+.fig .ph.ret rect{fill:var(--accent-soft);stroke:var(--c-ret)}
+pre.outp{background:var(--bg);color:var(--fg);border:1px dashed var(--line);padding:10px 14px;font-size:.78rem;margin:8px 0}
+.chk{list-style:none;padding:0;margin:10px 0}.chk li{padding:6px 0 6px 30px;position:relative;border-bottom:1px solid var(--line)}
+.chk li:before{content:"";position:absolute;left:4px;top:10px;width:14px;height:14px;border:2px solid var(--accent);border-radius:4px}
+.tag{display:inline-block;font:600 .7rem "Space Grotesk";letter-spacing:.06em;text-transform:uppercase;border-radius:5px;padding:2px 7px;margin-right:6px;vertical-align:1px}
+.tag.once{background:var(--accent-soft);color:var(--accent)}.tag.chk2{background:var(--good-soft);color:var(--good)}.tag.day{background:var(--warn-soft);color:var(--warn)}
+
+/* buzzer player */
+.bz{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:16px 0}
+.bz .grp{display:grid;grid-template-columns:130px minmax(0,1fr);gap:8px 10px;align-items:center;margin-bottom:8px}
+.bz .lab{font:600 .68rem "Space Grotesk",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:right}
+.bz .seg{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.bz button{font:500 .82rem Inter,sans-serif;padding:6px 11px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+.bz button:hover{border-color:var(--accent)}
+.bz button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.bz button.play{font-weight:600;background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.bz button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.bz .stage{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;margin-top:12px}
+.bz .icon svg{display:block;width:72px;height:72px}
+.bz .icon .body{fill:var(--code-bg);stroke:var(--line);stroke-width:2}
+.bz .icon .hole{fill:var(--muted)}
+.bz .icon .ring{fill:none;stroke:var(--accent);stroke-width:3;opacity:0;transform-origin:36px 36px}
+.bz .icon.on .body{stroke:var(--accent)}
+.bz .icon.on .ring{animation:bzr .5s ease-out infinite}.bz .icon.on .ring.r2{animation-delay:.25s}
+@keyframes bzr{from{opacity:.9;transform:scale(.6)}to{opacity:0;transform:scale(1.15)}}
+.bz canvas{display:block;width:100%;height:170px;background:var(--bg);border:1px solid var(--line);border-radius:10px}
+.bz .ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px;font-size:.85rem}
+.bz .ctl .sm{font-size:.75rem;color:var(--muted)}
+.bz .out{display:grid;grid-template-columns:100px minmax(0,1fr);gap:6px 12px;margin-top:12px;font-size:.9rem}
+.bz .out>b{font:600 .68rem "Space Grotesk",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:4px}
+.bz .out code{white-space:normal}
+.bz .nt{margin:10px 0 0;padding:9px 12px;border-radius:9px;font-size:.88rem;border-left:3px solid var(--warn);background:var(--bg);max-width:none}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .bz button[aria-pressed="true"]{color:#0b100f}}
+:root[data-theme="dark"] .bz button[aria-pressed="true"]{color:#0b100f}
+@media(max-width:680px){.bz .grp{grid-template-columns:1fr}.bz .lab{text-align:left}.bz .stage{grid-template-columns:48px minmax(0,1fr)}.bz .icon svg{width:48px;height:48px}.bz .out{grid-template-columns:1fr}}
+@media (prefers-reduced-motion: reduce){.bz .icon.on .ring{animation:none;opacity:.8}}
+</style>
+<style>body{padding-block:0 64px}main.wrap{max-width:880px;margin:0 auto}section{padding-top:8px}</style></head><body>
+<main class="wrap"><header class="hero"><div class="eyebrow">Simulator only · ArduPilot SITL + FlightGear · hit_real.py version f</div><h1>Wind test: hits in simulated wind</h1><p class="lede">How to turn wind on in the simulator, what each setting means, how to run hits in it, and how to turn it off again. Same three windows as always; the wind is a few commands in the MAVProxy window.</p><div class="tiles"><div class="tile"><b>0 scripts</b><span>wind is built into the simulator</span></div><div class="tile"><b>3 settings</b><span>speed, direction, gusts</span></div><div class="tile"><b>10 s</b><span>wait after changing the wind</span></div><div class="tile"><b>SPD 0</b><span>always set back when you finish</span></div></div></header><nav class="toc"><a href="#c1">1 Why</a><a href="#c2">2 Settings</a><a href="#c3">3 Start</a><a href="#c4">4 Run</a><a href="#c5">5 Off</a><a href="#c6">6 Results</a><a href="#c7">7 MAVProxy</a><a href="#c8">8 Card</a></nav><section id="c1"><h2><span class="num">1</span>What the wind test is for</h2><p>The simulator has no wind unless you add it. The real field does. This test adds wind in the simulator (SITL) so you can see how wind changes a hit: how far the drone slides, how much height it loses, and how often the rescue is needed. <b>Simulator only.</b> Nothing here touches the real drone or the Pi.</p><div class="tw"><table class="dt"><thead><tr><th>Why now</th><th>What we saw</th></tr></thead><tbody><tr><td>5 Dec real flip (windy, rain coming)</td><td>slid <b>19 m</b> from the hit point, peak 10.3 m/s; hovering it leaned 5-7° = wind present</td></tr><tr><td>SITL flip easy, no wind</td><td>slid 7-8 m</td></tr><tr><td>Question</td><td>how much of the difference is wind?</td></tr></tbody></table></div><div class="analogy"><b class="t">Analogy: a fan in the room</b>SIM_WIND_SPD is a fan on a fixed speed. SIM_WIND_TURB is someone waving a big board in front of the fan, so the air comes in random puffs. SIM_WIND_DIR is where in the room the fan stands.</div></section><section id="c2"><h2><span class="num">2</span>The wind settings, in plain words</h2><figure class="fig"><svg viewBox="0 0 860 310" role="img" aria-label="Steady wind, gusts and direction">
+<defs><marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fa"/></marker></defs>
+<g class="bx"><rect x="20" y="20" width="250" height="230" rx="12"/></g>
+<text x="145" y="48" class="h">SIM_WIND_SPD</text><text x="145" y="68" class="m">steady wind, same all the time</text>
+<g class="ln"><line x1="50" y1="110" x2="230" y2="110" marker-end="url(#aw)"/><line x1="50" y1="150" x2="230" y2="150" marker-end="url(#aw)"/><line x1="50" y1="190" x2="230" y2="190" marker-end="url(#aw)"/></g>
+<text x="145" y="232" class="lab">e.g. 3 m/s</text>
+<g class="bx"><rect x="305" y="20" width="250" height="230" rx="12"/></g>
+<text x="430" y="48" class="h">SIM_WIND_TURB</text><text x="430" y="68" class="m">random gusts ON TOP</text>
+<g class="w tx"><path d="M335,115 C360,95 380,135 405,112 C430,90 450,130 475,108 C495,92 515,118 525,110"/><path d="M335,160 C355,175 375,140 400,162 C425,182 450,145 475,165 C500,182 515,150 525,160"/><path d="M335,205 C365,190 380,220 410,200 C435,184 455,222 480,204 C500,190 515,212 525,205"/></g>
+<text x="430" y="232" class="lab">strength + direction keep changing</text>
+<g class="bx"><rect x="590" y="20" width="250" height="230" rx="12"/></g>
+<text x="715" y="48" class="h">SIM_WIND_DIR</text><text x="715" y="68" class="m">where the wind comes FROM</text>
+<circle cx="715" cy="150" r="62" class="box"/>
+<text x="715" y="98" class="m">N 0</text><text x="790" y="154" class="m">E 90</text><text x="715" y="226" class="m">S 180</text><text x="640" y="154" class="m">W 270</text>
+<g class="ln"><line x1="770" y1="150" x2="672" y2="150" marker-end="url(#aw)"/></g>
+<text x="715" y="140" class="lab">90 = from the east</text>
+<text x="430" y="278" class="m">SPD and TURB add together: SPD 3 + TURB 2 = about 3 m/s from the east,</text><text x="430" y="296" class="m">with gusts of about ±2 m/s from changing directions, plus small up / down drafts</text>
+</svg><figcaption>Checked in the ArduPilot source of your simulator: the wind vector is built from SIM_WIND_DIR and then reversed, so the number is the direction the wind comes from (like a weather report). Gusts are random with a size of SIM_WIND_TURB m/s, smoothed so they change gradually.</figcaption></figure><div class="tw"><table class="dt"><thead><tr><th>Setting</th><th>Unit</th><th>Default</th><th>Means</th><th>0 means</th></tr></thead><tbody><tr><td><code>SIM_WIND_SPD</code></td><td>m/s</td><td>0</td><td>steady wind speed</td><td>no steady wind</td></tr><tr><td><code>SIM_WIND_DIR</code></td><td>degrees</td><td>180</td><td>where the wind comes <b>from</b>: 0 north, 90 east, 180 south, 270 west</td><td>from the north</td></tr><tr><td><code>SIM_WIND_TURB</code></td><td>m/s</td><td>0</td><td>size of the random gusts on top of the steady wind (they also go up and down a little)</td><td>no gusts</td></tr><tr><td><code>SIM_WIND_TC</code></td><td>s</td><td>5</td><td>how fast a change you type takes effect. You do not need to change it</td><td>—</td></tr></tbody></table></div><h3>How strong is that? (m/s to everyday words)</h3><div class="tw"><table class="dt"><thead><tr><th>SIM_WIND_SPD</th><th>km/h</th><th>Feels like</th><th>Real hits in this wind?</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>calm</td><td><span class="ok">yes</span></td></tr><tr><td>1-3</td><td>4-11</td><td>light breeze: leaves rustle</td><td><span class="ok">yes</span></td></tr><tr><td>3-5</td><td>11-19</td><td>gentle breeze: small twigs move, flags flutter</td><td><span class="mid">careful: watch the first hit</span></td></tr><tr><td>5.5-8</td><td>20-29</td><td>moderate breeze: dust, loose paper, small branches</td><td><span class="no">no real hits</span></td></tr><tr><td>8-11</td><td>29-39</td><td>fresh breeze: small trees sway (before rain)</td><td><span class="no">no real hits, simulator only</span></td></tr></tbody></table></div><div class="tw"><table class="dt"><thead><tr><th>SIM_WIND_TURB</th><th>Feels like</th></tr></thead><tbody><tr><td>0</td><td>steady, no gusts</td></tr><tr><td>1</td><td>a few gusts</td></tr><tr><td>2</td><td>clearly gusty</td></tr><tr><td>5</td><td>very gusty, storm-like (simulator stress test only)</td></tr></tbody></table></div><p class="where">Names and km/h follow the usual Beaufort wind scale. The "real hits" column is my safety advice for your 5-inch Q250.</p></section><section id="c3"><h2><span class="num">3</span>Start the simulator (same as always)</h2><p>Start FlightGear with <code>FlightGear_quad.bat</code> as usual, then three windows. Nothing new here.</p><div class="step"><div class="sh"><span class="id">S1</span><h4>Window 1, WSL: the simulator (X frame)</h4></div><div class="sb"><p class="where"><b>Where:</b> WSL (Ubuntu)</p><div class="codewrap"><pre>cd ~/sitl_q250_throw_x
+
+sim_vehicle.py -v ArduCopter -f X --model x:@ROMFS/models/q250.json --console --custom-location=37.6188,-122.3754,5,0 -A &quot;--fg 172.28.0.1&quot;</pre><button class="cp">Copy</button></div><p>The prompt shows the mode, e.g. <code>STABILIZE&gt;</code>. You type the wind commands here.</p></div></div><div class="step"><div class="sh"><span class="id">S2</span><h4>Window 2, PowerShell: hit_real.py</h4></div><div class="sb"><p class="where"><b>Where:</b> PowerShell, the folder you run your simulator hits from</p><div class="codewrap"><pre>py .\hit_real.py --conn tcp:127.0.0.1:5762 --baud 115200</pre><button class="cp">Copy</button></div><p>Wait for <code>Pi READY - ARM on your marker ...</code></p></div></div><div class="step"><div class="sh"><span class="id">S3</span><h4>Window 3, PowerShell: you fly with your radio</h4></div><div class="sb"><p class="where"><b>Where:</b> PowerShell, same folder</p><div class="codewrap"><pre>py .\radio_pilot.py fly</pre><button class="cp">Copy</button></div><p class="where">Or the robot pilot, which flies the same hits every time (better for comparing wind levels): <code>py .\sim_pilot.py hits --level easy</code></p></div></div><div class="step"><div class="sh"><span class="id">S4</span><h4>Check the wind is OFF before you start</h4></div><div class="sb"><p class="where"><b>Where:</b> window 1 (MAVProxy)</p><div class="codewrap"><pre>param show SIM_WIND*</pre><button class="cp">Copy</button></div><div class="tw"><table class="dt"><thead><tr><th>You see</th><th>Means</th><th>Do</th></tr></thead><tbody><tr><td><code>SIM_WIND_SPD 0.0</code>, <code>SIM_WIND_TURB 0.0</code></td><td><span class="ok">no wind</span></td><td>start</td></tr><tr><td>a number above 0</td><td><span class="no">wind left on from last time (it is saved in the simulator)</span></td><td>chapter 5 first</td></tr></tbody></table></div></div></div></section><section id="c4"><h2><span class="num">4</span>Run the wind test</h2><figure class="fig"><svg viewBox="0 0 860 170" role="img" aria-label="One wind test">
+<defs><marker id="af" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fa"/></marker></defs>
+<g class="bx"><rect x="10" y="30" width="150" height="90" rx="10"/><text x="85" y="62" class="h">1 Hover</text><text x="85" y="86">PosHold 10 m</text><text x="85" y="106" class="m">wind OFF</text></g>
+<g class="bx hl"><rect x="185" y="30" width="150" height="90" rx="10"/><text x="260" y="62" class="h">2 Wind ON</text><text x="260" y="86">param set ...</text><text x="260" y="106" class="m">MAVProxy</text></g>
+<g class="bx"><rect x="360" y="30" width="150" height="90" rx="10"/><text x="435" y="62" class="h">3 Wait 10 s</text><text x="435" y="86">drone leans</text><text x="435" y="106" class="m">into the wind</text></g>
+<g class="bx"><rect x="535" y="30" width="150" height="90" rx="10"/><text x="610" y="62" class="h">4 Hits</text><text x="610" y="86">right, then left</text><text x="610" y="106" class="m">5 s after 2 long</text></g>
+<g class="bx hl"><rect x="710" y="30" width="140" height="90" rx="10"/><text x="780" y="62" class="h">5 Wind OFF</text><text x="780" y="86">SPD 0, TURB 0</text><text x="780" y="106" class="m">before you stop</text></g>
+<g class="ln"><line x1="160" y1="75" x2="183" y2="75" marker-end="url(#af)"/><line x1="335" y1="75" x2="358" y2="75" marker-end="url(#af)"/><line x1="510" y1="75" x2="533" y2="75" marker-end="url(#af)"/><line x1="685" y1="75" x2="708" y2="75" marker-end="url(#af)"/></g>
+<text x="430" y="152" class="m">Steps 2 to 4 can repeat with a stronger wind each time (e.g. 0, 3, 6 m/s). Write the wind down for every hit (chapter 6).</text>
+</svg></figure><div class="step"><div class="sh"><span class="id">W1</span><h4>Take off and hover at 10 m, wind still OFF</h4></div><div class="sb"><p>As usual: arm (CH9), AltHold, climb, then CH8 to <b>PosHold</b> at about 10 m, throttle stick in the middle.</p><p>Optional but useful: do one hit with <b>no wind</b> first. That is your baseline to compare with.</p></div></div><div class="step"><div class="sh"><span class="id">W2</span><h4>Turn the wind ON</h4></div><div class="sb"><p class="where"><b>Where:</b> window 1 (MAVProxy). The drone can be on the ground or already hovering: both work, no reboot</p><p>Example: 6 m/s from the east, gusts of 2 m/s (your 5 Dec test). One command per line:</p><div class="codewrap"><pre>param set SIM_WIND_SPD 6
+
+param set SIM_WIND_DIR 90
+
+param set SIM_WIND_TURB 2</pre><button class="cp">Copy</button></div><div class="tw"><table class="dt"><thead><tr><th>Window 1 shows</th><th>Means</th></tr></thead><tbody><tr><td><code>SIM_WIND_SPD 6</code> (or no reply, just a new prompt)</td><td><span class="ok">set</span></td></tr><tr><td><code>Unable to find parameter</code></td><td><span class="no">typo in the name: check the spelling</span></td></tr></tbody></table></div></div></div><div class="step"><div class="sh"><span class="id">W3</span><h4>Wait about 10 s and watch</h4></div><div class="sb"><p>The wind does not jump on: it ramps up over about 5 s (SIM_WIND_TC). Keep hovering and watch FlightGear.</p><div class="tw"><table class="dt"><thead><tr><th>You see</th><th>Means</th></tr></thead><tbody><tr><td>drone leans a little and holds its spot</td><td><span class="ok">PosHold is fighting the wind: ready</span></td></tr><tr><td>it wobbles and wanders (gusts)</td><td><span class="mid">normal with TURB 2 or more</span></td></tr><tr><td>it cannot hold its spot, drifts away</td><td><span class="no">wind too strong for the drone: lower SIM_WIND_SPD</span></td></tr></tbody></table></div></div></div><div class="step"><div class="sh"><span class="id">W4</span><h4>Do the hits</h4></div><div class="sb"><p>Exactly like a normal session: RIGHT button (level, 1/2/3 high beeps), then ONE LEFT button. After the 2 long beeps, wait about 5 s before the next hit, and do not press any button while the Pi flies.</p><p>Write down the wind for every hit (chapter 6): <code>hit_real.py</code> does not know about the simulator wind, so it is not in its files.</p></div></div><div class="step"><div class="sh"><span class="id">W5</span><h4>Change the wind (optional)</h4></div><div class="sb"><p>Between hits, while hovering, type a new value, wait 10 s, hit again. For example a stronger steady wind, or stronger gusts:</p><div class="codewrap"><pre>param set SIM_WIND_SPD 8
+
+param set SIM_WIND_TURB 5</pre><button class="cp">Copy</button></div><p class="where">A clean comparison changes ONE setting at a time (e.g. SPD 0 → 3 → 6 with TURB 0), and does a few hits per setting: gusts are random, so one hit is not enough.</p></div></div></section><section id="c5"><h2><span class="num">5</span>Turn the wind OFF</h2><div class="warn"><b class="t">The wind stays on after you close everything</b>The simulator saves its settings. If you start it again tomorrow without turning the wind off, your normal tests will have wind too and will not match your earlier results.</div><div class="step"><div class="sh"><span class="id">O1</span><h4>Set both back to 0</h4></div><div class="sb"><p class="where"><b>Where:</b> window 1 (MAVProxy), before you close it</p><div class="codewrap"><pre>param set SIM_WIND_SPD 0
+
+param set SIM_WIND_TURB 0
+
+param show SIM_WIND*</pre><button class="cp">Copy</button></div><div class="tw"><table class="dt"><thead><tr><th>Last command shows</th><th>Means</th></tr></thead><tbody><tr><td><code>SIM_WIND_SPD 0.0</code> and <code>SIM_WIND_TURB 0.0</code></td><td><span class="ok">wind off</span></td></tr><tr><td>any other number</td><td><span class="no">type the set command again</span></td></tr></tbody></table></div><p class="where">SIM_WIND_DIR does nothing when the speed is 0, so you can leave it.</p></div></div></section><section id="c6"><h2><span class="num">6</span>Record and read the results</h2><p>Three places hold the results of a wind session:</p><div class="tw"><table class="dt"><thead><tr><th>File</th><th>Where</th><th>Holds</th></tr></thead><tbody><tr><td><code>hit_console.log</code> (window 2 text)</td><td>the window itself, or save it</td><td>one <code>Hit ...</code> line per hit: height lost, RECOVERED / RESCUED, drift, back YES</td></tr><tr><td><code>hit_real_&lt;date&gt;.csv</code></td><td><code>runs\hit_real\</code></td><td>the same per hit, in columns</td></tr><tr><td><code>radio_&lt;date&gt;.csv</code></td><td>radio_pilot.py's folder</td><td>every button, mode change and height with time</td></tr></tbody></table></div><h3>Your notes, one line per hit</h3><p>Copy this into a text file or Excel. The <b>Time</b> lets you match each line with the <code>Hit</code> line.</p><div class="tw"><table class="dt"><thead><tr><th>Hit</th><th>Time</th><th>SPD</th><th>DIR</th><th>TURB</th><th>Type + level</th><th>Height lost</th><th>Recovered / rescued</th><th>Drift</th></tr></thead><tbody><tr><td>1</td><td>20:41</td><td>0</td><td>-</td><td>0</td><td>flip easy</td><td></td><td></td><td></td></tr><tr><td>2</td><td>20:43</td><td>6</td><td>90</td><td>2</td><td>flip easy</td><td></td><td></td><td></td></tr><tr><td>3</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div><h3>How to read a Hit line under wind</h3><div class="tw"><table class="dt"><thead><tr><th>Part</th><th>Look at</th><th>Wind usually makes it</th></tr></thead><tbody><tr><td>drift</td><td>furthest from the hit point</td><td>larger, often in the downwind direction</td></tr><tr><td>height lost / lowest</td><td>drop during the recovery</td><td>a little larger with gusts</td></tr><tr><td>RECOVERED or RESCUED</td><td>did PPO manage alone</td><td>more RESCUED in strong wind</td></tr><tr><td>back YES ... s</td><td>fly-back time</td><td>longer flying into the wind (the fly-back is only 2 m/s)</td></tr><tr><td>back NO</td><td>not back in 30 s</td><td>wind stronger than 2 m/s pushback: the drone cannot get back</td></tr></tbody></table></div><h3>First look (my SITL run, 5 Dec, sim_pilot hits --level easy, 10 m, TURB 0)</h3><div class="tw"><table class="dt"><thead><tr><th>Wind</th><th>Spin easy</th><th>Bird easy</th><th>Flip easy</th></tr></thead><tbody><tr><td>0 m/s</td><td>recovered, drift 2.4 m</td><td>recovered, 1.5 m</td><td>rescued, 7.3 m</td></tr><tr><td>3 m/s</td><td>recovered, <b>21.1 m</b></td><td>recovered, 5.3 m</td><td>rescued, 7.2 m</td></tr><tr><td>6 m/s</td><td><span class="no">rescued</span>, 6.4 m</td><td><span class="no">rescued</span>, 5.0 m</td><td>recovered, 8.2 m</td></tr></tbody></table></div><p class="where">One run per wind speed, random hit size each time: a first look, not a result for the thesis. What it suggests: steady wind did not make the flip slide 19 m here (7-8 m at 0, 3 and 6 m/s), but strong wind made the rescue more frequent (2 of 3 at 6 m/s). Your own runs with several hits per setting will tell more.</p></section><section id="c7"><h2><span class="num">7</span>What you see in the MAVProxy window</h2><p>From your 5 Dec session:</p><div class="tw"><table class="dt"><thead><tr><th>Text</th><th>Means</th><th>Do</th></tr></thead><tbody><tr><td><code>STABILIZE&gt; ALT_HOLD&gt; POSHOLD&gt; GUIDED&gt; POSHOLD&gt; ...</code></td><td>the prompt changes every time the flight mode changes. <code>GUIDED</code> = the Pi is flying a hit; <code>POSHOLD</code> after it = handed back to you</td><td>nothing</td></tr><tr><td><code>LOITER&gt; RTL&gt;</code></td><td>your CH8 switch: Loiter, then RTL (Flight Mode 5)</td><td>nothing</td></tr><tr><td><code>param set SIM_WIND_SPD 6</code> typed at <code>STABILIZE&gt;</code></td><td>wind set while on the ground: fine, it applies at take-off</td><td>nothing</td></tr><tr><td><code>param set SIM_WIND_SPD 9</code> typed at <code>POSHOLD&gt;</code></td><td>wind changed while hovering: fine, wait 10 s before the next hit</td><td>nothing</td></tr><tr><td><code>FTP Unknown OP seq:1 ... opcode:128 ...</code></td><td>a harmless MAVProxy message (its file-transfer helper talking to the simulator)</td><td>ignore</td></tr></tbody></table></div><div class="warn"><b class="t">Your 5 Dec values were a storm test</b>SPD 8-9 m/s with TURB 5 is a strong, very gusty wind (fresh breeze, before rain). Good for seeing the limits in the simulator. In the real field, hits only in calm to light wind (chapter 2).</div></section><section id="c8"><h2><span class="num">8</span>Quick card</h2><div class="tw"><table class="dt"><thead><tr><th>When</th><th>Window 1 (MAVProxy)</th></tr></thead><tbody><tr><td>Before</td><td><code>param show SIM_WIND*</code> → SPD 0, TURB 0</td></tr><tr><td>Wind ON</td><td><code>param set SIM_WIND_SPD 3</code> · <code>param set SIM_WIND_DIR 90</code> · <code>param set SIM_WIND_TURB 1</code></td></tr><tr><td>Wait</td><td>10 s, hovering, before a hit</td></tr><tr><td>Each hit</td><td>right button, left button, 2 long beeps, wait 5 s, write the wind down</td></tr><tr><td>Wind OFF</td><td><code>param set SIM_WIND_SPD 0</code> · <code>param set SIM_WIND_TURB 0</code> · <code>param show SIM_WIND*</code></td></tr></tbody></table></div></section><footer>Q250 impact-recovery project · wind test guide · 5 Dec 2026. Wind parameters checked in the ArduPilot source of your simulator build (SITL.cpp, SIM_Aircraft.cpp, SITL_State.cpp).</footer></main>
+<script>document.addEventListener('click',function(e){
+  var b=e.target.closest('.cp'); if(!b) return;
+  var el=b.parentNode.querySelector('pre'); var txt=el.innerText;
+  function done(){var o=b.textContent;b.textContent='Copied';b.classList.add('ok');setTimeout(function(){b.textContent=o;b.classList.remove('ok')},1400)}
+  function fallback(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r)}
+  try{navigator.clipboard.writeText(txt).then(done,fallback)}catch(x){fallback()}
+});
+</script></body></html>
