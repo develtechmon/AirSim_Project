@@ -1,0 +1,16 @@
+n,type,level,mode,date,trigger,detect_ms,fc_detect_ms,guided_ms,first_cmd_ms,trig_roll_pitch_rads,trig_yaw_rads,trig_tilt_deg,peak_rate_rads,peak_tilt_deg,height_before_m,lowest_m,height_lost_m,b_handover_s,recovered,recovered_s,rescued,ended,back_mode,drift_m,returned,return_s,back_err_m,volt
+1,watch,,ppo-policy,2026-12-10T03:30:07,yaw rate,47,40,31,7,0.01,8.67,0.2,15.92,5.9,10.38,10.38,0.0,1.95,True,2.08,False,recovered,POSHOLD,0.09,True,3.9,0.07,15.3
+2,watch,,ppo-policy,2026-12-10T03:30:23,roll/pitch rate,46,40,33,1,18.11,0.0,36.2,35.01,175.5,10.42,9.94,0.48,0.5,True,0.59,False,recovered,POSHOLD,2.6,True,5.0,0.1,15.3
+3,watch,,ppo-policy,2026-12-10T03:30:41,roll/pitch rate + tilt,30,40,32,2,23.02,0.0,50.6,35.03,170.1,10.56,8.65,1.91,0.61,True,0.79,False,recovered,POSHOLD,3.88,True,7.5,0.16,15.3
+4,watch,,ppo-policy,2026-12-10T03:31:03,roll/pitch rate + yaw rate,31,40,31,2,17.63,7.97,39.5,41.78,91.2,10.65,8.57,2.09,3.63,True,3.63,False,recovered,POSHOLD,7.13,True,7.9,0.25,15.3
+5,watch,,ppo-policy,2026-12-10T03:31:18,roll/pitch rate,30,40,32,1,26.82,0.0,47.9,35.03,166.9,10.83,8.61,2.23,0.45,True,0.65,False,recovered,POSHOLD,0.62,True,3.9,0.13,15.3
+6,watch,,ppo-policy,2026-12-10T03:32:27,yaw rate,47,40,30,1,0.0,8.67,0.2,15.9,5.7,10.29,10.29,0.0,1.96,True,2.03,False,recovered,POSHOLD,0.1,True,4.0,0.07,15.3
+7,watch,,ppo-policy,2026-12-10T03:32:43,roll/pitch rate,46,40,32,1,16.12,0.0,29.4,35.05,165.9,10.35,9.74,0.61,0.33,True,0.44,False,recovered,POSHOLD,1.24,True,4.5,0.22,15.3
+8,watch,,ppo-policy,2026-12-10T03:33:01,roll/pitch rate + tilt,30,40,30,1,23.67,0.0,53.2,35.03,171.7,10.19,8.12,2.07,0.63,True,0.81,False,recovered,POSHOLD,3.5,True,7.1,0.16,15.3
+9,watch,,ppo-policy,2026-12-10T03:33:23,roll/pitch rate + yaw rate,31,40,31,1,19.25,8.85,46.8,43.18,91.8,10.3,7.89,2.41,3.57,True,3.57,False,recovered,POSHOLD,3.82,True,7.8,0.22,15.3
+10,watch,,ppo-policy,2026-12-10T03:33:38,roll/pitch rate,47,40,31,2,24.36,0.0,40.5,35.05,171.1,10.46,8.67,1.79,0.45,True,0.65,False,recovered,POSHOLD,0.76,True,3.8,0.13,15.3
+11,watch,,ppo-policy,2026-12-10T03:34:41,yaw rate,31,40,31,1,0.0,8.93,0.1,16.03,5.7,10.27,10.26,0.0,1.94,True,2.02,False,recovered,POSHOLD,0.22,True,4.1,0.07,15.3
+12,watch,,ppo-policy,2026-12-10T03:34:56,roll/pitch rate,31,40,32,1,20.89,0.0,47.7,35.21,170.4,10.32,9.98,0.34,0.44,True,0.44,False,recovered,POSHOLD,0.93,True,4.3,0.19,15.3
+13,watch,,ppo-policy,2026-12-10T03:35:14,roll/pitch rate,31,40,31,2,18.07,0.0,32.0,35.07,173.7,10.29,9.1,1.18,0.6,True,0.78,False,recovered,POSHOLD,5.2,True,7.5,0.14,15.3
+14,watch,,ppo-policy,2026-12-10T03:35:37,roll/pitch rate + yaw rate,46,40,31,1,19.26,8.85,46.5,45.24,93.3,10.42,7.17,3.25,3.59,True,3.59,False,recovered,POSHOLD,4.91,True,8.7,0.23,15.3
+15,watch,,ppo-policy,2026-12-10T03:35:51,roll/pitch rate + tilt,31,40,30,1,31.64,0.0,65.7,35.14,175.7,10.52,9.07,1.44,0.43,True,0.65,False,recovered,POSHOLD,0.38,True,3.2,0.18,15.3
