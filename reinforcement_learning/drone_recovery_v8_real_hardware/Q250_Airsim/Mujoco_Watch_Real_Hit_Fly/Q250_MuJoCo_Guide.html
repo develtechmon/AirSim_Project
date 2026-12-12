@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Q250 MuJoCo Guide</title>
+<meta name="claude:search" content="A step-by-step user guide for a drone simulator setup where MuJoCo physics gives real contact between a simulated quadcopter, thrown balls and a second striker drone. It reads like a book with a contents sidebar, Parts A to F, numbered step cards, copy buttons on every command, expected printouts and a findings table. Also known as a simulation runbook or lab manual.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+:root{
+  --bg:#f6f4ee; --card:#ffffff; --fg:#1d2623; --muted:#5b6762; --line:#dcd8cb;
+  --accent:#0b6e6e; --accent-soft:#d9eeec; --warn:#a85a00; --warn-soft:#fbead2;
+  --bad:#b3261e; --bad-soft:#f9dedb; --good:#1f7a3d; --good-soft:#dcf0e2;
+  --code-bg:#17201e; --code-fg:#e4efe9;
+  --c-hit:#c2410c; --c-ppo:#6d3fc4; --c-brake:#b7791f; --c-ret:#0b6e6e;
+  --s-fg:#2f6fb5; --grid:#e6e2d6; color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121816; --card:#1b2421; --fg:#e6eee9; --muted:#9db0a8; --line:#2f3d38;
+  --accent:#55c4bd; --accent-soft:#17403d; --warn:#f0b35a; --warn-soft:#3b2d14;
+  --bad:#ff8a80; --bad-soft:#40201d; --good:#6fd08e; --good-soft:#16361f;
+  --code-bg:#0b100f; --code-fg:#e4efe9;
+  --c-hit:#ff9a62; --c-ppo:#b79bff; --c-brake:#f0c05a; --c-ret:#55c4bd;
+  --s-fg:#78aef0; --grid:#2a3632; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121816; --card:#1b2421; --fg:#e6eee9; --muted:#9db0a8; --line:#2f3d38;
+  --accent:#55c4bd; --accent-soft:#17403d; --warn:#f0b35a; --warn-soft:#3b2d14;
+  --bad:#ff8a80; --bad-soft:#40201d; --good:#6fd08e; --good-soft:#16361f;
+  --code-bg:#0b100f; --code-fg:#e4efe9;
+  --c-hit:#ff9a62; --c-ppo:#b79bff; --c-brake:#f0c05a; --c-ret:#55c4bd;
+  --s-fg:#78aef0; --grid:#2a3632; color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,sans-serif;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px;overflow-x:clip}
+.wrap{max-width:880px;margin:0 auto}
+h1,h2,h3,h4{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,6vw,3rem);letter-spacing:-.02em}
+h2{font-size:1.65rem;margin-top:0;letter-spacing:-.01em}
+h3{font-size:1.2rem;margin:28px 0 8px}
+h4{font-size:1rem;margin:18px 0 6px}
+p{margin:.6em 0;max-width:68ch}
+a{color:var(--accent)}
+code,pre{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
+code{font-size:.88em;background:var(--accent-soft);padding:.08em .35em;border-radius:4px;overflow-wrap:anywhere}
+header.hero{padding:48px 0 20px}
+.eyebrow{font:600 .75rem/1 "Space Grotesk",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.lede{font-size:1.15rem;color:var(--muted);max-width:60ch;margin-top:12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:26px 0 6px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.tile b{display:block;font:700 1.9rem/1.1 "Space Grotesk",sans-serif;color:var(--accent)}
+.tile span{font-size:.85rem;color:var(--muted)}
+section{padding-top:20px}
+section>h2{display:flex;gap:12px;align-items:baseline}
+section>h2 .num{font:600 .9rem "Space Grotesk";color:#fff;background:var(--accent);border-radius:6px;padding:3px 9px}
+.step,h3,[id]{scroll-margin-top:76px}
+.warn{border-left:4px solid var(--warn);background:var(--warn-soft);border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0}
+.warn b.t,.analogy b.t{display:block;font:600 .75rem "Space Grotesk";letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px}
+.warn b.t{color:var(--warn)}
+.analogy{border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0}
+.analogy b.t{color:var(--accent)}
+.step{border:1px solid var(--line);background:var(--card);border-radius:14px;margin:18px 0;overflow:hidden}
+.step>.sh{display:flex;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--accent-soft)}
+.step>.sh .id{font:700 .85rem "Space Grotesk";background:var(--accent);color:#fff;border-radius:6px;padding:3px 9px;flex:none}
+.step>.sh h4{margin:0;font-size:1.05rem}
+.step>.sb{padding:6px 18px 16px}
+.where{font-size:.8rem;color:var(--muted);margin:12px 0 4px}
+.where b{color:var(--fg)}
+.codewrap{position:relative;margin:6px 0}
+pre{background:var(--code-bg);color:var(--code-fg);border-radius:10px;padding:12px 70px 12px 14px;overflow-x:auto;font-size:.82rem;line-height:1.5;margin:0;white-space:pre}
+.cp{position:absolute;top:8px;right:8px;font:500 .72rem Inter;background:#2c3b36;color:#e4efe9;border:0;border-radius:6px;padding:4px 10px;cursor:pointer}
+.cp:hover{background:#3b5049}.cp.ok{background:#1f7a3d}
+pre.outp{background:var(--bg);color:var(--fg);border:1px dashed var(--line);padding:10px 14px;font-size:.78rem;margin:8px 0}
+.tw{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{padding:8px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font:600 .72rem "Space Grotesk";letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--bg);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.dt td:first-child{white-space:nowrap}
+.ok{color:var(--good);font-weight:600}.no{color:var(--bad);font-weight:600}.mid{color:var(--warn);font-weight:600}
+.fig{margin:18px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 10px 4px;overflow-x:auto}
+.fig svg{width:100%;min-width:560px;height:auto;display:block}
+.fig img{display:block;width:100%;border-radius:8px}
+.fig figcaption{font-size:.8rem;color:var(--muted);padding:6px 8px 8px}
+.fig text{font:500 13px Inter,sans-serif;fill:var(--fg);text-anchor:middle}
+.fig text.h{font:700 15px "Space Grotesk",sans-serif}
+.fig text.m{fill:var(--muted);font-size:12px}
+.fig text.lab{fill:var(--accent);font-size:12px;font-weight:600}
+.fig .bx rect{fill:var(--bg);stroke:var(--line);stroke-width:1.5}
+.fig .bx.hl rect{fill:var(--accent-soft);stroke:var(--accent)}
+.fig .ln line,.fig .ln path{stroke:var(--muted);stroke-width:2;fill:none}
+.fig .fa{fill:var(--muted)}
+.fig .ph rect{stroke-width:1.5}
+.fig .ph.you rect{fill:var(--card);stroke:var(--line)}.fig .ph.hit rect{fill:var(--warn-soft);stroke:var(--c-hit)}
+.fig .ph.ppo rect{fill:var(--card);stroke:var(--c-ppo)}.fig .ph.ret rect{fill:var(--accent-soft);stroke:var(--c-ret)}
+.chk{list-style:none;padding:0;margin:10px 0}.chk li{padding:6px 0 6px 30px;position:relative;border-bottom:1px solid var(--line)}
+.chk li:before{content:"";position:absolute;left:4px;top:10px;width:14px;height:14px;border:2px solid var(--accent);border-radius:4px}
+/* book layout */
+.book{display:grid;grid-template-columns:270px minmax(0,880px);gap:40px;justify-content:center;max-width:1240px;margin:0 auto}
+#toc{position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;padding:28px 6px 28px 0;font-size:.9rem}
+#toc .tt{font:700 1.05rem "Space Grotesk",sans-serif;margin:0 0 4px}
+#toc .st{font-size:.78rem;color:var(--muted);margin-bottom:14px}
+#toc a{display:flex;gap:10px;align-items:baseline;text-decoration:none;color:var(--fg);padding:6px 10px;border-radius:8px;line-height:1.35}
+#toc a:hover{background:var(--accent-soft)}
+#toc a.ch b{font:600 .75rem "Space Grotesk";color:var(--muted);min-width:1.4em}
+#toc a.ch.cur{background:var(--accent-soft);color:var(--accent);font-weight:600}
+#toc a.ch.cur b{color:var(--accent)}
+#toc .subs{margin:2px 0 8px 22px;border-left:2px solid var(--line);padding-left:6px}
+#toc .subs a{font-size:.8rem;color:var(--muted);padding:4px 8px}
+#toc .subs a.on{color:var(--accent);font-weight:600}
+#toc .subs a i{font:600 .7rem "Space Grotesk";font-style:normal;color:var(--accent);min-width:2em}
+#bar{display:none}#scrim{display:none}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:48px 0 8px;padding-top:20px;border-top:1px solid var(--line)}
+.pn a{display:block;text-decoration:none;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;min-width:0}
+.pn a:hover{border-color:var(--accent)}
+.pn a small{display:block;font:600 .7rem "Space Grotesk";letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.pn a b{font:600 1rem "Space Grotesk";color:var(--accent)}
+.pn a.nx{text-align:right;grid-column:2}.pn a.pv{grid-column:1}
+#coverToc{margin:30px 0 0}#coverToc h3{margin:0 0 12px}
+.ctoc{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.ctoc a{display:flex;gap:12px;text-decoration:none;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}
+.ctoc a:hover{border-color:var(--accent)}
+.ctoc a b.n{font:700 1.4rem "Space Grotesk";color:var(--accent);min-width:1.6em}
+.ctoc a span{display:block;font-size:.82rem;color:var(--muted)}
+.ctoc a strong{display:block}
+.start{display:inline-block;margin-top:18px;background:var(--accent);color:#fff;text-decoration:none;font:600 .95rem "Space Grotesk";padding:10px 20px;border-radius:10px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .start,:root:not([data-theme="light"]) section>h2 .num,:root:not([data-theme="light"]) .step>.sh .id{color:#0b100f}}
+:root[data-theme="dark"] .start,:root[data-theme="dark"] section>h2 .num,:root[data-theme="dark"] .step>.sh .id{color:#0b100f}
+@media (max-width:980px){
+  .book{display:block}
+  #bar{display:flex;gap:10px;align-items:center;position:sticky;top:env(safe-area-inset-top,0px);z-index:8;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 0;margin-bottom:6px}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+  #bar button{font:600 .85rem Inter;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;padding:10px 14px;cursor:pointer;flex:none}
+  #barTitle{font-size:.85rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #toc{position:fixed;z-index:20;top:0;left:0;height:100vh;height:100dvh;width:min(330px,86vw);background:var(--card);border-right:1px solid var(--line);padding:calc(20px + env(safe-area-inset-top,0px)) 12px 24px max(16px,env(safe-area-inset-left,0px));transform:translateX(-105%);transition:transform .22s}
+  body.open #toc{transform:none}
+  body.open #scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:15}
+}
+@media (max-width:520px){h2{font-size:1.4rem}.step>.sb{padding:4px 12px 14px}}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+</style></head><body>
+<div id="scrim"></div>
+<div class="book">
+<aside id="toc" aria-label="Contents"></aside>
+<main class="wrap" id="main">
+<div id="bar"><button id="menuBtn" aria-label="Open contents">&#9776; Contents</button><span id="barTitle"></span></div>
+
+<section id="cover"><header class="hero">
+<div class="eyebrow">Q250 &middot; MuJoCo simulator &middot; 12 Dec 2026</div>
+<h1>MuJoCo: real hits on your simulated Q250</h1>
+<p class="lede">MuJoCo replaces ArduPilot's built-in physics, so a ball or a second drone (the striker) really touches your simulated Q250. watch_real.py, the same script as on the Pi, is not told the hit is coming: it notices and recovers by itself. Simulator only: nothing here connects to the real drone.</p>
+<div class="tiles">
+<div class="tile"><b>1381 = 1381</b><span>hover motor PWM, MuJoCo vs your built-in SITL</span></div>
+<div class="tile"><b>9 / 9</b><span>striker passes touched, 0 missed, 1 contact each</span></div>
+<div class="tile"><b>~20 s</b><span>per striker pass (older sim_pilot.py: ~60 s)</span></div>
+<div class="tile"><b>0.98x</b><span>real-time speed on your laptop</span></div>
+</div></header>
+<figure class="fig"><svg viewBox="0 0 900 280" role="img" aria-label="How the parts talk">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fa"/></marker></defs>
+<g class="ph you"><rect x="10" y="40" width="170" height="90" rx="12"/></g><text x="95" y="72" class="h">sim_pilot.py</text><text x="95" y="96">your radio + striker</text><text x="95" y="114" class="m">PowerShell, V1</text>
+<g class="ph ppo"><rect x="250" y="40" width="190" height="90" rx="12"/></g><text x="345" y="72" class="h">ArduPilot SITL</text><text x="345" y="96">the brain (your params)</text><text x="345" y="114" class="m">WSL, sim_vehicle.py</text>
+<g class="ph ret"><rect x="510" y="40" width="190" height="90" rx="12"/></g><text x="605" y="72" class="h">mujoco_q250.py</text><text x="605" y="96">the body + the world</text><text x="605" y="114" class="m">WSL, 3D window</text>
+<g class="ph hit"><rect x="740" y="40" width="150" height="90" rx="12"/></g><text x="815" y="72" class="h">Ball / striker</text><text x="815" y="96">solid objects</text><text x="815" y="114" class="m">real contact</text>
+<g class="bx hl"><rect x="250" y="180" width="190" height="80" rx="12"/></g><text x="345" y="212" class="h">watch_real.py</text><text x="345" y="236">notices + recovers</text>
+<g class="ln"><line x1="180" y1="85" x2="246" y2="85" marker-end="url(#ar)"/><line x1="444" y1="85" x2="506" y2="85" marker-start="url(#ar)" marker-end="url(#ar)"/><line x1="738" y1="85" x2="704" y2="85" marker-end="url(#ar)"/><line x1="345" y1="134" x2="345" y2="176" marker-start="url(#ar)" marker-end="url(#ar)"/><path d="M95 130 V160 H560 V134" marker-end="url(#ar)"/></g>
+<text x="213" y="76" class="lab">5763</text><text x="475" y="76" class="lab">9002</text><text x="380" y="160" class="lab">5762</text><text x="470" y="176" class="m">throw a ball (TCP 9100)</text>
+</svg><figcaption>Brain and body are separate here: ArduPilot sends motor commands to MuJoCo and gets position and tilt back. The striker is a second ArduPilot (UDP 9012, MAVLink 5773) in the same MuJoCo world.</figcaption></figure>
+<div class="tw"><table class="dt"><thead><tr><th>Part</th><th>For</th><th>Where</th></tr></thead><tbody>
+<tr><td><b>A</b> Overview</td><td>what MuJoCo adds, files, ports, limits</td><td>read first</td></tr>
+<tr><td><b>B</b> One-time setup</td><td>copy, install, check the 3D window</td><td>PC (WSL + PowerShell)</td></tr>
+<tr><td><b>C</b> Run it</td><td>the 5 windows in order</td><td>PC (WSL + PowerShell)</td></tr>
+<tr><td><b>D</b> The tests</td><td>ballhit, dronehitbelow, hand throw</td><td>PC</td></tr>
+<tr><td><b>E</b> Results and troubleshooting</td><td>files, how to read them, fixes</td><td>after every run</td></tr>
+<tr><td><b>F</b> Findings and checklist</td><td>what is proven, one screen per run</td><td>thesis, panel</td></tr>
+</tbody></table></div>
+<div id="coverToc"></div></section>
+
+<section id="pA"><h2><span class="num">A</span>Overview</h2>
+<p>What MuJoCo changes, which files go where, how the windows talk, and what is not simulated. Read this before Part B.</p>
+<div class="tw"><table class="dt"><thead><tr><th>Step</th><th>What</th></tr></thead><tbody><tr><td><b>A1</b></td><td>What MuJoCo adds</td></tr><tr><td><b>A2</b></td><td>Files and where they go</td></tr><tr><td><b>A3</b></td><td>The five windows and their ports</td></tr><tr><td><b>A4</b></td><td>What is and is not simulated</td></tr></tbody></table></div>
+
+<div class="step"><div class="sh"><span class="id">A1</span><h4>What MuJoCo adds</h4></div><div class="sb">
+<div class="analogy"><b class="t">Analogy</b>ArduPilot is the pilot's <b>brain</b>; the physics is the drone's <b>body in the world</b>. Your FlightGear command (<code>--model x:@ROMFS/models/q250.json</code>) keeps brain and body in one closed box: the drone flies, but nothing else exists, so nothing can touch it. That is why your Q250 never flinched in FlightGear. With <code>--model JSON:127.0.0.1</code> the brain sends its motor commands to MuJoCo, which moves the body in a world where the ball and the striker are solid.</div>
+<div class="tw"><table class="dt"><thead><tr><th></th><th>Your FlightGear setup</th><th>MuJoCo setup</th></tr></thead><tbody>
+<tr><td>Model part</td><td><code>--model x:@ROMFS/models/q250.json</code></td><td><code>--model JSON:127.0.0.1</code></td></tr>
+<tr><td>Who does the physics</td><td>ArduPilot (built-in)</td><td>mujoco_q250.py</td></tr>
+<tr><td>Q250 numbers</td><td>q250.json</td><td>the same numbers, inside mujoco_q250.py</td></tr>
+<tr><td>Can something touch it?</td><td class="no">no</td><td class="ok">yes: ball or striker</td></tr>
+<tr><td>3D view</td><td>FlightGear (<code>-A "--fg ..."</code>)</td><td>MuJoCo window</td></tr>
+<tr><td>Hit tests</td><td>a calculated bump (SIM_SHOVE / SIM_TWIST)</td><td>real contact; SIM_SHOVE / SIM_TWIST do nothing here</td></tr>
+</tbody></table></div>
+<p>The same ArduPilot, parameters, X frame and home position are used: <code>-f X</code>, <code>--console</code> and <code>--custom-location=37.6188,-122.3754,5,0</code> stay as you always run them. Your FlightGear setup keeps working for normal flying, throw tests and the old bump hits.</p>
+</div></div>
+
+<div class="step"><div class="sh"><span class="id">A2</span><h4>Files and where they go</h4></div><div class="sb">
+<p>Everything you run from PowerShell lives in one Windows folder; everything you run from WSL lives in your SITL folder. WSL cannot see the Windows folder by its name, so the only file that crosses over is <code>mujoco_q250.py</code>, copied once (B3).</p>
+<p class="where"><b>Windows (PowerShell)</b>: <code>C:\Users\lukas\Desktop\My_Project\AirSim_Project\reinforcement_learning\drone_recovery_v8_real_hardware\Q250_Mujoco_Hardware_Watch_Real_Hit_Fly\rpi_model_setup\V1</code><br><b>WSL</b>: <code>~/sitl_q250_throw_x</code></p>
+<div class="tw"><table class="dt"><thead><tr><th>File</th><th>Version</th><th>What it does</th><th>Where</th></tr></thead><tbody>
+<tr><td><code>sim_pilot.py</code></td><td><b>newest</b> (12 Dec)</td><td>plays your radio, flies the striker (waits 10 m below), asks MuJoCo to throw balls</td><td>V1</td></tr>
+<tr><td><code>watch_real.py</code></td><td>unchanged (as on the Pi)</td><td>the script under test, exactly as on the Pi</td><td>V1</td></tr>
+<tr><td><code>impact_check.py</code></td><td>yours, <code>HIT = "rate"</code></td><td>imported by watch_real</td><td>V1</td></tr>
+<tr><td><code>throw_real.py</code>, <code>ap_link.py</code>, <code>models/round1_final.onnx</code></td><td>as on the Pi</td><td>link, PPO network</td><td>V1</td></tr>
+<tr><td><code>mujoco_q250.py</code></td><td><b>newest</b> (12 Dec)</td><td>physics + 3D window; prints its speed</td><td>master in V1, <b>working copy in</b> <code>~/sitl_q250_throw_x</code></td></tr>
+</tbody></table></div>
+<figure class="fig"><svg viewBox="0 0 900 270" role="img" aria-label="Which file goes where">
+<defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fa"/></marker></defs>
+<g class="bx"><rect x="10" y="20" width="420" height="230" rx="12"/></g><text x="220" y="50" class="h">Windows: ...\rpi_model_setup\V1</text>
+<text x="220" y="84">sim_pilot.py (newest)</text><text x="220" y="108">watch_real.py + impact_check.py</text><text x="220" y="132">throw_real.py, ap_link.py, models\</text><text x="220" y="156">mujoco_q250.py (newest, master copy)</text><text x="220" y="180" class="m">runs\sim_pilot\, runs\watch_real\</text><text x="220" y="222" class="lab">PowerShell: Windows 4 and 5</text>
+<g class="bx hl"><rect x="470" y="20" width="420" height="230" rx="12"/></g><text x="680" y="50" class="h">WSL: ~/sitl_q250_throw_x</text>
+<text x="680" y="84">mujoco_q250.py (working copy)</text><text x="680" y="108">your SITL files (eeprom, params)</text><text x="680" y="132">striker/ (made by --use-dir=striker)</text><text x="680" y="180" class="m">runs/mujoco/</text><text x="680" y="222" class="lab">WSL: Windows 1, 2 and 3</text>
+<g class="ln"><line x1="432" y1="156" x2="466" y2="156" marker-end="url(#ar2)"/></g><text x="449" y="146" class="m">cp</text>
+</svg><figcaption>One folder per side. After every new mujoco_q250.py, save it in V1 and copy it to WSL again (B3).</figcaption></figure>
+</div></div>
+
+<div class="step"><div class="sh"><span class="id">A3</span><h4>The five windows and their ports</h4></div><div class="sb">
+<div class="tw"><table class="dt"><thead><tr><th>#</th><th>Window</th><th>Runs in</th><th>Talks on</th></tr></thead><tbody>
+<tr><td>1</td><td>MuJoCo (<code>mujoco_q250.py</code>)</td><td>WSL</td><td>UDP 9002 (Q250), UDP 9012 (striker), TCP 9100 (throw / twist)</td></tr>
+<tr><td>2</td><td>Q250 simulator (<code>sim_vehicle.py</code>, instance 0)</td><td>WSL</td><td>MAVLink TCP 5760 (MAVProxy), 5762 (watch_real), 5763 (sim_pilot)</td></tr>
+<tr><td>3</td><td>Striker simulator (<code>sim_vehicle.py -I1</code>)</td><td>WSL</td><td>MAVLink TCP 5773 (sim_pilot)</td></tr>
+<tr><td>4</td><td>watch_real</td><td>PowerShell</td><td>5762</td></tr>
+<tr><td>5</td><td>sim_pilot</td><td>PowerShell</td><td>5763, 5773, 9100</td></tr>
+</tbody></table></div>
+<p>WSL passes TCP from Windows to <code>127.0.0.1</code> by itself, which is why the throw commands use TCP 9100 and the windows on Windows reach the simulators on <code>tcp:127.0.0.1</code>.</p>
+</div></div>
+
+<div class="step"><div class="sh"><span class="id">A4</span><h4>What is and is not simulated</h4></div><div class="sb">
+<div class="tw"><table class="dt"><thead><tr><th>Simulated</th><th>Not simulated</th></tr></thead><tbody>
+<tr><td>Motor thrust curve, prop inflow, drag, mass, inertia: ArduPilot's own formulas with your q250.json numbers</td><td>Wind</td></tr>
+<tr><td>Battery at a fixed 15.3 V (SIM_BATT_VOLTAGE)</td><td>The battery sagging under load</td></tr>
+<tr><td>Real contact: each drone = a disc 0.20 m radius, 6 cm tall (the prop-guard ring); balls 3.3 cm (tennis, 60 g) and 3.6 cm (cricket, 160 g)</td><td>Props as separate parts: a prop strike or a broken prop</td></tr>
+<tr><td>The striker flown by ArduPilot GUIDED, climbing up to 10 m/s</td><td>The striker's downwash on your Q250; a human pilot's aim</td></tr>
+<tr><td>Knocks by hand with <code>twist</code> (like SIM_TWIST)</td><td>SIM_SHOVE / SIM_TWIST parameters (they do nothing in JSON mode)</td></tr>
+</tbody></table></div>
+<div class="warn"><b class="t">Known gap</b>In the 12 Dec real hit_real flight the real Q250 spun faster than SITL in the hard flip (about 16 vs 12.6 rad/s). MuJoCo uses the same motor model, so expect the same gap here. Use MuJoCo to compare hits and check scripts, not as proof of what the real drone will do.</div>
+</div></div>
+</section>
+
+<section id="pB"><h2><span class="num">B</span>One-time setup</h2>
+<p>Do this once. Repeat B3 every time you receive a new mujoco_q250.py.</p>
+<div class="tw"><table class="dt"><thead><tr><th>Step</th><th>What</th></tr></thead><tbody><tr><td><b>B1</b></td><td>Fill the V1 folder</td></tr><tr><td><b>B2</b></td><td>Check the Windows Python packages</td></tr><tr><td><b>B3</b></td><td>Copy mujoco_q250.py into WSL</td></tr><tr><td><b>B4</b></td><td>Install MuJoCo in WSL</td></tr><tr><td><b>B5</b></td><td>Check the 3D window opens</td></tr></tbody></table></div>
+
+<div class="step"><div class="sh"><span class="id">B1</span><h4>Fill the V1 folder</h4></div><div class="sb">
+<p>Put these files in <code>...\Q250_Mujoco_Hardware_Watch_Real_Hit_Fly\rpi_model_setup\V1</code>:</p>
+<ul class="chk"><li><code>sim_pilot.py</code> and <code>mujoco_q250.py</code>: the newest ones I sent you (12 Dec)</li><li><code>watch_real.py</code>, <code>impact_check.py</code>, <code>throw_real.py</code>, <code>ap_link.py</code>: from your working <code>Q250_Hardware_Watch_Real_Hit_Fly\rpi_model_setup</code></li><li><code>models\round1_final.onnx</code>: the same file, in a <code>models</code> folder inside V1</li></ul>
+</div></div>
+
+<div class="step"><div class="sh"><span class="id">B2</span><h4>Check the Windows Python packages</h4></div><div class="sb">
+<p class="where"><b>PowerShell</b> &middot; folder V1</p>
+<div class="codewrap"><pre>cd C:\Users\lukas\Desktop\My_Project\AirSim_Project\reinforcement_learning\drone_recovery_v8_real_hardware\Q250_Mujoco_Hardware_Watch_Real_Hit_Fly\rpi_model_setup\V1</pre><button class="cp">Copy</button></div>
+<div class="codewrap"><pre>py -c "import pymavlink, numpy, onnxruntime; print('ok')"</pre><button class="cp">Copy</button></div>
+<div class="tw"><table class="dt"><thead><tr><th>You see</th><th>Do</th></tr></thead><tbody><tr><td><code>ok</code></td><td>nothing: go to B3</td></tr><tr><td><code>ModuleNotFoundError</code></td><td><code>py -m pip install pymavlink numpy onnxruntime</code>, then run the check again</td></tr></tbody></table></div>
+</div></div>
+
+<div class="step"><div class="sh"><span class="id">B3</span><h4>Copy mujoco_q250.py into WSL</h4></div><div class="sb">
+<p class="where"><b>WSL</b> &middot; any folder</p>
+<div class="codewrap"><pre>cp /mnt/c/Users/lukas/Desktop/My_Project/AirSim_Project/reinforcement_learning/drone_recovery_v8_real_hardware/Q250_Mujoco_Hardware_Watch_Real_Hit_Fly/rpi_model_setup/V1/mujoco_q250.py ~/sitl_q250_throw_x/</pre><button class="cp">Copy</button></div>
+<div class="codewrap"><pre>ls ~/sitl_q250_throw_x/mujoco_q250.py</pre><button class="cp">Copy</button></div>
+<p>Expected: the second command prints the file name. <code>No such file</code>: check B1 (the file must be in V1).</p>
+</div></div>
+
+<div class="step"><div class="sh"><span class="id">B4</span><h4>Install MuJoCo in WSL</h4></div><div class="sb">
+<p class="where"><b>WSL</b> &middot; any folder</p>
+<div class="codewrap"><pre>python3 -m pip install mujoco</pre><button class="cp">Copy</button></div>
+<div class="codewrap"><pre>python3 -c "import mujoco; print(mujoco.__version__)"</pre><button class="cp">Copy</button></div>
+<p>Expected: a version number. Your WSL Python 3.8 gets <b>3.2.3</b>, the version every test in Part F used.</p>
+</div></div>
+
+<div class="step"><div class="sh"><span class="id">B5</span><h4>Check the 3D window opens</h4></div><div class="sb">
+<p class="where"><b>WSL</b> &middot; <code>~/sitl_q250_throw_x</code></p>
+<div class="codewrap"><pre>cd ~/sitl_q250_throw_x</pre><button class="cp">Copy</button></div>
+<div class="codewrap"><pre>python3 mujoco_q250.py</pre><button class="cp">Copy</button></div>
+<p>Expected: a window with a green chequered ground, and in the terminal:</p>
+<pre class="outp">mujoco_q250 m2 | 2 drone(s) | waiting for ArduPilot on UDP 9002, 9012 | throw commands on 9100
+logging to runs/mujoco/mujoco_&lt;date&gt;.csv</pre>
+<p>Stop it with Ctrl+C. The first line must start with <code>mujoco_q250 m2</code>: that is the newest MuJoCo file. If it starts with <code>mujoco_q250 m1</code>, the older file is still in WSL: repeat B3. No window: see E4.</p>
+</div></div>
+</section>
+
+<section id="pC"><h2><span class="num">C</span>Run it</h2>
+<p>Open the windows <b>in this order</b> and wait for each one's ready sign. Window 3 is only for dronehitbelow.</p>
+<div class="tw"><table class="dt"><thead><tr><th>Step</th><th>What</th></tr></thead><tbody><tr><td><b>C1</b></td><td>The order at a glance</td></tr><tr><td><b>C2</b></td><td>Window 1: MuJoCo</td></tr><tr><td><b>C3</b></td><td>Window 2: your Q250</td></tr><tr><td><b>C4</b></td><td>Window 3: the striker</td></tr><tr><td><b>C5</b></td><td>Window 4: watch_real</td></tr><tr><td><b>C6</b></td><td>Window 5: sim_pilot</td></tr><tr><td><b>C7</b></td><td>Stop and start again</td></tr></tbody></table></div>
+
+<div class="step"><div class="sh"><span class="id">C1</span><h4>The order at a glance</h4></div><div class="sb">
+<div class="tw"><table class="dt"><thead><tr><th>#</th><th>Window</th><th>Runs in</th><th>Folder</th><th>Ready when you see</th></tr></thead><tbody>
+<tr><td>1</td><td>MuJoCo</td><td>WSL</td><td><code>~/sitl_q250_throw_x</code></td><td>3D window + <code>waiting for ArduPilot</code></td></tr>
+<tr><td>2</td><td>Q250 simulator</td><td>WSL</td><td><code>~/sitl_q250_throw_x</code></td><td>Window 1 prints <code>Q250 connected</code></td></tr>
+<tr><td>3</td><td>Striker (dronehitbelow only)</td><td>WSL</td><td><code>~/sitl_q250_throw_x</code></td><td>Window 1 prints <code>STRIKER connected</code></td></tr>
+<tr><td>4</td><td>watch_real</td><td>PowerShell</td><td>V1</td><td><code>Pi READY - ARM on your marker ...</code></td></tr>
+<tr><td>5</td><td>sim_pilot</td><td>PowerShell</td><td>V1</td><td>runs by itself and lands at the end</td></tr>
+</tbody></table></div>
+</div></div>
+
+<div class="step"><div class="sh"><span class="id">C2</span><h4>Window 1: MuJoCo (always first)</h4></div><div class="sb">
+<p class="where"><b>WSL</b> &middot; <code>~/sitl_q250_throw_x</code></p>
+<div class="codewrap"><pre>cd ~/sitl_q250_throw_x</pre><button class="cp">Copy</button></div>
+<div class="codewrap"><pre>python3 mujoco_q250.py</pre><button class="cp">Copy</button></div>
+<p>Once a simulator connects, a status line comes every 5 s of MuJoCo time. The last part is the speed (MuJoCo seconds per real second):</p>
+<pre class="outp">Q250 connected (ArduPilot 127.0.0.1:...)
+STRIKER connected (ArduPilot 127.0.0.1:...)
+   10.00s  Q250 h  -0.0 m tilt    0 deg | STRIKER h  -0.0 m tilt    0 deg | speed 0.98x</pre>
+<p>The camera follows your Q250 (blue); the striker is red. Mouse: left-drag turns, right-drag moves, scroll zooms.</p>
+</div></div>
+
+<div class="step"><div class="sh"><span class="id">C3</span><h4>Window 2: your Q250</h4></div><div class="sb">
+<p>Your usual command with <code>--model JSON:127.0.0.1</code> and no FlightGear part.</p>
+<p class="where"><b>WSL</b> &middot; <code>~/sitl_q250_throw_x</code></p>
+<div class="codewrap"><pre>cd ~/sitl_q250_throw_x</pre><button class="cp">Copy</button></div>
+<div class="codewrap"><pre>sim_vehicle.py -v ArduCopter -f X --model JSON:127.0.0.1 --console --custom-location=37.6188,-122.3754,5,0</pre><button class="cp">Copy</button></div>
+<p>Ready: Window 1 prints <code>Q250 connected</code> and its status lines start.</p>
+</div></div>
+
+<div class="step"><div class="sh"><span class="id">C4</span><h4>Window 3: the striker (dronehitbelow only)</h4></div><div class="sb">
+<div class="warn"><b class="t">Only after Window 2</b>Starting instance 0 closes every other simulator, so the striker (instance 1) always starts second. It starts 30 m west of your Q250.</div>
+<p class="where"><b>WSL</b> &middot; <code>~/sitl_q250_throw_x</code></p>
+<div class="codewrap"><pre>cd ~/sitl_q250_throw_x</pre><button class="cp">Copy</button></div>
+<div class="codewrap"><pre>sim_vehicle.py -v ArduCopter -f X --model JSON:127.0.0.1 -I1 --use-dir=striker --custom-location=37.6188,-122.37574,5,0</pre><button class="cp">Copy</button></div>
+<p>Ready: Window 1 prints <code>STRIKER connected</code>.</p>
+</div></div>
+
+<div class="step"><div class="sh"><span class="id">C5</span><h4>Window 4: watch_real</h4></div><div class="sb">
+<p><code>--watch on</code> = it takes over after an impact; <code>--watch listen</code> = it only notices and writes it down (ArduPilot alone, for comparison).</p>
+<p class="where"><b>PowerShell</b> &middot; folder V1</p>
+<div class="codewrap"><pre>cd C:\Users\lukas\Desktop\My_Project\AirSim_Project\reinforcement_learning\drone_recovery_v8_real_hardware\Q250_Mujoco_Hardware_Watch_Real_Hit_Fly\rpi_model_setup\V1</pre><button class="cp">Copy</button></div>
+<div class="codewrap"><pre>py .\watch_real.py --watch on --conn tcp:127.0.0.1:5762 --baud 115200</pre><button class="cp">Copy</button></div>
+<p>Wait for:</p>
+<pre class="outp">WATCH ON | impact = 3 readings in a row with roll/pitch &gt; 5.0 rad/s OR yaw &gt; 6.0 rad/s OR tilt &gt; 50 deg | it TAKES OVER ...
+Pi READY - ARM on your marker ...</pre>
+<p>While the simulator gets its GPS fix it prints <code>waiting for the EKF position (GPS fix) ...</code>: that is normal.</p>
+</div></div>
+
+<div class="step"><div class="sh"><span class="id">C6</span><h4>Window 5: sim_pilot</h4></div><div class="sb">
+<p class="where"><b>PowerShell</b> &middot; folder V1 &middot; pick ONE test (Part D)</p>
+<div class="codewrap"><pre>cd C:\Users\lukas\Desktop\My_Project\AirSim_Project\reinforcement_learning\drone_recovery_v8_real_hardware\Q250_Mujoco_Hardware_Watch_Real_Hit_Fly\rpi_model_setup\V1</pre><button class="cp">Copy</button></div>
+<div class="codewrap"><pre>py .\sim_pilot.py ballhit</pre><button class="cp">Copy</button></div>
+<div class="codewrap"><pre>py .\sim_pilot.py dronehitbelow --real-contact</pre><button class="cp">Copy</button></div>
+<div class="warn"><b class="t">Always --real-contact here</b>Without it sim_pilot works as in the FlightGear setup: it waits for the guards to overlap (MuJoCo stops them at touching, so passes can print <code>MISSED</code>) and logs a calculated bump that never reaches MuJoCo.</div>
+</div></div>
+
+<div class="step"><div class="sh"><span class="id">C7</span><h4>Stop and start again</h4></div><div class="sb">
+<div class="tw"><table class="dt"><thead><tr><th>#</th><th>Do</th></tr></thead><tbody>
+<tr><td>1</td><td>sim_pilot lands both drones and ends by itself: <code>END: disarmed ...</code></td></tr>
+<tr><td>2</td><td>Ctrl+C in Window 4 (watch_real)</td></tr>
+<tr><td>3</td><td>Ctrl+C in Windows 3 and 2</td></tr>
+<tr><td>4</td><td>Close Window 1 (the 3D window, or Ctrl+C in its terminal)</td></tr>
+<tr><td>5</td><td>For a new run, start again from Window 1</td></tr>
+</tbody></table></div>
+</div></div>
+</section>
+
+<section id="pD"><h2><span class="num">D</span>The tests</h2>
+<p><b>Your Q250 does NOT know the hit is coming.</b> It hovers at 20 m in PosHold, sticks middle, no button. MuJoCo makes the touch; watch_real must notice it from the drone's own readings.</p>
+<div class="tw"><table class="dt"><thead><tr><th>Step</th><th>What</th></tr></thead><tbody><tr><td><b>D1</b></td><td>Test 1: ballhit (Windows 1, 2, 4, 5)</td></tr><tr><td><b>D2</b></td><td>Test 2: dronehitbelow --real-contact (Windows 1-5)</td></tr><tr><td><b>D3</b></td><td>Comparison: ArduPilot alone (--watch listen)</td></tr><tr><td><b>D4</b></td><td>Extra: one ball or knock by hand</td></tr></tbody></table></div>
+
+<div class="step"><div class="sh"><span class="id">D1</span><h4>Test 1: ballhit</h4></div><div class="sb">
+<div class="codewrap"><pre>py .\sim_pilot.py ballhit</pre><button class="cp">Copy</button></div>
+<p>Five balls, each aimed 15 cm off-centre (at an arm), starting 3 m away:</p>
+<div class="tw"><table class="dt"><thead><tr><th>Ball</th><th>Mass</th><th>Speed</th><th>Comes from</th><th>Path</th></tr></thead><tbody>
+<tr><td>tennis-side-10</td><td>60 g</td><td>10 m/s</td><td>90&deg; (east)</td><td>level</td></tr>
+<tr><td>tennis-side-20</td><td>60 g</td><td>20 m/s</td><td>270&deg; (west)</td><td>level</td></tr>
+<tr><td>tennis-below-15</td><td>60 g</td><td>15 m/s</td><td>0&deg; (north)</td><td>45&deg; up from below</td></tr>
+<tr><td>cricket-side-15</td><td>160 g</td><td>15 m/s</td><td>180&deg; (south)</td><td>level</td></tr>
+<tr><td>cricket-below-20</td><td>160 g</td><td>20 m/s</td><td>90&deg; (east)</td><td>45&deg; up from below</td></tr>
+</tbody></table></div>
+<figure class="fig"><img src="data:image/jpeg;base64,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KKXFGKQ7CUU6igBKMUtFACYoxS4oxQAmKMUuKKAExRS0UANop1JQAlFLijFAWExRilxSU7isJiiloouFhKKWii4WEopeKMCgVhKKXFGKAsJmilxRigLCUUuKMUBYSilxRigLCUUuBRQFhKKWii4WExRiloouOwYoxS0YouFhKKXFGKQ7CUU6igBKMUtFACYoxS4oxQAmKMUuKKAExRS0UANop1JQAlFLijFAWExRilxSU7isJiiloouFhKKWii4WEopeKMCgVhKM0uKMUBYTNFLijFAWEopcUYoCwlFLijFAWEopcCigLCUUtFFwsJijFLRRcdgxRiloxRcLCUUuKMUh2EopcUtACUYpaKAExRilxRigBaKdgUYFIBtFO20m2i4CYpMU7BowaLgNxRS0UwEopaKAEooxRigBMUYpcUYoATFGKXFGKAExRilxRQAmKMUtFACYoxS0UAJijFLRQAmKMUuKMUAJijFLijFACUtGKXFACUUuKKAEoxS0UAJijFLRii4BiilwaNtK4CUU7aKMCgBtFOwKMCgBtFO20m2i4CYpMU7BowaLgNxRS0UwEopaKAEooxRigBMUYpcUYoATFGKXFGKAExRilxRQAmKMUtFACYoxS0UAJijFLRQAmKMUuKMUAJijFLijFACUtGKXFACUUuKKAEoxS0UAJijFLRii4BiilwaNtK4CUU7aKMCgBtFOwKMCgBtFO20m2i4CYpMU7BowaLgNxRS0UwEopaKAEooxRigBMUYpcUYoATFGKXFGKAExRilxRQAmKMUtFACYoxS0UAJijFLRQAmKMUuKMUAJijFLijFACUtGKXFACUUuKKAEoxS0UAJijFLRii4BiilwaNtK4CUU7aKMCgBtFOwKMCgBtFO20m2i4CYpMU7BowaLgNxRS0UwEopaKAEoo4JIBBI6+1GKBiYoxS4oxQITFGKXFGKAExRilxRQAmKMUtFACYoxS0UAJijFLRigBMUYpcUYoATFGKXFGKAEpaMUuKAEopcUUAJRilooATFGKWjFFwDFFLg0baVwEop20UYFAC4oxS0UDEopaKAEopaMUBYSkwKdikxQAmBSbfenYoxQFhu2jBp2KMGgBuDSYNPooAZRT6KAGUU+igBlFPpMUANop9FADKKfRQAyin0UANwaMGnUUANwaNtOoxQFhu2lwKXFGKAsJgUtGKXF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" alt="Four frames of a cricket ball rising into the hovering Q250 in MuJoCo"><figcaption>MuJoCo, 160 g ball at 20 m/s from below: 0.50 s, 0.22 s and 0.06 s before contact, and 0.20 s after (slow motion).</figcaption></figure>
+<div class="tw"><table class="dt"><thead><tr><th>Window</th><th>Expected (--watch on)</th></tr></thead><tbody>
+<tr><td>1 MuJoCo</td><td>5x <code>BALL thrown ...</code> then <code>CONTACT BALL-Q250</code> (tennis) or <code>CONTACT BALL_HEAVY-Q250</code> (cricket), 6-7 ms, 0.47-1.62 N s</td></tr>
+<tr><td>5 sim_pilot</td><td>tennis-side-10: <code>NO take-over</code> (about 12&deg;). The other four: <code>the watch TOOK OVER and handed back</code>, tilt 10-120&deg;, lost 0.0-0.1 m</td></tr>
+<tr><td>4 watch_real</td><td>4x <code>Watch N | IMPACT ... RECOVERED ... back YES</code></td></tr>
+</tbody></table></div>
+<p>Your laptop, 12 Dec:</p>
+<pre class="outp">  743.86s  BALL thrown: 160 g, 15.0 m/s, from 180 deg, path +0 deg, 15 cm off-centre - your Q250 is NOT told
+  744.06s  CONTACT BALL_HEAVY-Q250: 6 ms, impulse 1.624 N s, peak 727 N, Q250 spin before 2.8 rad/s</pre>
+<div class="tw"><table class="dt"><thead><tr><th>Pass</th><th>If not</th></tr></thead><tbody><tr><td>5 contacts; 4 take-overs; lost 0.1 m or less</td><td>send me Windows 1, 4 and 5 text + the CSVs (E1)</td></tr></tbody></table></div>
+</div></div>
+
+<div class="step"><div class="sh"><span class="id">D2</span><h4>Test 2: dronehitbelow --real-contact</h4></div><div class="sb">
+<div class="codewrap"><pre>py .\sim_pilot.py dronehitbelow --real-contact</pre><button class="cp">Copy</button></div>
+<p>The striker takes off 30 m west, climbs to <b>10 m below</b> your Q250 and waits there. For each pass it slides under the hit spot, holds 2 s, then climbs straight into your Q250.</p>
+<figure class="fig"><svg viewBox="0 0 900 300" role="img" aria-label="One striker pass seen from the side">
+<defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fa"/></marker></defs>
+<line x1="20" y1="282" x2="880" y2="282" stroke="var(--line)" stroke-width="3"/>
+<line x1="60" y1="100" x2="840" y2="100" stroke="var(--grid)" stroke-dasharray="6 6"/><text x="70" y="92" class="m" style="text-anchor:start">20 m: your Q250 hovers</text>
+<line x1="60" y1="235" x2="840" y2="235" stroke="var(--grid)" stroke-dasharray="6 6"/><text x="70" y="258" class="m" style="text-anchor:start">10 m below: the striker waits</text>
+<g class="bx hl"><rect x="400" y="92" width="80" height="16" rx="8"/></g><text x="392" y="104" class="lab" style="text-anchor:end">Q250</text>
+<g class="ph hit"><rect x="140" y="227" width="80" height="16" rx="8"/></g>
+<g class="ln"><line x1="226" y1="235" x2="400" y2="235" marker-end="url(#ar3)"/><line x1="440" y1="226" x2="440" y2="114" marker-end="url(#ar3)"/><path d="M470 88 V36" marker-end="url(#ar3)"/><path d="M476 30 H600" marker-end="url(#ar3)"/><path d="M612 40 V226" marker-end="url(#ar3)"/><path d="M620 235 H760" marker-end="url(#ar3)"/></g>
+<text x="310" y="226">1 slide under (5 m/s)</text><text x="360" y="170" style="text-anchor:end">2 climb 2-8 m/s</text><text x="452" y="132" style="text-anchor:start" class="lab">TOUCH</text>
+<text x="530" y="22">3 fast hits: flies 3-11 m up past</text><text x="625" y="150" style="text-anchor:start">4 moves 3 m out first,</text><text x="625" y="168" style="text-anchor:start">then sinks to 10 m below</text><text x="700" y="226">5 next spot</text>
+</svg><figcaption>Side view, not to scale. Slow passes (2-3 m/s) stop under your Q250 and sink straight down; it only moves out first when it has flown up past your Q250. At the end it flies 12 m west and lands there.</figcaption></figure>
+<figure class="fig"><img src="data:image/jpeg;base64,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LijFAWEopcUYoCwlFLijFAWEopcCigLCUUtFFwsJijFLRRcdgxRiloxRcLCUUuKMUh2Eop1FACUYpaKAExRilxRigBMUYpcUUAJiilooAbRTqSgBKKXFGKAsJijFLikp3FYTFFLRRcLCUUtFFwsJRS8UYFArCUUuKMUBYTNFLijFAWEopcUYoCwlFLijFAWEopcCigLCUUtFFwsJijFLRRcdgxRiloxRcLCUUuKMUh2Eop1FACUYpaKAExRilxRigBMUYpcUUAJiilooAbRTqSgBKKXFGKAsJijFLikp3FYTFFLRRcLCUUtFFwsJRS8UYFArCUUuKMUBYTNFLijFAWEopcUYoCwlFLijFAWEopcCigLCUUtFFwsJijFLRRcdgxRiloxRcLCUUuKMUh2Eop1FACUYpaKAExRilxRigBMUYpcUUAJiilooAbRTqSgBKKXFGKAsJijFLikp3FYTFGKWii4WEopaKLhYSil4owKBWEopcUYoCwmaKXFGKAsJRS4oxQFhKKXFGKAsJRS4FFAWEopaKLhYTFGKWii47BijFLRii4WEopcUYpDsJRS4paAEoxS0UAJijFLijFAC0U7AowKQDaKdtpNtFwExSYp2DRg0XAbiilopgJRS0UAJRRijFACYoxS4oxQAmKMUuKMUAJijFLiigBMUYpaKAExRilooATFGKWigBMUYpcUYoATFGKXFGKAEpaMUuKAEopcUUAJRilooATFGKWjFFwDFFLg0baVwEop20UYFADaKdgUYFADaKdtpNtFwExSYp2DRg0XAbiilopgJRS0UAJRRijFACYoxS4oxQAmKMUuKMUAJijFLiigBMUYpaKAExRilooATFGKWigBMUYpcUYoATFGKXFGKAEpaMUuKAEopcUUAJRilooATFGKWjFFwDFFLg0baVwEop20UYFADaKdgUYFADaKdtpNtFwExSYp2DRg0XAbiilopgJRS0UAJRRijFACYoxS4oxQAmKMUuKMUAJijFLiigBMUYpaKAExRilooATFGKWigBMUYpcUYoATFGKXFGKAEpaMUuKAEopcUUAJRilooATFGKWjFFwDFFLg0baVwEop20UYFADaKdgUYFADaKdtpNtFwExSYp2DRg0XAbiilopgJRS0UAJRRijFACYoxS4oxQAmKMUuKMUAJijFLiigBMUYpaKAExRilooATFGKWjFACYoxS4oxQAmKMUuKMUAJS0YpcUAJRS4ooASjFLRQAmKMUtGKLgGKKXBo20rgJRTtoowKAFxRilooGJRS0UAJRS0YoCwlJgU7FJigBMCk2+9OxRigLDdtGDTsUYNADcGkwafRQAyin0UAMop9FADKKfSYoAbRT6KAGUU+igBlFPooAbg0YNOooAbg0badRigLDdtLgUuKMUBYTApaMUuKAsJRS0UAJRilooATFGKWigYmKMUtFAhKKWigBKKWjFAWEpMCnYpMUAJgUm33p2KMUBYbtowadijBoAbg0mDT6KAGUU+igBlFPooAZRT6TFADaKfRQAyin0UAMop9FADcGjBp1FADcGjbTqMUBYbtpcClxRigLCYFLRilxQFhKKWigBKMUtFACYoxS0UDExRilooEJRS0UAJRS0YoCwlJgU7FJigBMCk2+9OxRigLDdtGDTsUYNADcGkwafRQAyin0UAMop9FADKKfSYoAbRT6KAGUU+igBlFPooAbg0YNOooAbg0badRigLDdtLgUuKMUBYTApaMUuKAsJRS0UAJRilooATFGKWigYmKMUtFAhKKWigBKKWjFAWEpMCnYpMUAJgUm33p2KMUBYbtowadijBoAbg0mDT6KAGUU+igBlFPooAZRT6MUAMop9JigBtFPooAZRT6KAG4NGDTqKAG4NG2nUYoCw3bS4FLijFAWEwKWjFLigLCUUtFACUYpaKAExRilooGLRS4oxUjExRilxRimKwmKMUuKMUBYbijFOpKLhYTFFLRRcLCUUtFFwsJRS0UXASiloxRcLCUUtGKLgJijFLijFFwEopcUYouAlFLijFFwEopcUUXASiloouFhKKWii4WEoxS0UXCwmKXFFLRcLCYoxS4oxQFhMUYpcUYoHYSilxRikAlFLijFACYoxS4oxTFYTFGKXFGKAsNxRinUlFwsJiiloouFhKKWii4WEopaKLgJRS0YouFhKKWjFFwExRilxRii4CUUuKMUXASilxRii4CUUuKKLgJRS0UXCwlFLRRcLCUYpaKLhYTFLiilouFhMUYpcUYoCwmKMUuKMUDsJRS4oxSASilxRigBMUYpcUYpisJijFLijFAWG4oxTqSi4WExRS0UXCwlFLRRcLCUUtFFwEopaMUXCwlFLRii4CYoxS4oxRcBKKXFGKLgJRS4oxRcBKKXFFFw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" alt="Four frames of the red striker climbing into the blue Q250 from below in MuJoCo"><figcaption>MuJoCo, pass below-arm-7: 0.50 s, 0.22 s and 0.06 s before contact, and 0.20 s after, when your Q250 is tipped 117&deg; (slow motion).</figcaption></figure>
+<div class="tw"><table class="dt"><thead><tr><th>Pass</th><th>Climb</th><th>Hits</th><th>Typical (--watch on)</th></tr></thead><tbody>
+<tr><td>below-centre-2</td><td>2 m/s</td><td>the middle (pushes it up)</td><td>NO take-over, about 7&deg;</td></tr>
+<tr><td>below-arm-3</td><td>3 m/s</td><td>under an arm (15 cm)</td><td>NO take-over, 25-28&deg;</td></tr>
+<tr><td>below-edge-3</td><td>3 m/s</td><td>under the guard edge (30 cm)</td><td class="mid">varies, 18-38&deg;</td></tr>
+<tr><td>below-arm-5</td><td>5 m/s</td><td>under an arm</td><td class="ok">TOOK OVER, about 68&deg;</td></tr>
+<tr><td>below-edge-5</td><td>5 m/s</td><td>under the edge</td><td class="mid">varies, 34-36&deg;</td></tr>
+<tr><td>below-arm-7</td><td>7 m/s</td><td>under an arm</td><td class="ok">TOOK OVER, 150-160&deg;</td></tr>
+<tr><td>below-edge-7</td><td>7 m/s</td><td>under the edge</td><td class="mid">varies, 39-57&deg;</td></tr>
+<tr><td>below-arm-8</td><td>8 m/s</td><td>under an arm</td><td class="ok">TOOK OVER, 134-154&deg;</td></tr>
+<tr><td>below-edge-8</td><td>8 m/s</td><td>under the edge</td><td>usually NO take-over, about 28&deg;</td></tr>
+</tbody></table></div>
+<p>Edge hits vary from run to run: 30 cm is the guard's rim, where a hit is solid (34-89&deg;, the watch takes over) or glancing (18-39&deg;, it may not).</p>
+<p>Window 5, in order:</p>
+<pre class="outp">STRIKER in GUIDED at 10.6 m - it waits 10 m below your Q250 between passes
+STRIKER to the start point of below-centre-2: 10 m below, 0 cm off-centre (0 deg)
+PASS below-centre-2: the striker climbs into your Q250 at 2 m/s, 0 cm off-centre - your Q250 is NOT told
+   TOUCH: the drones touched in MuJoCo (real contact - impulse / force: see the mujoco_q250 window)
+   after below-centre-2: NO take-over - mode POSHOLD, height 20.2 m, lowest 20.2 m (lost 0.0 m)
+...
+STRIKER out from under your Q250 (12 m west) before landing
+END: disarmed POSHOLD | striker disarmed POSHOLD</pre>
+<div class="tw"><table class="dt"><thead><tr><th>Pass</th><th>If not</th></tr></thead><tbody><tr><td>9x <code>TOUCH</code>, 0x <code>MISSED</code>; one <code>CONTACT Q250-STRIKER</code> burst per pass in Window 1 (no second hit seconds later); always a take-over on arm-5, arm-7, arm-8; lost 0.5 m or less; about 20 s per pass, about 6 min in all</td><td>send me Windows 1, 4 and 5 text + both MuJoCo CSVs (E1)</td></tr></tbody></table></div>
+</div></div>
+
+<div class="step"><div class="sh"><span class="id">D3</span><h4>Comparison: ArduPilot alone (--watch listen)</h4></div><div class="sb">
+<p>Restart Window 4 with <code>--watch listen</code>, then run the same D1 or D2 command. Your Q250 is hit the same way, but the watch never takes over: ArduPilot alone levels it. Window 4 only writes the impact down.</p>
+<div class="codewrap"><pre>py .\watch_real.py --watch listen --conn tcp:127.0.0.1:5762 --baud 115200</pre><button class="cp">Copy</button></div>
+<div class="tw"><table class="dt"><thead><tr><th>Test</th><th>Expected (--watch listen)</th></tr></thead><tbody>
+<tr><td>ballhit</td><td>NO take-over, tilt 13-129&deg;, lost 0.0-0.3 m, about 4 impacts noticed</td></tr>
+<tr><td>dronehitbelow</td><td>NO take-over, tilt 5-136&deg;, lost 0.0-0.7 m (measured with the older sim_pilot.py; not yet repeated with the newest one)</td></tr>
+</tbody></table></div>
+</div></div>
+
+<div class="step"><div class="sh"><span class="id">D4</span><h4>Extra: one ball or knock by hand</h4></div><div class="sb">
+<p>While MuJoCo runs and your Q250 hovers. Open another WSL window:</p>
+<p class="where"><b>WSL</b> &middot; <code>~/sitl_q250_throw_x</code></p>
+<div class="codewrap"><pre>cd ~/sitl_q250_throw_x</pre><button class="cp">Copy</button></div>
+<div class="codewrap"><pre>python3 mujoco_q250.py throw --speed 15 --from 90 --elev -45 --mass 0.16</pre><button class="cp">Copy</button></div>
+<div class="codewrap"><pre>python3 mujoco_q250.py twist 0 800 0 300</pre><button class="cp">Copy</button></div>
+<p>The first throws one cricket ball at 15 m/s from the east, 45&deg; up from below. The second is sim_pilot's tumble-flip knock (800 rad/s&sup2; about the pitch axis for 300 ms): in the checks it spun your Q250 to 25.9 rad/s and 171&deg;, losing 0.77 m.</p>
+<div class="tw"><table class="dt"><thead><tr><th>Option</th><th>Default</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>--speed</code></td><td>10</td><td>ball speed, m/s</td></tr>
+<tr><td><code>--from</code></td><td>0</td><td>compass direction it comes FROM (0 = north, 90 = east)</td></tr>
+<tr><td><code>--elev</code></td><td>0</td><td>path angle; negative = from below (e.g. -45)</td></tr>
+<tr><td><code>--mass</code></td><td>0.06</td><td>0.06 = tennis ball, 0.16 = cricket ball</td></tr>
+<tr><td><code>--off</code></td><td>0.15</td><td>aim off-centre, m: 0 = centre (a push), 0.15 = an arm (tips it)</td></tr>
+<tr><td><code>--dist</code></td><td>3.0</td><td>start distance, m</td></tr>
+<tr><td><code>twist X Y Z MS</code></td><td>-</td><td>like SIM_TWIST on your Q250: rad/s&sup2; about body x, y, z for MS milliseconds</td></tr>
+</tbody></table></div>
+</div></div>
+</section>
+
+<section id="pE"><h2><span class="num">E</span>Results and troubleshooting</h2>
+<p>Every run saves its results from the first second. The real hit numbers come from MuJoCo; what your Q250 did comes from sim_pilot and watch_real.</p>
+<div class="tw"><table class="dt"><thead><tr><th>Step</th><th>What</th></tr></thead><tbody><tr><td><b>E1</b></td><td>Output files</td></tr><tr><td><b>E2</b></td><td>Reading the results</td></tr><tr><td><b>E3</b></td><td>Troubleshooting</td></tr><tr><td><b>E4</b></td><td>Fallback: MuJoCo on Windows</td></tr></tbody></table></div>
+
+<div class="step"><div class="sh"><span class="id">E1</span><h4>Output files</h4></div><div class="sb">
+<div class="tw"><table class="dt"><thead><tr><th>File</th><th>Where</th><th>One line per</th><th>Columns that matter</th></tr></thead><tbody>
+<tr><td><code>mujoco_&lt;date&gt;.csv</code></td><td>WSL <code>~/sitl_q250_throw_x/runs/mujoco/</code></td><td>0.01 s (100 Hz)</td><td>t; for Q250 and STRIKER: N, E, D (m from your Q250's start), roll, pitch, yaw (deg), p, q, r (rad/s); the last ball's ball_N/E/D</td></tr>
+<tr><td><code>mujoco_&lt;date&gt;_contacts.csv</code></td><td>same</td><td>contact</td><td>t_start, bodies, duration_ms, impulse_Ns, peak_force_N, q250_rate_before, q250_rate_after_50ms</td></tr>
+<tr><td><code>dronehitbelow_&lt;date&gt;.csv</code></td><td><code>V1\runs\sim_pilot\</code></td><td>pass</td><td>touch, peak_rate_rads, peak_tilt_deg (first 1 s), watch_took_over, height_before_m, lowest_m, lost_m. Closing / impulse / push are <code>nan</code> with --real-contact: MuJoCo has the real numbers</td></tr>
+<tr><td><code>ballhit_&lt;date&gt;.csv</code></td><td><code>V1\runs\sim_pilot\</code></td><td>ball</td><td>speed, direction, path, mass, aim, then the same reaction columns</td></tr>
+<tr><td><code>runs\watch_real\</code></td><td><code>V1\runs\watch_real\</code></td><td>impact</td><td>as on the Pi (watch_real header, W6)</td></tr>
+</tbody></table></div>
+<p>To keep all results of a run in one place, copy the MuJoCo files into V1:</p>
+<p class="where"><b>WSL</b> &middot; any folder</p>
+<div class="codewrap"><pre>mkdir -p /mnt/c/Users/lukas/Desktop/My_Project/AirSim_Project/reinforcement_learning/drone_recovery_v8_real_hardware/Q250_Mujoco_Hardware_Watch_Real_Hit_Fly/rpi_model_setup/V1/runs/mujoco</pre><button class="cp">Copy</button></div>
+<div class="codewrap"><pre>cp ~/sitl_q250_throw_x/runs/mujoco/* /mnt/c/Users/lukas/Desktop/My_Project/AirSim_Project/reinforcement_learning/drone_recovery_v8_real_hardware/Q250_Mujoco_Hardware_Watch_Real_Hit_Fly/rpi_model_setup/V1/runs/mujoco/</pre><button class="cp">Copy</button></div>
+</div></div>
+
+<div class="step"><div class="sh"><span class="id">E2</span><h4>Reading the results</h4></div><div class="sb">
+<p><b>The contacts file.</b> One hit often shows as several lines a few milliseconds apart (the guards bounce): lines less than 1.5 s apart are one contact event. After the slow passes (centre-2, arm-3) you also see 1.5-2.5 s of small forces (about 10-20 N): the striker pushing your Q250 up as it climbs, before it backs off. Both are normal.</p>
+<div class="tw"><table class="dt"><thead><tr><th>You see</th><th>It means</th><th>Do</th></tr></thead><tbody>
+<tr><td><code>speed 0.90x</code> to <code>1.00x</code></td><td>real time</td><td>nothing</td></tr>
+<tr><td><code>speed</code> below 0.9x</td><td>the PC runs the physics slower than real time (all tests also passed at 0.7-0.8x)</td><td>close heavy programs; only matters if passes print <code>MISSED</code></td></tr>
+<tr><td><code>MISSED</code></td><td>the striker passed without a touch</td><td>check --real-contact; send me Window 5 + the contacts file</td></tr>
+<tr><td>a 2nd <code>CONTACT Q250-STRIKER</code> seconds after a pass</td><td>an unplanned second hit</td><td>send me both MuJoCo CSVs</td></tr>
+<tr><td>arm-5 / arm-7 / arm-8 with <code>NO take-over</code> (--watch on)</td><td>watch_real missed a hit it always caught in SITL</td><td>send me <code>runs\watch_real\</code> + Window 4</td></tr>
+<tr><td><code>lost</code> above 0.5 m</td><td>a harder hit than in the checks</td><td>note the pass; compare with F1</td></tr>
+</tbody></table></div>
+</div></div>
+
+<div class="step"><div class="sh"><span class="id">E3</span><h4>Troubleshooting</h4></div><div class="sb">
+<div class="tw"><table class="dt"><thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead><tbody>
+<tr><td>Window 1 stays at <code>waiting for ArduPilot</code></td><td>Window 2 not started, or started with the FlightGear command</td><td>use exactly C3 (<code>--model JSON:127.0.0.1</code>, no <code>-A "--fg ..."</code>)</td></tr>
+<tr><td>Window 1 first line starts with <code>mujoco_q250 m1</code></td><td>the older mujoco_q250.py is still in WSL</td><td>repeat B3</td></tr>
+<tr><td>Window 2 closes, or the striker drops out</td><td>instance 0 started after instance 1</td><td>close both; Window 2 first, then Window 3</td></tr>
+<tr><td><code>WARNING: port 9100 is busy ... throw / twist commands OFF</code></td><td>an older mujoco_q250.py is still running</td><td>close it (WSL: <code>pkill -f mujoco_q250</code>), start Window 1 again</td></tr>
+<tr><td>ballhit stops with <code>ConnectionRefusedError</code></td><td>MuJoCo not running, or port 9100 busy</td><td>start Window 1 first; check for the warning above</td></tr>
+<tr><td>sim_pilot cannot connect to 5763 / 5773</td><td>Window 2 (5763) or Window 3 (5773) not running</td><td>start it; dronehitbelow needs both</td></tr>
+<tr><td>watch_real cannot connect to 5762</td><td>Window 2 not running or still starting</td><td>wait for Window 2's console, then Window 4</td></tr>
+<tr><td>passes print <code>MISSED</code></td><td>--real-contact left out</td><td>C6 command exactly</td></tr>
+<tr><td>no 3D window in WSL</td><td>WSL cannot show windows on this PC</td><td>E4</td></tr>
+</tbody></table></div>
+</div></div>
+
+<div class="step"><div class="sh"><span class="id">E4</span><h4>Fallback: MuJoCo on Windows</h4></div><div class="sb">
+<p>Only if the WSL window cannot open (on your laptop it does open). Not tested on your PC.</p>
+<p class="where"><b>PowerShell</b> &middot; folder V1</p>
+<div class="codewrap"><pre>py -m pip install mujoco</pre><button class="cp">Copy</button></div>
+<div class="codewrap"><pre>py .\mujoco_q250.py</pre><button class="cp">Copy</button></div>
+<p>Then in Windows 2 and 3 use <code>--model JSON:172.28.0.1</code> (your Windows IP, as for FlightGear) instead of <code>--model JSON:127.0.0.1</code>, and allow Python through the Windows firewall when it asks (UDP 9002 / 9012).</p>
+</div></div>
+</section>
+
+<section id="pF"><h2><span class="num">F</span>Findings and checklist</h2>
+<p>What is proven so far (SITL + MuJoCo, 12 Dec 2026, your parameters, your watch_real.py, --watch on unless marked), and one screen for every run.</p>
+<div class="tw"><table class="dt"><thead><tr><th>Step</th><th>What</th></tr></thead><tbody><tr><td><b>F1</b></td><td>Findings (for you and the panel)</td></tr><tr><td><b>F2</b></td><td>One screen for every run</td></tr></tbody></table></div>
+
+<div class="step"><div class="sh"><span class="id">F1</span><h4>Findings (for you and the panel)</h4></div><div class="sb">
+<h4>MuJoCo against the built-in physics (same ArduPilot, same parameters)</h4>
+<div class="tw"><table class="dt"><thead><tr><th>Check</th><th>Built-in (q250.json)</th><th>MuJoCo</th></tr></thead><tbody>
+<tr><td>Hover motor PWM at 10 m</td><td>1381</td><td>1381</td></tr>
+<tr><td>Roll / pitch stick step (0.6 s)</td><td>17.1 / 17.2&deg;</td><td>17.2 / 17.2&deg;</td></tr>
+<tr><td>Full-stick climb, 2 s</td><td>+3.8 m</td><td>+3.7 m</td></tr>
+<tr><td>Knock tumble-roll</td><td>17.0 rad/s, 102&deg;, lost 0.61 m</td><td>16.4 rad/s, 101&deg;, lost 0.60 m</td></tr>
+<tr><td>Knock tumble-flip</td><td>26.0 rad/s, 170&deg;, lost 0.72 m</td><td>25.9 rad/s, 171&deg;, lost 0.77 m</td></tr>
+<tr><td>Knock hard (10 ms)</td><td>23.4 rad/s, 57&deg;</td><td>27.8 rad/s, 61&deg; (inside the built-in's run-to-run spread)</td></tr>
+<tr><td>Knock tumble-spin</td><td>13.5 rad/s</td><td>13.5 rad/s</td></tr>
+</tbody></table></div>
+<h4>Striker hits from below (newest sim_pilot.py)</h4>
+<div class="tw"><table class="dt"><thead><tr><th>Pass</th><th>Peak force</th><th>Peak spin</th><th>Peak tilt</th><th>Took over</th><th>Lost</th></tr></thead><tbody>
+<tr><td>below-centre-2</td><td>98 N</td><td>4.2 rad/s</td><td>7&deg;</td><td>no</td><td>0.0 m</td></tr>
+<tr><td>below-arm-3</td><td>200 N</td><td>8.0 rad/s</td><td>28&deg;</td><td>no</td><td>0.0 m</td></tr>
+<tr><td>below-edge-3</td><td>69 N</td><td>8.8 rad/s</td><td>38&deg;</td><td class="ok">yes</td><td>0.0 m</td></tr>
+<tr><td>below-arm-5</td><td>206 N</td><td>19.7 rad/s</td><td>68&deg;</td><td class="ok">yes</td><td>0.0 m</td></tr>
+<tr><td>below-edge-5</td><td>1058 N</td><td>11.5 rad/s</td><td>34&deg;</td><td class="ok">yes</td><td>0.0 m</td></tr>
+<tr><td>below-arm-7</td><td>290 N</td><td>28.9 rad/s</td><td>157&deg;</td><td class="ok">yes</td><td>0.4 m</td></tr>
+<tr><td>below-edge-7</td><td>1194 N</td><td>19.3 rad/s</td><td>57&deg;</td><td class="ok">yes</td><td>0.0 m</td></tr>
+<tr><td>below-arm-8</td><td>639 N</td><td>31.6 rad/s</td><td>135&deg;</td><td class="ok">yes</td><td>0.0 m</td></tr>
+<tr><td>below-edge-8</td><td>2860 N</td><td>9.6 rad/s</td><td>28&deg;</td><td>no</td><td>0.2 m</td></tr>
+</tbody></table></div>
+<h4>What it means</h4>
+<div class="tw"><table class="dt"><thead><tr><th>Finding</th><th>Evidence</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>MuJoCo flies your Q250 like your SITL</td><td>table above: hover PWM equal, steps and knocks within a few %</td><td>same flight, plus real contact</td></tr>
+<tr><td>Ball hits are repeatable across PCs</td><td>your laptop 1.624 / 1.117 N s vs mine 1.609 / 1.107 N s (cricket-side-15 / cricket-below-20)</td><td>the physics is the same on both machines</td></tr>
+<tr><td>Ball hits: the watch takes over on 4 of 5</td><td>my run: 5/5 contacts, 0.47-1.61 N s; cricket-below-20 spun it to 60.9 rad/s, 121&deg;; lost 0.1 m or less</td><td>a light, slow ball stays a short spike, as intended</td></tr>
+<tr><td>Striker arm hits at 5-8 m/s always trigger the watch</td><td>9/9 touched, 0 missed, one contact per pass; arm-5/7/8 tilt 68-157&deg;, lost 0.4 m or less</td><td>the full chain works on real drone-on-drone contact</td></tr>
+<tr><td>Edge hits vary</td><td>highest forces (up to 2860 N) but less spin than arm hits at the same speed; solid 34-89&deg;, glancing 18-39&deg;</td><td>the 30 cm offset is the guard's rim</td></tr>
+<tr><td>Fast hits throw the striker 3-11 m up past your Q250</td><td>MuJoCo track, 12 Dec</td><td>the newest sim_pilot.py moves it 3 m out before it comes down, so no second hit</td></tr>
+<tr><td>The newest sim_pilot.py removed the detour</td><td>about 20 s per pass vs about 60 s; whole run 366 s vs 819 s (built-in bump mode 311 s vs 693 s, same impulses)</td><td>9 hits in about 3 min</td></tr>
+<tr><td>Your laptop runs it in real time</td><td>0.98x, measured over 60 s</td><td>timing results are trustworthy</td></tr>
+<tr><td>Not yet repeated with the newest sim_pilot.py</td><td>--watch listen for dronehitbelow; the Windows fallback (E4)</td><td>run listen x 3 for the thesis comparison</td></tr>
+</tbody></table></div>
+</div></div>
+
+<div class="step"><div class="sh"><span class="id">F2</span><h4>One screen for every run</h4></div><div class="sb">
+<ul class="chk">
+<li>WSL has the newest mujoco_q250.py: Window 1's first line starts with <code>mujoco_q250 m2</code> (else B3)</li>
+<li>Order: Window 1 &rarr; 2 &rarr; (3, dronehitbelow only) &rarr; 4 &rarr; 5</li>
+<li>Window 1: <code>Q250 connected</code> (and <code>STRIKER connected</code>), speed 0.9-1.0x</li>
+<li>Window 4: <code>WATCH ON</code> (or <code>listen</code> as planned) and <code>Pi READY</code> before Window 5</li>
+<li>dronehitbelow always with <code>--real-contact</code></li>
+<li>After the run: <code>V1\runs\sim_pilot\</code>, <code>V1\runs\watch_real\</code>, and the MuJoCo CSVs copied into V1 (E1)</li>
+</ul>
+</div></div>
+<footer>Q250 MuJoCo Guide &middot; newest mujoco_q250.py and sim_pilot.py (12 Dec 2026), watch_real.py unchanged. Simulator only.</footer>
+</section>
+</main></div>
+
+<script>
+{
+  var DESC={"pA":"What MuJoCo adds, files, ports, limits","pB":"Copy, install, check the 3D window","pC":"The five windows in order","pD":"ballhit, dronehitbelow, by hand","pE":"Files, reading them, fixes","pF":"What is proven, one screen per run"};
+  var secs=[].slice.call(document.querySelectorAll('#main > section'));
+  var order=secs.map(function(s){return s.id});
+  var title=function(s){var h=s.querySelector('h2');if(!h)return 'Cover';var c=h.cloneNode(true);var n=c.querySelector('.num');if(n)n.remove();return c.textContent.trim()};
+  var toc=document.getElementById('toc'),bar=document.getElementById('barTitle');
+  var subs={};
+  secs.forEach(function(s){
+    if(s.id==='cover'){subs[s.id]=[];return}
+    var list=[],n=0;
+    s.querySelectorAll('.step').forEach(function(el){
+      n++;var id=s.id+'-'+n;el.id=id;
+      list.push({id:id,tag:el.querySelector('.id').textContent,lab:el.querySelector('h4').textContent,el:el});
+    });
+    subs[s.id]=list;
+  });
+  var h='<div class="tt">Q250 MuJoCo Guide</div><div class="st">real contact - ball and striker hits</div>';
+  h+='<a class="ch" href="#cover" data-ch="cover"><b>&#9733;</b>Cover</a>';
+  secs.forEach(function(s,i){
+    if(s.id==='cover')return;
+    h+='<div data-g="'+s.id+'"><a class="ch" href="#'+s.id+'" data-ch="'+s.id+'"><b>'+'ABCDEF'[i-1]+'</b><span>'+title(s)+'</span></a><div class="subs" hidden>';
+    subs[s.id].forEach(function(x){h+='<a href="#'+x.id+'" data-sub="'+x.id+'"><i>'+x.tag+'</i><span>'+x.lab+'</span></a>'});
+    h+='</div></div>';
+  });
+  toc.innerHTML=h;
+  var c='<h3>Contents</h3><div class="ctoc">';
+  secs.forEach(function(s,i){if(s.id==='cover')return;c+='<a href="#'+s.id+'"><b class="n">'+'ABCDEF'[i-1]+'</b><div><strong>'+title(s)+'</strong><span>'+DESC[s.id]+'</span></div></a>'});
+  c+='</div><a class="start" href="#pA">Start reading &rarr;</a>';
+  document.getElementById('coverToc').innerHTML=c;
+  secs.forEach(function(s,i){
+    var d=document.createElement('div');d.className='pn';
+    var p=secs[i-1],n=secs[i+1],t='';
+    if(p)t+='<a class="pv" href="#'+p.id+'"><small>&larr; Previous</small><b>'+title(p)+'</b></a>';
+    if(n)t+='<a class="nx" href="#'+n.id+'"><small>Next &rarr;</small><b>'+title(n)+'</b></a>';
+    else t+='<a class="nx" href="#cover"><small>The end</small><b>Back to the cover</b></a>';
+    d.innerHTML=t;s.appendChild(d);
+  });
+  function cur(){return order.indexOf((location.hash||'#cover').slice(1).split('-')[0])}
+  function spy(){
+    var ch=order[cur()<0?0:cur()],act=null;
+    (subs[ch]||[]).forEach(function(x){if(x.el.getBoundingClientRect().top<140)act=x.id});
+    toc.querySelectorAll('.subs a').forEach(function(a){a.classList.toggle('on',a.dataset.sub===act)});
+  }
+  function show(scrollTo){
+    var id=(location.hash||'#cover').slice(1),ch=id.split('-')[0];
+    if(order.indexOf(ch)<0){ch='cover';id='cover'}
+    secs.forEach(function(s){s.hidden=(s.id!==ch)});
+    toc.querySelectorAll('a.ch').forEach(function(a){a.classList.toggle('cur',a.dataset.ch===ch)});
+    toc.querySelectorAll('.subs').forEach(function(d){d.hidden=(d.parentNode.dataset.g!==ch)});
+    var i=order.indexOf(ch);bar.textContent=ch==='cover'?'Cover':'Part '+'ABCDEF'[i-1]+' of F · '+title(secs[i]);
+    document.body.classList.remove('open');
+    var target=id!==ch?document.getElementById(id):null;
+    if(target)target.scrollIntoView();else if(scrollTo!==false)window.scrollTo(0,0);
+    spy();
+  }
+  var tk=false;addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(function(){tk=false;spy()})}});
+  addEventListener('hashchange',function(){show()});
+  document.getElementById('menuBtn').onclick=function(){document.body.classList.add('open')};
+  document.getElementById('scrim').onclick=function(){document.body.classList.remove('open')};
+  addEventListener('keydown',function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey)return;var t=(e.target.tagName||'').toLowerCase();if(t==='input'||t==='select'||t==='textarea')return;
+    var i=cur();if(e.key==='ArrowRight'&&i<order.length-1)location.hash=order[i+1];if(e.key==='ArrowLeft'&&i>0)location.hash=order[i-1];
+    if(e.key==='Escape')document.body.classList.remove('open');
+  });
+  show(false);
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.cp'); if(!b) return;
+    var el=b.parentNode.querySelector('pre'); var txt=el.innerText;
+    function done(){var o=b.textContent;b.textContent='Copied';b.classList.add('ok');setTimeout(function(){b.textContent=o;b.classList.remove('ok')},1400)}
+    function fallback(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r)}
+    try{navigator.clipboard.writeText(txt).then(done,fallback)}catch(x){fallback()}
+  });
+}
+</script>
+</body></html>

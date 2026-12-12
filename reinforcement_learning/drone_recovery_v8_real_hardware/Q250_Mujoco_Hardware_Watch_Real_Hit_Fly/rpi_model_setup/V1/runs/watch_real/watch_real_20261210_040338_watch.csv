@@ -1,0 +1,6 @@
+date,watch,context,acted,why,roll_pitch_rads,yaw_rads,tilt_deg,height_m,fc_mode,detect_ms,fc_detect_ms
+2026-12-10T04:04:06,on,flying,True,yaw rate,0.0,8.77,0.1,10.33,POSHOLD,47,40
+2026-12-10T04:04:23,on,flying,True,roll/pitch rate,20.04,0.0,44.7,10.38,POSHOLD,46,40
+2026-12-10T04:04:39,on,flying,True,roll/pitch rate,21.35,0.0,43.8,10.52,POSHOLD,46,40
+2026-12-10T04:04:58,on,flying,True,roll/pitch rate + yaw rate,19.34,8.77,46.5,10.61,POSHOLD,46,40
+2026-12-10T04:05:20,on,flying,True,roll/pitch rate + tilt,31.64,0.0,65.7,10.77,POSHOLD,47,40
