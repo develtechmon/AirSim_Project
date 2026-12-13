@@ -1,0 +1,6 @@
+ball,speed_ms,from_deg,path_deg,mass_kg,aim_off_m,peak_rate_rads,peak_tilt_deg,watch_took_over,height_before_m,lowest_m,lost_m
+tennis-side-10,10.0,90,0,0.06,0.15,4.3,12.0,False,20.31,20.31,0.0
+tennis-side-20,20.0,270,0,0.06,0.15,8.8,8.9,True,20.33,20.33,0.0
+tennis-below-15,15.0,0,-45,0.06,0.15,19.3,71.4,True,20.34,20.28,0.06
+cricket-side-15,15.0,180,0,0.16,0.15,13.2,13.7,True,20.43,20.43,0.0
+cricket-below-20,20.0,90,-45,0.16,0.15,53.9,132.7,True,20.47,20.46,0.01

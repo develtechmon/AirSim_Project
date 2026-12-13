@@ -1,0 +1,58 @@
+date,watch,context,acted,why,roll_pitch_rads,yaw_rads,tilt_deg,height_m,fc_mode,detect_ms,fc_detect_ms,after_hit_start_ms
+2026-12-13T21:03:22,on,flying,True,yaw rate,2.04,8.36,2.3,20.33,POSHOLD,45,40,
+2026-12-13T21:03:34,on,flying,True,roll/pitch rate + tilt,18.76,5.07,67.9,20.34,POSHOLD,46,40,
+2026-12-13T21:03:48,on,flying,True,yaw rate,2.46,11.99,6.1,20.44,POSHOLD,46,40,
+2026-12-13T21:04:00,on,flying,True,roll/pitch rate + yaw rate + tilt,55.63,10.37,133.0,20.52,POSHOLD,47,40,
+2026-12-13T21:06:09,on,flying,True,yaw rate,2.25,8.28,3.4,20.29,POSHOLD,31,40,
+2026-12-13T21:06:21,on,flying,True,roll/pitch rate + tilt,20.68,5.87,55.7,20.31,POSHOLD,47,40,
+2026-12-13T21:06:35,on,flying,True,yaw rate,1.88,12.4,5.8,20.39,POSHOLD,47,40,
+2026-12-13T21:06:47,on,flying,True,roll/pitch rate + yaw rate + tilt,43.4,7.93,136.8,20.41,POSHOLD,47,40,
+2026-12-13T21:26:03,on,button hit 9 flip easy,False,roll/pitch rate + tilt,19.82,0.0,55.6,11.72,GUIDED,48,60,94
+2026-12-13T21:26:53,on,button hit 12 flip easy,False,roll/pitch rate + tilt,19.68,0.01,55.2,11.54,GUIDED,46,60,91
+2026-12-13T21:27:02,on,button hit 13 bird easy,False,roll/pitch rate + tilt,18.03,0.97,68.5,11.43,GUIDED,61,60,124
+2026-12-13T21:27:22,on,button hit 15 flip medium,False,roll/pitch rate + tilt,19.88,0.02,75.4,11.41,GUIDED,47,60,108
+2026-12-13T21:27:41,on,button hit 16 bird medium,False,roll/pitch rate,16.7,0.41,35.0,11.45,GUIDED,48,40,94
+2026-12-13T21:29:10,on,button hit 18 flip medium,False,roll/pitch rate,18.05,0.02,35.7,11.53,GUIDED,46,40,92
+2026-12-13T21:29:35,on,button hit 19 bird medium,False,roll/pitch rate,16.67,0.4,35.0,11.44,GUIDED,47,40,94
+2026-12-13T21:30:41,on,button hit 20 flip easy,False,roll/pitch rate,18.99,0.0,44.3,11.5,GUIDED,46,40,91
+2026-12-13T21:30:49,on,button hit 21 bird easy,False,roll/pitch rate + tilt,17.99,0.88,65.7,11.41,GUIDED,64,60,110
+2026-12-13T21:30:58,on,button hit 22 flip easy,False,roll/pitch rate,19.34,0.01,49.9,11.4,GUIDED,47,40,92
+2026-12-13T21:31:06,on,button hit 23 bird easy,False,roll/pitch rate + tilt,18.51,0.27,56.5,11.32,GUIDED,63,60,108
+2026-12-13T21:31:15,on,button hit 24 flip easy,False,roll/pitch rate,18.15,0.0,36.8,11.27,GUIDED,46,40,91
+2026-12-13T21:31:27,on,button hit 25 bird easy,False,roll/pitch rate + tilt,18.03,0.86,65.4,11.16,GUIDED,61,60,123
+2026-12-13T21:31:45,on,button hit 26 spin hard,False,yaw rate,0.01,6.01,0.0,11.18,GUIDED,62,60,3192
+2026-12-13T21:31:50,on,button hit 27 bird hard,False,roll/pitch rate,17.79,0.56,50.0,11.2,GUIDED,62,60,93
+2026-12-13T21:33:47,on,button hit 28 flip easy,False,roll/pitch rate + tilt,19.6,0.0,55.6,11.25,GUIDED,76,60,107
+2026-12-13T21:33:55,on,button hit 29 bird easy,False,roll/pitch rate + tilt,17.98,0.64,55.8,11.17,GUIDED,63,60,108
+2026-12-13T21:34:30,on,button hit 31 flip medium,False,roll/pitch rate + tilt,19.9,0.01,75.4,11.15,GUIDED,46,60,109
+2026-12-13T21:34:39,on,button hit 32 bird medium,False,roll/pitch rate,15.94,0.35,30.6,11.08,GUIDED,48,40,93
+2026-12-13T21:34:55,on,button hit 33 spin hard,False,yaw rate,0.01,6.01,0.1,11.11,GUIDED,64,60,3196
+2026-12-13T21:35:01,on,button hit 34 flip hard,False,roll/pitch rate + tilt,19.85,0.0,69.7,11.14,GUIDED,64,60,109
+2026-12-13T21:35:14,on,button hit 35 bird hard,False,roll/pitch rate + tilt,18.85,0.26,61.3,11.16,GUIDED,62,60,123
+2026-12-13T21:35:46,on,button hit 37 flip easy,False,roll/pitch rate + tilt,19.8,0.0,76.1,11.28,GUIDED,62,60,108
+2026-12-13T21:36:37,on,button hit 39 flip easy,False,roll/pitch rate + tilt,19.8,0.0,55.9,11.32,GUIDED,63,60,94
+2026-12-13T21:37:18,on,button hit 40 bird easy,False,roll/pitch rate,15.99,0.36,30.6,11.18,GUIDED,46,40,92
+2026-12-13T21:38:11,on,button hit 41 flip easy,False,roll/pitch rate + tilt,19.75,0.0,55.9,11.14,GUIDED,62,60,92
+2026-12-13T21:38:28,on,button hit 42 bird easy,False,roll/pitch rate + tilt,19.02,0.2,64.7,11.12,GUIDED,63,60,124
+2026-12-13T21:38:36,on,button hit 43 flip easy,False,roll/pitch rate + tilt,20.13,0.0,67.6,11.08,GUIDED,62,60,108
+2026-12-13T21:39:18,on,button hit 44 flip easy,False,roll/pitch rate + tilt,19.89,0.0,73.1,10.98,GUIDED,62,60,107
+2026-12-13T21:39:27,on,button hit 45 bird easy,False,roll/pitch rate + tilt,17.86,0.76,61.5,10.88,GUIDED,62,60,108
+2026-12-13T21:39:39,on,button hit 46 bird easy,False,roll/pitch rate + tilt,18.68,0.25,59.6,10.85,GUIDED,76,60,122
+2026-12-13T21:39:47,on,button hit 47 flip easy,False,roll/pitch rate + tilt,19.83,0.0,69.6,10.83,GUIDED,62,60,108
+2026-12-13T21:40:03,on,button hit 49 flip hard,False,roll/pitch rate + tilt,19.82,0.0,73.2,10.96,GUIDED,63,60,108
+2026-12-13T21:40:16,on,button hit 50 bird hard,False,roll/pitch rate + tilt,17.99,0.72,59.4,10.98,GUIDED,47,60,109
+2026-12-13T21:41:31,on,button hit 52 flip easy,False,roll/pitch rate + tilt,20.19,0.01,76.9,11.23,GUIDED,47,60,109
+2026-12-13T21:41:41,on,button hit 53 bird easy,False,roll/pitch rate + tilt,18.03,0.91,66.6,11.12,GUIDED,63,60,123
+2026-12-13T21:42:01,on,button hit 55 flip medium,False,roll/pitch rate,18.66,0.0,39.2,11.2,GUIDED,46,40,92
+2026-12-13T21:42:11,on,button hit 56 bird medium,False,roll/pitch rate,17.14,0.26,43.7,11.11,GUIDED,46,40,106
+2026-12-13T21:42:43,on,button hit 58 flip hard,False,roll/pitch rate + tilt,20.12,0.01,76.4,11.31,GUIDED,63,60,110
+2026-12-13T21:42:56,on,button hit 59 bird hard,False,roll/pitch rate + tilt,18.26,0.28,54.2,11.26,GUIDED,61,60,107
+2026-12-13T21:43:11,on,button hit 60 bird hard,False,roll/pitch rate + tilt,17.99,0.91,66.4,11.29,GUIDED,62,60,124
+2026-12-13T21:43:32,on,button hit 61 flip easy,False,roll/pitch rate + tilt,19.62,0.0,53.8,11.36,GUIDED,63,60,95
+2026-12-13T21:43:52,on,button hit 63 flip easy,False,roll/pitch rate + tilt,19.9,0.02,59.5,11.43,GUIDED,74,60,105
+2026-12-13T21:44:04,on,button hit 64 bird easy,False,roll/pitch rate,15.66,0.22,35.3,11.4,GUIDED,46,40,92
+2026-12-13T21:44:13,on,button hit 65 flip medium,False,roll/pitch rate + tilt,19.27,0.0,51.0,11.38,GUIDED,47,40,93
+2026-12-13T21:44:20,on,button hit 66 bird medium,False,roll/pitch rate + tilt,18.78,0.22,62.1,11.34,GUIDED,46,60,106
+2026-12-13T21:44:40,on,button hit 67 bird medium,False,roll/pitch rate + tilt,18.25,0.31,55.2,11.4,GUIDED,63,60,108
+2026-12-13T21:44:59,on,button hit 69 flip hard,False,roll/pitch rate,19.17,0.0,45.6,11.55,GUIDED,46,40,91
+2026-12-13T21:45:11,on,button hit 70 bird hard,False,roll/pitch rate,16.62,0.42,32.4,11.54,GUIDED,47,40,93

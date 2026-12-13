@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Q250 MuJoCo Windows Guide</title>
+<meta name="claude:search" content="A step-by-step user guide for running the MuJoCo physics simulator on Windows with ArduPilot SITL in WSL, for the in-flight watch test with thrown balls and the hit test. Book layout with a contents sidebar, Parts A to F, numbered step cards, copy buttons on every command, full screen keys, expected printouts, findings and a checklist. Also known as a simulation runbook or lab manual.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+:root{
+  --bg:#f6f4ee; --card:#ffffff; --fg:#1d2623; --muted:#5b6762; --line:#dcd8cb;
+  --accent:#0b6e6e; --accent-soft:#d9eeec; --warn:#a85a00; --warn-soft:#fbead2;
+  --bad:#b3261e; --bad-soft:#f9dedb; --good:#1f7a3d; --good-soft:#dcf0e2;
+  --code-bg:#17201e; --code-fg:#e4efe9;
+  --c-hit:#c2410c; --c-ppo:#6d3fc4; --c-brake:#b7791f; --c-ret:#0b6e6e;
+  --s-fg:#2f6fb5; --grid:#e6e2d6; color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121816; --card:#1b2421; --fg:#e6eee9; --muted:#9db0a8; --line:#2f3d38;
+  --accent:#55c4bd; --accent-soft:#17403d; --warn:#f0b35a; --warn-soft:#3b2d14;
+  --bad:#ff8a80; --bad-soft:#40201d; --good:#6fd08e; --good-soft:#16361f;
+  --code-bg:#0b100f; --code-fg:#e4efe9;
+  --c-hit:#ff9a62; --c-ppo:#b79bff; --c-brake:#f0c05a; --c-ret:#55c4bd;
+  --s-fg:#78aef0; --grid:#2a3632; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121816; --card:#1b2421; --fg:#e6eee9; --muted:#9db0a8; --line:#2f3d38;
+  --accent:#55c4bd; --accent-soft:#17403d; --warn:#f0b35a; --warn-soft:#3b2d14;
+  --bad:#ff8a80; --bad-soft:#40201d; --good:#6fd08e; --good-soft:#16361f;
+  --code-bg:#0b100f; --code-fg:#e4efe9;
+  --c-hit:#ff9a62; --c-ppo:#b79bff; --c-brake:#f0c05a; --c-ret:#55c4bd;
+  --s-fg:#78aef0; --grid:#2a3632; color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,sans-serif;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px;overflow-x:clip}
+.wrap{max-width:880px;margin:0 auto}
+h1,h2,h3,h4{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,6vw,3rem);letter-spacing:-.02em}
+h2{font-size:1.65rem;margin-top:0;letter-spacing:-.01em}
+h3{font-size:1.2rem;margin:28px 0 8px}
+h4{font-size:1rem;margin:18px 0 6px}
+p{margin:.6em 0;max-width:68ch}
+a{color:var(--accent)}
+code,pre{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
+code{font-size:.88em;background:var(--accent-soft);padding:.08em .35em;border-radius:4px;overflow-wrap:anywhere}
+header.hero{padding:48px 0 20px}
+.eyebrow{font:600 .75rem/1 "Space Grotesk",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.lede{font-size:1.15rem;color:var(--muted);max-width:60ch;margin-top:12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:26px 0 6px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.tile b{display:block;font:700 1.9rem/1.1 "Space Grotesk",sans-serif;color:var(--accent)}
+.tile span{font-size:.85rem;color:var(--muted)}
+section{padding-top:20px}
+section>h2{display:flex;gap:12px;align-items:baseline}
+section>h2 .num{font:600 .9rem "Space Grotesk";color:#fff;background:var(--accent);border-radius:6px;padding:3px 9px}
+.step,h3,[id]{scroll-margin-top:76px}
+.warn{border-left:4px solid var(--warn);background:var(--warn-soft);border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0}
+.warn b.t,.analogy b.t{display:block;font:600 .75rem "Space Grotesk";letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px}
+.warn b.t{color:var(--warn)}
+.analogy{border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0}
+.analogy b.t{color:var(--accent)}
+.step{border:1px solid var(--line);background:var(--card);border-radius:14px;margin:18px 0;overflow:hidden}
+.step>.sh{display:flex;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--accent-soft)}
+.step>.sh .id{font:700 .85rem "Space Grotesk";background:var(--accent);color:#fff;border-radius:6px;padding:3px 9px;flex:none}
+.step>.sh h4{margin:0;font-size:1.05rem}
+.step>.sb{padding:6px 18px 16px}
+.where{font-size:.8rem;color:var(--muted);margin:12px 0 4px}
+.where b{color:var(--fg)}
+.codewrap{position:relative;margin:6px 0}
+pre{background:var(--code-bg);color:var(--code-fg);border-radius:10px;padding:12px 70px 12px 14px;overflow-x:auto;font-size:.82rem;line-height:1.5;margin:0;white-space:pre}
+.cp{position:absolute;top:8px;right:8px;font:500 .72rem Inter;background:#2c3b36;color:#e4efe9;border:0;border-radius:6px;padding:4px 10px;cursor:pointer}
+.cp:hover{background:#3b5049}.cp.ok{background:#1f7a3d}
+pre.outp{background:var(--bg);color:var(--fg);border:1px dashed var(--line);padding:10px 14px;font-size:.78rem;margin:8px 0}
+.tw{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{padding:8px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font:600 .72rem "Space Grotesk";letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--bg);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.dt td:first-child{white-space:nowrap}
+.ok{color:var(--good);font-weight:600}.no{color:var(--bad);font-weight:600}.mid{color:var(--warn);font-weight:600}
+.fig{margin:18px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 10px 4px;overflow-x:auto}
+.fig svg{width:100%;min-width:560px;height:auto;display:block}
+.fig img{display:block;width:100%;border-radius:8px}
+.fig figcaption{font-size:.8rem;color:var(--muted);padding:6px 8px 8px}
+.fig text{font:500 13px Inter,sans-serif;fill:var(--fg);text-anchor:middle}
+.fig text.h{font:700 15px "Space Grotesk",sans-serif}
+.fig text.m{fill:var(--muted);font-size:12px}
+.fig text.lab{fill:var(--accent);font-size:12px;font-weight:600}
+.fig .bx rect{fill:var(--bg);stroke:var(--line);stroke-width:1.5}
+.fig .bx.hl rect{fill:var(--accent-soft);stroke:var(--accent)}
+.fig .ln line,.fig .ln path{stroke:var(--muted);stroke-width:2;fill:none}
+.fig .fa{fill:var(--muted)}
+.fig .ph rect{stroke-width:1.5}
+.fig .ph.you rect{fill:var(--card);stroke:var(--line)}.fig .ph.hit rect{fill:var(--warn-soft);stroke:var(--c-hit)}
+.fig .ph.ppo rect{fill:var(--card);stroke:var(--c-ppo)}.fig .ph.ret rect{fill:var(--accent-soft);stroke:var(--c-ret)}
+.chk{list-style:none;padding:0;margin:10px 0}.chk li{padding:6px 0 6px 30px;position:relative;border-bottom:1px solid var(--line)}
+.chk li:before{content:"";position:absolute;left:4px;top:10px;width:14px;height:14px;border:2px solid var(--accent);border-radius:4px}
+/* book layout */
+.book{display:grid;grid-template-columns:270px minmax(0,880px);gap:40px;justify-content:center;max-width:1240px;margin:0 auto}
+#toc{position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;padding:28px 6px 28px 0;font-size:.9rem}
+#toc .tt{font:700 1.05rem "Space Grotesk",sans-serif;margin:0 0 4px}
+#toc .st{font-size:.78rem;color:var(--muted);margin-bottom:14px}
+#toc a{display:flex;gap:10px;align-items:baseline;text-decoration:none;color:var(--fg);padding:6px 10px;border-radius:8px;line-height:1.35}
+#toc a:hover{background:var(--accent-soft)}
+#toc a.ch b{font:600 .75rem "Space Grotesk";color:var(--muted);min-width:1.4em}
+#toc a.ch.cur{background:var(--accent-soft);color:var(--accent);font-weight:600}
+#toc a.ch.cur b{color:var(--accent)}
+#toc .subs{margin:2px 0 8px 22px;border-left:2px solid var(--line);padding-left:6px}
+#toc .subs a{font-size:.8rem;color:var(--muted);padding:4px 8px}
+#toc .subs a.on{color:var(--accent);font-weight:600}
+#toc .subs a i{font:600 .7rem "Space Grotesk";font-style:normal;color:var(--accent);min-width:2em}
+#bar{display:none}#scrim{display:none}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:48px 0 8px;padding-top:20px;border-top:1px solid var(--line)}
+.pn a{display:block;text-decoration:none;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;min-width:0}
+.pn a:hover{border-color:var(--accent)}
+.pn a small{display:block;font:600 .7rem "Space Grotesk";letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.pn a b{font:600 1rem "Space Grotesk";color:var(--accent)}
+.pn a.nx{text-align:right;grid-column:2}.pn a.pv{grid-column:1}
+#coverToc{margin:30px 0 0}#coverToc h3{margin:0 0 12px}
+.ctoc{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.ctoc a{display:flex;gap:12px;text-decoration:none;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}
+.ctoc a:hover{border-color:var(--accent)}
+.ctoc a b.n{font:700 1.4rem "Space Grotesk";color:var(--accent);min-width:1.6em}
+.ctoc a span{display:block;font-size:.82rem;color:var(--muted)}
+.ctoc a strong{display:block}
+.start{display:inline-block;margin-top:18px;background:var(--accent);color:#fff;text-decoration:none;font:600 .95rem "Space Grotesk";padding:10px 20px;border-radius:10px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .start,:root:not([data-theme="light"]) section>h2 .num,:root:not([data-theme="light"]) .step>.sh .id{color:#0b100f}}
+:root[data-theme="dark"] .start,:root[data-theme="dark"] section>h2 .num,:root[data-theme="dark"] .step>.sh .id{color:#0b100f}
+@media (max-width:980px){
+  .book{display:block}
+  #bar{display:flex;gap:10px;align-items:center;position:sticky;top:env(safe-area-inset-top,0px);z-index:8;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 0;margin-bottom:6px}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+  #bar button{font:600 .85rem Inter;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;padding:10px 14px;cursor:pointer;flex:none}
+  #barTitle{font-size:.85rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #toc{position:fixed;z-index:20;top:0;left:0;height:100vh;height:100dvh;width:min(330px,86vw);background:var(--card);border-right:1px solid var(--line);padding:calc(20px + env(safe-area-inset-top,0px)) 12px 24px max(16px,env(safe-area-inset-left,0px));transform:translateX(-105%);transition:transform .22s}
+  body.open #toc{transform:none}
+  body.open #scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:15}
+}
+@media (max-width:520px){h2{font-size:1.4rem}.step>.sb{padding:4px 12px 14px}}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+</style></head><body>
+<div id="scrim"></div>
+<div class="book">
+<aside id="toc" aria-label="Contents"></aside>
+<main class="wrap" id="main">
+<div id="bar"><button id="menuBtn" aria-label="Open contents">&#9776; Contents</button><span id="barTitle"></span></div>
+<section id="cover"><header class="hero">
+<div class="eyebrow">Q250 &middot; MuJoCo on Windows &middot; watch_real + hit_real &middot; 13 Dec 2026</div>
+<h1>MuJoCo on Windows: the watch and hit tests</h1>
+<p class="lede">MuJoCo (the physics and the 3D window), watch_real, hit_real, sim_pilot and radio_pilot all run in PowerShell. WSL runs only one thing: ArduPilot (sim_vehicle.py). Simulator only: nothing here connects to the real drone.</p>
+<div class="tiles">
+<div class="tile"><b>4</b><span>windows: 1 in WSL, 3 in PowerShell</span></div>
+<div class="tile"><b>172.28.0.1</b><span>your Windows IP: ArduPilot (WSL) sends to MuJoCo here</span></div>
+<div class="tile"><b>F5</b><span>full screen in the MuJoCo window (Tab / Shift+Tab hide the panels)</span></div>
+<div class="tile"><b>4 / 5</b><span>balls taken over by the watch, lost 0.1 m or less (MuJoCo, 13 Dec)</span></div>
+</div></header>
+<figure class="fig"><svg viewBox="0 0 900 300" role="img" aria-label="How the parts talk">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fa"/></marker></defs>
+<g class="ph you"><rect x="10" y="30" width="200" height="90" rx="12"/></g><text x="110" y="62" class="h">sim_pilot.py</text><text x="110" y="84">or radio_pilot.py</text><text x="110" y="104" class="m">PowerShell, V2</text>
+<g class="ph ppo"><rect x="320" y="30" width="220" height="90" rx="12"/></g><text x="430" y="62" class="h">ArduPilot SITL</text><text x="430" y="84">the brain (your params)</text><text x="430" y="104" class="m">WSL, sim_vehicle.py</text>
+<g class="ph ret"><rect x="660" y="30" width="230" height="90" rx="12"/></g><text x="775" y="62" class="h">mujoco_q250.py</text><text x="775" y="84">the body + the world</text><text x="775" y="104" class="m">PowerShell, V2 (3D window)</text>
+<g class="bx hl"><rect x="320" y="190" width="220" height="80" rx="12"/></g><text x="430" y="222" class="h">watch_real.py</text><text x="430" y="246">notices the hit, PPO recovers</text>
+<g class="ln"><line x1="210" y1="75" x2="316" y2="75" marker-end="url(#ar)"/><line x1="544" y1="75" x2="656" y2="75" marker-start="url(#ar)" marker-end="url(#ar)"/><line x1="430" y1="124" x2="430" y2="186" marker-start="url(#ar)" marker-end="url(#ar)"/><path d="M110,124 L110,285 L775,285 L775,124" marker-end="url(#ar)"/></g>
+<text x="263" y="66" class="lab">5763</text><text x="600" y="66" class="lab">UDP 9002</text><text x="600" y="100" class="m">via 172.28.0.1</text><text x="468" y="160" class="lab">5762</text><text x="600" y="272" class="lab">ball throws, TCP 9100 (ballhit)</text>
+</svg><figcaption>ArduPilot (WSL) and MuJoCo (PowerShell) talk on UDP 9002 through your Windows IP 172.28.0.1. watch_real and the pilot talk to ArduPilot on 5762 / 5763. sim_pilot sends its ball throws to MuJoCo on TCP 9100.</figcaption></figure>
+<div class="tw"><table class="dt"><thead><tr><th>Part</th><th>For</th><th>Where</th></tr></thead><tbody><tr><td><b>A</b> Overview</td><td>the setup, files, windows, limits</td><td>read first</td></tr><tr><td><b>B</b> One-time setup</td><td>version check, MuJoCo, firewall, Windows IP</td><td>PC (PowerShell + WSL)</td></tr><tr><td><b>C</b> Run the watch test</td><td>the 4 windows in order, ball throws, full screen</td><td>PC</td></tr><tr><td><b>D</b> Hit test (later)</td><td>the same setup with hit_real</td><td>PC</td></tr><tr><td><b>E</b> Results and troubleshooting</td><td>files, speed and FPS check, fixes</td><td>after every run</td></tr><tr><td><b>F</b> Findings and checklist</td><td>what is known, one screen per run</td><td>thesis, panel</td></tr></tbody></table></div>
+<div id="coverToc"></div></section>
+<section id="pA"><h2><span class="num">A</span>Overview</h2><p>The setup, which files are used, and what the simulator cannot show.</p><div class="tw"><table class="dt"><thead><tr><th>Step</th><th>What</th></tr></thead><tbody><tr><td><b>A1</b></td><td>The setup</td></tr><tr><td><b>A2</b></td><td>Files and where they go</td></tr><tr><td><b>A3</b></td><td>The four windows and their ports</td></tr><tr><td><b>A4</b></td><td>What is and is not simulated</td></tr></tbody></table></div><div class="step"><div class="sh"><span class="id">A1</span><h4>The setup</h4></div><div class="sb"><div class="analogy"><b class="t">Analogy</b>ArduPilot is the brain, MuJoCo is the body and the world. The brain runs in WSL; the body, the 3D window and all your scripts run in PowerShell.</div><div class="tw"><table class="dt"><thead><tr><th>What</th><th>Runs in</th><th>Command</th></tr></thead><tbody><tr><td>MuJoCo (physics + 3D window)</td><td>PowerShell, V2</td><td><code>python .\mujoco_q250.py</code></td></tr><tr><td>ArduPilot (your Q250)</td><td>WSL, <code>~/sitl_q250_throw_x</code></td><td><code>sim_vehicle.py ... --model JSON:172.28.0.1 ...</code></td></tr><tr><td>watch_real</td><td>PowerShell, V2</td><td><code>py .\watch_real.py --watch on ...</code></td></tr><tr><td>the pilot</td><td>PowerShell, V2</td><td><code>py .\sim_pilot.py ballhit</code> or <code>py .\radio_pilot.py fly</code></td></tr><tr><td>hand ball throw</td><td>PowerShell, V2</td><td><code>python .\mujoco_q250.py throw ...</code></td></tr></tbody></table></div></div></div><div class="step"><div class="sh"><span class="id">A2</span><h4>Files and where they go</h4></div><div class="sb"><p>Everything you run from PowerShell is in V2 (Watch). WSL only runs ArduPilot from your SITL folder.</p><p class="where"><b>Windows (PowerShell)</b> &middot; <code>C:\Users\lukas\Desktop\My_Project\AirSim_Project\reinforcement_learning\drone_recovery_v8_real_hardware\Watch\Q250_Mujoco_Hardware_Watch_Real_Hit_Fly\rpi_model_setup\V2</code></p><p class="where"><b>WSL</b> &middot; <code>~/sitl_q250_throw_x</code></p><div class="tw"><table class="dt"><thead><tr><th>File</th><th>Version</th><th>What it does</th><th>Where</th></tr></thead><tbody><tr><td><code>mujoco_q250.py</code></td><td>m2 (12 Dec)</td><td>physics + 3D window</td><td>V2</td></tr><tr><td><code>watch_real.py</code></td><td>w1 + rescue h (13 Dec)</td><td>the watch + button hits + PPO</td><td>V2</td></tr><tr><td><code>impact_check.py</code></td><td><code>HIT = "rate"</code></td><td>imported by watch_real</td><td>V2</td></tr><tr><td><code>throw_real.py</code>, <code>ap_link.py</code>, model files</td><td>as on the Pi</td><td>link, PPO network</td><td>V2</td></tr><tr><td><code>sim_pilot.py</code></td><td>newest 12 Dec</td><td>the robot pilot (ballhit)</td><td>V2</td></tr><tr><td><code>radio_pilot.py</code>, <code>radio_map.json</code></td><td>yours</td><td>your radio as the simulator's RC</td><td>V2</td></tr></tbody></table></div></div></div><div class="step"><div class="sh"><span class="id">A3</span><h4>The four windows and their ports</h4></div><div class="sb"><div class="tw"><table class="dt"><thead><tr><th>#</th><th>Window</th><th>Runs in</th><th>Talks on</th></tr></thead><tbody><tr><td>M</td><td>MuJoCo (<code>mujoco_q250.py</code>)</td><td>PowerShell</td><td>UDP 9002 (your Q250), 9012 (striker), TCP 9100 (throws)</td></tr><tr><td>1</td><td>Q250 simulator (<code>sim_vehicle.py</code>)</td><td>WSL</td><td>MAVLink 5760 (MAVProxy), 5762 (watch_real), 5763 (pilot)</td></tr><tr><td>2</td><td>watch_real</td><td>PowerShell</td><td>5762</td></tr><tr><td>3</td><td>sim_pilot <b>or</b> radio_pilot</td><td>PowerShell</td><td>5763</td></tr></tbody></table></div><p>The red striker drone in MuJoCo gets no motor power when no second simulator runs, and just sits on the ground 30 m west. Leave it there.</p><div class="warn"><b class="t">Only one pilot</b>Run <b>either</b> sim_pilot <b>or</b> radio_pilot in Window 3, never both: two pilots fight over the same channels.</div></div></div><div class="step"><div class="sh"><span class="id">A4</span><h4>What is and is not simulated</h4></div><div class="sb"><div class="tw"><table class="dt"><thead><tr><th>Simulated</th><th>Not simulated</th></tr></thead><tbody><tr><td>Motor thrust curve, prop inflow, drag, mass, inertia: ArduPilot's own formulas with your q250.json numbers</td><td>Wind; the battery sagging under load (fixed 15.3 V)</td></tr><tr><td>Real contact: the ball touches the prop-guard disc (r 0.20 m)</td><td>Props as separate parts (a prop strike / broken prop)</td></tr><tr><td>Your ArduPilot parameters, X frame, home position</td><td>The striker's downwash on your Q250</td></tr></tbody></table></div></div></div></section>
+<section id="pB"><h2><span class="num">B</span>One-time setup</h2><p>Do these once. You already run MuJoCo on Windows, so B2 is only needed on a new PC or a new Python environment.</p><div class="tw"><table class="dt"><thead><tr><th>Step</th><th>What</th></tr></thead><tbody><tr><td><b>B1</b></td><td>Check the versions in V2</td></tr><tr><td><b>B2</b></td><td>MuJoCo in your Python (airsimcode)</td></tr><tr><td><b>B3</b></td><td>Firewall</td></tr><tr><td><b>B4</b></td><td>Your Windows IP (as seen from WSL)</td></tr></tbody></table></div><div class="step"><div class="sh"><span class="id">B1</span><h4>Check the versions in V2</h4></div><div class="sb"><p class="where"><b>PowerShell</b> &middot; <code>folder V2 (Watch)</code></p><div class="codewrap"><pre>cd C:\Users\lukas\Desktop\My_Project\AirSim_Project\reinforcement_learning\drone_recovery_v8_real_hardware\Watch\Q250_Mujoco_Hardware_Watch_Real_Hit_Fly\rpi_model_setup\V2</pre><button class="cp">Copy</button></div><div class="codewrap"><pre>Select-String -Path .\mujoco_q250.py -SimpleMatch &quot;Version m2&quot;</pre><button class="cp">Copy</button></div><div class="codewrap"><pre>Select-String -Path .\watch_real.py -SimpleMatch &quot;Version 13 Dec 2026 (w1 + rescue h)&quot;</pre><button class="cp">Copy</button></div><div class="codewrap"><pre>Select-String -Path .\impact_check.py -Pattern &#x27;^HIT = &#x27;</pre><button class="cp">Copy</button></div><p>Each command must print one line; the last one must show <code>HIT = "rate"</code>. No line = an older file in V2.</p></div></div><div class="step"><div class="sh"><span class="id">B2</span><h4>MuJoCo in your Python (airsimcode)</h4></div><div class="sb"><p>Install it in the <b>same</b> Python that runs <code>python .\mujoco_q250.py</code> (your <code>(airsimcode)</code> prompt):</p><p class="where"><b>PowerShell (airsimcode)</b> &middot; <code>folder V2 (Watch)</code></p><div class="codewrap"><pre>python -m pip install mujoco</pre><button class="cp">Copy</button></div><div class="warn"><b class="t">python vs py</b>Keep MuJoCo on <code>python</code> as you do now. <code>py</code> can start a different Python that may not have MuJoCo installed.</div></div></div><div class="step"><div class="sh"><span class="id">B3</span><h4>Firewall</h4></div><div class="sb"><p>The first time you start MuJoCo on Windows, Windows asks whether Python may use the network: click <b>Allow</b> (tick Private). If it never asked and the Q250 does not connect (E3), add the rule yourself, once:</p><p class="where"><b>PowerShell as Administrator</b> &middot; <code>any folder</code></p><div class="codewrap"><pre>New-NetFirewallRule -DisplayName &quot;MuJoCo SITL&quot; -Direction Inbound -Protocol UDP -LocalPort 9002,9012 -Action Allow</pre><button class="cp">Copy</button></div></div></div><div class="step"><div class="sh"><span class="id">B4</span><h4>Your Windows IP (as seen from WSL)</h4></div><div class="sb"><p>ArduPilot sends to this address. Yours is <code>172.28.0.1</code> (the same one FlightGear uses). It can change after a reboot; check it when the Q250 does not connect:</p><p class="where"><b>WSL</b> &middot; <code>any folder</code></p><div class="codewrap"><pre>ip route | grep default</pre><button class="cp">Copy</button></div><pre class="outp">default via 172.28.0.1 dev eth0 ...</pre><p>The number after <code>via</code> goes into <code>--model JSON:...</code> in C3.</div></div></section>
+<section id="pC"><h2><span class="num">C</span>Run the watch test</h2><p>Open the windows <b>in this order</b> and wait for each one's ready sign.</p><div class="tw"><table class="dt"><thead><tr><th>Step</th><th>What</th></tr></thead><tbody><tr><td><b>C1</b></td><td>The order at a glance</td></tr><tr><td><b>C2</b></td><td>Window M: MuJoCo (always first)</td></tr><tr><td><b>C3</b></td><td>Window 1: your Q250 simulator</td></tr><tr><td><b>C4</b></td><td>Window 2: watch_real</td></tr><tr><td><b>C5</b></td><td>Window 3: the pilot (one of the two)</td></tr><tr><td><b>C6</b></td><td>Full screen and a clean view</td></tr><tr><td><b>C7</b></td><td>Stop and start again</td></tr></tbody></table></div><div class="step"><div class="sh"><span class="id">C1</span><h4>The order at a glance</h4></div><div class="sb"><div class="tw"><table class="dt"><thead><tr><th>#</th><th>Window</th><th>Runs in</th><th>Folder</th><th>Ready when you see</th></tr></thead><tbody><tr><td>M</td><td>MuJoCo</td><td>PowerShell</td><td>V2</td><td>3D window + <code>waiting for ArduPilot</code></td></tr><tr><td>1</td><td>Q250 simulator</td><td>WSL</td><td><code>~/sitl_q250_throw_x</code></td><td>Window M prints <code>Q250 connected</code></td></tr><tr><td>2</td><td>watch_real</td><td>PowerShell</td><td>V2</td><td><code>Pi READY - ARM on your marker ...</code></td></tr><tr><td>3</td><td>sim_pilot ballhit <b>or</b> radio_pilot fly</td><td>PowerShell</td><td>V2</td><td>the pilot starts flying / <code>YOU are the pilot now.</code></td></tr></tbody></table></div></div></div><div class="step"><div class="sh"><span class="id">C2</span><h4>Window M: MuJoCo (always first)</h4></div><div class="sb"><p class="where"><b>PowerShell (airsimcode)</b> &middot; <code>folder V2 (Watch)</code></p><div class="codewrap"><pre>cd C:\Users\lukas\Desktop\My_Project\AirSim_Project\reinforcement_learning\drone_recovery_v8_real_hardware\Watch\Q250_Mujoco_Hardware_Watch_Real_Hit_Fly\rpi_model_setup\V2</pre><button class="cp">Copy</button></div><div class="codewrap"><pre>python .\mujoco_q250.py</pre><button class="cp">Copy</button></div><pre class="outp">mujoco_q250 m2 | 2 drone(s) | waiting for ArduPilot on UDP 9002, 9012 | throw commands on 9100
+logging to runs\mujoco\mujoco_&lt;date&gt;.csv</pre><p>After C3 starts:</p><pre class="outp">Q250 connected (ArduPilot 172.28.x.x:...)
+   95.02s  Q250 h  20.0 m tilt    2 deg | speed 0.98x</pre><p>The last part of the status line is the physics speed (1.00x = real time).<p>Full screen: C6.</p></div></div><div class="step"><div class="sh"><span class="id">C3</span><h4>Window 1: your Q250 simulator</h4></div><div class="sb"><p class="where"><b>WSL</b> &middot; <code>~/sitl_q250_throw_x</code></p><div class="codewrap"><pre>cd ~/sitl_q250_throw_x</pre><button class="cp">Copy</button></div><div class="codewrap"><pre>sim_vehicle.py -v ArduCopter -f X --model JSON:172.28.0.1 --console --custom-location=37.6188,-122.3754,5,0</pre><button class="cp">Copy</button></div><pre class="outp">JSON received:
+	timestamp
+	imu: gyro
+	imu: accel_body
+	position
+	quaternion
+	velocity</pre><p>Ready: Window M prints <code>Q250 connected</code>. Wait for the MAVProxy console to show a GPS fix before C4.</p></div></div><div class="step"><div class="sh"><span class="id">C4</span><h4>Window 2: watch_real</h4></div><div class="sb"><p class="where"><b>PowerShell</b> &middot; <code>folder V2 (Watch)</code></p><div class="codewrap"><pre>cd C:\Users\lukas\Desktop\My_Project\AirSim_Project\reinforcement_learning\drone_recovery_v8_real_hardware\Watch\Q250_Mujoco_Hardware_Watch_Real_Hit_Fly\rpi_model_setup\V2</pre><button class="cp">Copy</button></div><div class="codewrap"><pre>py .\watch_real.py --watch on --conn tcp:127.0.0.1:5762 --baud 115200</pre><button class="cp">Copy</button></div><p>Wait for <code>Pi READY - ARM on your marker ...</code>. <code>--watch listen</code> instead of <code>on</code> = the same hits with ArduPilot alone (the comparison run).</p></div></div><div class="step"><div class="sh"><span class="id">C5</span><h4>Window 3: the pilot (one of the two)</h4></div><div class="sb"><h4>Option 1: sim_pilot throws 5 balls by itself</h4><p class="where"><b>PowerShell</b> &middot; <code>folder V2 (Watch)</code></p><div class="codewrap"><pre>py .\sim_pilot.py ballhit</pre><button class="cp">Copy</button></div><p>It arms, climbs to 20 m in PosHold and MuJoCo throws the 5 balls; your Q250 is not told.</p><div class="tw"><table class="dt"><thead><tr><th>Ball</th><th>Weight</th><th>Speed</th><th>Comes from</th></tr></thead><tbody><tr><td>tennis-side-10</td><td>60 g</td><td>10 m/s (36 km/h)</td><td>the side</td></tr><tr><td>tennis-side-20</td><td>60 g</td><td>20 m/s (72 km/h)</td><td>the side</td></tr><tr><td>tennis-below-15</td><td>60 g</td><td>15 m/s (54 km/h)</td><td>below, 45&deg; up</td></tr><tr><td>cricket-side-15</td><td>160 g</td><td>15 m/s (54 km/h)</td><td>the side</td></tr><tr><td>cricket-below-20</td><td>160 g</td><td>20 m/s (72 km/h)</td><td>below, 45&deg; up</td></tr></tbody></table></div><p>All aimed 15 cm off-centre (at an arm), from 3 m away. Expected (watch on): see E2.</p><h4>Option 2: you fly with your radio and throw by hand</h4><p class="where"><b>PowerShell</b> &middot; <code>folder V2 (Watch)</code></p><div class="codewrap"><pre>py .\radio_pilot.py fly</pre><button class="cp">Copy</button></div><p>Arm, climb above 8 m in PosHold (the watch only acts from 8 m), sticks in the middle. Then in a <b>4th</b> PowerShell window, same folder, throw a ball:</p><p class="where"><b>PowerShell (airsimcode)</b> &middot; <code>folder V2 (Watch)</code></p><div class="codewrap"><pre>python .\mujoco_q250.py throw --speed 15 --from 90 --elev -45 --mass 0.16</pre><button class="cp">Copy</button></div><div class="tw"><table class="dt"><thead><tr><th>Option</th><th>Meaning</th></tr></thead><tbody><tr><td><code>--speed</code></td><td>m/s (default 10)</td></tr><tr><td><code>--from</code></td><td>compass direction it comes FROM, deg (0 = north, 90 = east)</td></tr><tr><td><code>--elev</code></td><td>path angle, deg (negative = from below, e.g. -45)</td></tr><tr><td><code>--mass</code></td><td>only 0.06 (tennis) or 0.16 (cricket)</td></tr><tr><td><code>--off</code></td><td>aim off-centre, m (0.15 = an arm, 0 = the centre)</td></tr></tbody></table></div><div class="warn"><b class="t">Throw from PowerShell</b>With MuJoCo on Windows the throw must be sent from Windows. Send it from PowerShell, folder V2, as above.</div></div></div><div class="step"><div class="sh"><span class="id">C6</span><h4>Full screen and a clean view</h4></div><div class="sb"><p>Click once inside the MuJoCo 3D window first (so it gets the keys).</p><div class="tw"><table class="dt"><thead><tr><th>Key / mouse</th><th>What it does</th></tr></thead><tbody><tr><td><b>F5</b></td><td>full screen on / off</td></tr><tr><td><b>Tab</b></td><td>hide / show the left panel</td></tr><tr><td><b>Shift + Tab</b></td><td>hide / show the right panel</td></tr><tr><td><b>F1</b></td><td>all shortcuts (help)</td></tr><tr><td>left-drag</td><td>turn the view</td></tr><tr><td>right-drag</td><td>move the view</td></tr><tr><td>scroll</td><td>zoom</td></tr></tbody></table></div><p>For a video recording: <b>F5</b>, then <b>Tab</b> and <b>Shift + Tab</b>, then set the view with the mouse. The camera keeps following your Q250 (blue). Press the same keys again to get back.</p></div></div><div class="step"><div class="sh"><span class="id">C7</span><h4>Stop and start again</h4></div><div class="sb"><div class="tw"><table class="dt"><thead><tr><th>To</th><th>Do</th></tr></thead><tbody><tr><td>Stop</td><td>land first (sim_pilot lands by itself), then Ctrl+C in Window 3 &rarr; 2 &rarr; 1, close Window M last</td></tr><tr><td>Run again</td><td>start from Window M again (C2); a new MuJoCo run = new files in <code>runs\mujoco\</code></td></tr></tbody></table></div></div></div></section>
+<section id="pD"><h2><span class="num">D</span>Hit test (later)</h2><p>The same Windows MuJoCo setup also runs hit_real. Only Window 2 and the pilot change.</p><div class="tw"><table class="dt"><thead><tr><th>Step</th><th>What</th></tr></thead><tbody><tr><td><b>D1</b></td><td>What changes for hit_real</td></tr><tr><td><b>D2</b></td><td>Window 2 and 3 for hit_real</td></tr></tbody></table></div><div class="step"><div class="sh"><span class="id">D1</span><h4>What changes for hit_real</h4></div><div class="sb"><div class="tw"><table class="dt"><thead><tr><th>#</th><th>Window</th><th>Same as the watch test?</th></tr></thead><tbody><tr><td>M</td><td>MuJoCo, PowerShell, V2 (Watch): <code>python .\mujoco_q250.py</code></td><td><span class='ok'>yes</span></td></tr><tr><td>1</td><td>WSL: <code>sim_vehicle.py ... --model JSON:172.28.0.1 ...</code></td><td><span class='ok'>yes</span></td></tr><tr><td>2</td><td>hit_real.py instead of watch_real.py, in your hit_real folder</td><td><span class='mid'>changed</span></td></tr><tr><td>3</td><td>radio_pilot fly (you press the hit buttons) or sim_pilot hits</td><td><span class='mid'>changed</span></td></tr></tbody></table></div><p>Your hit_real folder is the one from the Real Hit guide (<code>...\Q250_Hardware_Real_Hit_Fly\rpi_model_setup\V2</code>), with hit_real.py version h, impact_check.py, throw_real.py, ap_link.py, the model files and radio_pilot.py / radio_map.json.</p></div></div><div class="step"><div class="sh"><span class="id">D2</span><h4>Window 2 and 3 for hit_real</h4></div><div class="sb"><p class="where"><b>PowerShell</b> &middot; <code>your hit_real V2 folder</code></p><div class="codewrap"><pre>py .\hit_real.py --conn tcp:127.0.0.1:5762 --baud 115200</pre><button class="cp">Copy</button></div><p>Wait for <code>Pi READY</code>, then the pilot, same folder (one of the two):</p><div class="codewrap"><pre>py .\radio_pilot.py fly</pre><button class="cp">Copy</button></div><div class="codewrap"><pre>py .\sim_pilot.py hits</pre><button class="cp">Copy</button></div><p>With radio_pilot: hover 10-12 m in PosHold, press a right button (level), then a left button (CH11 flip / CH12 bird / CH13 spin).</p><div class="tw"><table class="dt"><thead><tr><th>Hit (MuJoCo, version h, 13 Dec)</th><th>Easy</th><th>Medium</th><th>Hard</th></tr></thead><tbody><tr><td>spin, height lost</td><td>0.18 m</td><td>0.17 m</td><td>0.22 m</td></tr><tr><td>bird</td><td>2.48 m</td><td>1.98 m</td><td>2.83 m</td></tr><tr><td>flip</td><td>4.68 m</td><td>3.10 m</td><td>6.33 m</td></tr></tbody></table></div><p>All 9 recovered and flew back, 0 rescues (my test runs, the same mujoco_q250.py m2).</p><div class="warn"><b class="t">watch_real also does button hits</b>watch_real.py contains the same button hits as hit_real. So with watch_real in Window 2 you can also press the hit buttons; use hit_real when you want to test exactly what the Pi runs on a hit day.</div></div></div></section>
+<section id="pE"><h2><span class="num">E</span>Results and troubleshooting</h2><p>Where the files go, how to judge the Windows setup, and what to do when something does not connect.</p><div class="tw"><table class="dt"><thead><tr><th>Step</th><th>What</th></tr></thead><tbody><tr><td><b>E1</b></td><td>Output files (all in V2)</td></tr><tr><td><b>E2</b></td><td>Expected ballhit result (watch on)</td></tr><tr><td><b>E3</b></td><td>Speed check</td></tr><tr><td><b>E4</b></td><td>Troubleshooting</td></tr></tbody></table></div><div class="step"><div class="sh"><span class="id">E1</span><h4>Output files (all in V2)</h4></div><div class="sb"><div class="tw"><table class="dt"><thead><tr><th>File</th><th>Holds</th></tr></thead><tbody><tr><td><code>runs\mujoco\mujoco_&lt;date&gt;.csv</code></td><td>100 Hz: each drone's position, roll / pitch / yaw, body rates, the last ball's position</td></tr><tr><td><code>runs\mujoco\mujoco_&lt;date&gt;_contacts.csv</code></td><td>one line per real contact: duration, impulse N s, peak force, spin before / 50 ms after</td></tr><tr><td><code>runs\watch_real\watch_real_&lt;date&gt;*.csv / .json</code></td><td>every hit / impact, 50 Hz steps, every knock noticed</td></tr><tr><td><code>runs\sim_pilot\ballhit_&lt;date&gt;.csv</code></td><td>one line per ball: speed, direction, mass, peak spin / tilt, took over?, lost</td></tr><tr><td><code>runs\radio_pilot\radio_&lt;date&gt;.csv</code></td><td>every switch / button you pressed (radio_pilot only)</td></tr></tbody></table></div></div></div><div class="step"><div class="sh"><span class="id">E2</span><h4>Expected ballhit result (watch on)</h4></div><div class="sb"><div class="tw"><table class="dt"><thead><tr><th>Where</th><th>You should see</th></tr></thead><tbody><tr><td>Window M</td><td>5x <code>CONTACT BALL-Q250</code> / <code>BALL_HEAVY-Q250</code>, 6-7 ms, impulse 0.47-1.62 N s</td></tr><tr><td>Window 2</td><td>4x <code>Watch N | IMPACT ... RECOVERED</code>, all back</td></tr><tr><td>Window 3</td><td>tennis-side-10: no take-over (short spike only); the other 4: &quot;the watch TOOK OVER and handed back&quot;, lost 0.0-0.1 m</td></tr></tbody></table></div><p>Your own run on 12 Dec gave 1.624 / 1.117 N s for the two cricket balls (mine 1.609 / 1.107). <code>--watch listen</code>: no take-over, lost 0.0-0.3 m.</p></div></div><div class="step"><div class="sh"><span class="id">E3</span><h4>Speed check</h4></div><div class="sb"><p>Window M prints a status line every 5 s. The last part is the physics speed:</p><div class="tw"><table class="dt"><thead><tr><th>Speed</th><th>Means</th><th>Do</th></tr></thead><tbody><tr><td>0.9x - 1.0x</td><td><span class='ok'>real time</span>: ArduPilot and the PPO feel the right physics</td><td>nothing</td></tr><tr><td>clearly below 0.9x</td><td><span class='mid'>the PC is too slow</span></td><td>close other heavy programs (games, AirSim, browsers) and run again</td></tr></tbody></table></div><p>The 3D window's smoothness (FPS) is only the picture; it does not change the results.</p></div></div><div class="step"><div class="sh"><span class="id">E4</span><h4>Troubleshooting</h4></div><div class="sb"><div class="tw"><table class="dt"><thead><tr><th>Problem</th><th>Cause</th><th>Fix</th></tr></thead><tbody><tr><td>Window M never prints <code>Q250 connected</code></td><td>firewall, or the Windows IP changed</td><td>B3 (allow / rule), B4 (check the IP, use it in C3)</td></tr><tr><td><code>No module named 'mujoco'</code></td><td>started with a Python that has no MuJoCo</td><td>use <code>python</code> in the (airsimcode) prompt, or B2</td></tr><tr><td><code>WARNING: port 9100 is busy</code></td><td>another mujoco_q250.py is still running on Windows</td><td>close it, start Window M again</td></tr><tr><td>ballhit: no ball arrives / connection refused</td><td>Window M (MuJoCo) not running</td><td>start Window M on Windows first (C2)</td></tr><tr><td>Hand throw does nothing</td><td>Window M not running, or sent from another folder</td><td>send it from PowerShell, folder V2 (C5)</td></tr><tr><td>Window 1 waits, no <code>JSON received</code></td><td>Window M not started first</td><td>start Window M, then Window 1 again</td></tr><tr><td>Keys F5 / Tab do nothing</td><td>the 3D window does not have focus</td><td>click inside it once</td></tr></tbody></table></div></div></div></section>
+<section id="pF"><h2><span class="num">F</span>Findings and checklist</h2><p>What is known so far, and one screen to check before every run.</p><div class="tw"><table class="dt"><thead><tr><th>Step</th><th>What</th></tr></thead><tbody><tr><td><b>F1</b></td><td>What is known</td></tr><tr><td><b>F2</b></td><td>One screen for every run</td></tr></tbody></table></div><div class="step"><div class="sh"><span class="id">F1</span><h4>What is known</h4></div><div class="sb"><div class="tw"><table class="dt"><thead><tr><th>Finding</th><th>Evidence</th><th>Meaning</th></tr></thead><tbody><tr><td>MuJoCo flies like your FlightGear setup</td><td>same ArduPilot formulas and q250.json: hover PWM 1381 vs 1381, stick step 17.2 vs 17.1&deg;, climb 3.7 vs 3.8 m</td><td>results carry over between setups</td></tr><tr><td>The watch catches real ball contact</td><td>ballhit: 4 of 5 balls taken over, lost 0.1 m or less, all back; the 10 m/s tennis ball only a short spike</td><td>small hits are left to ArduPilot, as designed</td></tr><tr><td>The numbers in this guide</td><td>from my test runs with the same mujoco_q250.py m2; your PC runs these exact commands (13 Dec)</td><td>check the speed line (E3) on every run</td></tr></tbody></table></div></div></div><div class="step"><div class="sh"><span class="id">F2</span><h4>One screen for every run</h4></div><div class="sb"><ul class="chk">
+<li>V2 has mujoco_q250 m2 and watch_real (w1 + rescue h) (B1)</li>
+<li>Order: Window M &rarr; 1 &rarr; 2 &rarr; 3</li>
+<li>Window M: <code>Q250 connected</code>, speed 0.9-1.0x</li>
+<li>Window 1 (WSL): <code>--model JSON:172.28.0.1</code></li>
+<li>Window 2: <code>Pi READY</code> before the pilot starts</li>
+<li>Window 3: sim_pilot <b>or</b> radio_pilot, never both</li>
+<li>Hand throws: PowerShell, folder V2</li>
+<li>Recording: click the 3D window, F5, Tab, Shift+Tab</li>
+<li>After the run: keep <code>V2\runs\</code> (mujoco, watch_real, sim_pilot / radio_pilot)</li>
+</ul>
+<footer>Q250 MuJoCo Windows Guide &middot; mujoco_q250.py m2, watch_real.py w1 + rescue h, hit_real.py h (13 Dec 2026) &middot; Simulator only.</footer></div></div></section>
+</main></div>
+<script>
+{
+  var DESC={"pA":"What changes, files, windows, limits","pB":"Version check, MuJoCo, firewall, Windows IP","pC":"The 4 windows in order + full screen","pD":"The same setup with hit_real","pE":"Files, speed and FPS, fixes","pF":"What is known, one screen per run"};
+  var secs=[].slice.call(document.querySelectorAll('#main > section'));
+  var order=secs.map(function(s){return s.id});
+  var title=function(s){var h=s.querySelector('h2');if(!h)return 'Cover';var c=h.cloneNode(true);var n=c.querySelector('.num');if(n)n.remove();return c.textContent.trim()};
+  var toc=document.getElementById('toc'),bar=document.getElementById('barTitle');
+  var subs={};
+  secs.forEach(function(s){
+    if(s.id==='cover'){subs[s.id]=[];return}
+    var list=[],n=0;
+    s.querySelectorAll('.step').forEach(function(el){
+      n++;var id=s.id+'-'+n;el.id=id;
+      list.push({id:id,tag:el.querySelector('.id').textContent,lab:el.querySelector('h4').textContent,el:el});
+    });
+    subs[s.id]=list;
+  });
+  var h='<div class="tt">Q250 MuJoCo Windows Guide</div><div class="st">MuJoCo on Windows, ArduPilot in WSL</div>';
+  h+='<a class="ch" href="#cover" data-ch="cover"><b>&#9733;</b>Cover</a>';
+  secs.forEach(function(s,i){
+    if(s.id==='cover')return;
+    h+='<div data-g="'+s.id+'"><a class="ch" href="#'+s.id+'" data-ch="'+s.id+'"><b>'+'ABCDEF'[i-1]+'</b><span>'+title(s)+'</span></a><div class="subs" hidden>';
+    subs[s.id].forEach(function(x){h+='<a href="#'+x.id+'" data-sub="'+x.id+'"><i>'+x.tag+'</i><span>'+x.lab+'</span></a>'});
+    h+='</div></div>';
+  });
+  toc.innerHTML=h;
+  var c='<h3>Contents</h3><div class="ctoc">';
+  secs.forEach(function(s,i){if(s.id==='cover')return;c+='<a href="#'+s.id+'"><b class="n">'+'ABCDEF'[i-1]+'</b><div><strong>'+title(s)+'</strong><span>'+DESC[s.id]+'</span></div></a>'});
+  c+='</div><a class="start" href="#pA">Start reading &rarr;</a>';
+  document.getElementById('coverToc').innerHTML=c;
+  secs.forEach(function(s,i){
+    var d=document.createElement('div');d.className='pn';
+    var p=secs[i-1],n=secs[i+1],t='';
+    if(p)t+='<a class="pv" href="#'+p.id+'"><small>&larr; Previous</small><b>'+title(p)+'</b></a>';
+    if(n)t+='<a class="nx" href="#'+n.id+'"><small>Next &rarr;</small><b>'+title(n)+'</b></a>';
+    else t+='<a class="nx" href="#cover"><small>The end</small><b>Back to the cover</b></a>';
+    d.innerHTML=t;s.appendChild(d);
+  });
+  function cur(){return order.indexOf((location.hash||'#cover').slice(1).split('-')[0])}
+  function spy(){
+    var ch=order[cur()<0?0:cur()],act=null;
+    (subs[ch]||[]).forEach(function(x){if(x.el.getBoundingClientRect().top<140)act=x.id});
+    toc.querySelectorAll('.subs a').forEach(function(a){a.classList.toggle('on',a.dataset.sub===act)});
+  }
+  function show(scrollTo){
+    var id=(location.hash||'#cover').slice(1),ch=id.split('-')[0];
+    if(order.indexOf(ch)<0){ch='cover';id='cover'}
+    secs.forEach(function(s){s.hidden=(s.id!==ch)});
+    toc.querySelectorAll('a.ch').forEach(function(a){a.classList.toggle('cur',a.dataset.ch===ch)});
+    toc.querySelectorAll('.subs').forEach(function(d){d.hidden=(d.parentNode.dataset.g!==ch)});
+    var i=order.indexOf(ch);bar.textContent=ch==='cover'?'Cover':'Part '+'ABCDEF'[i-1]+' of F · '+title(secs[i]);
+    document.body.classList.remove('open');
+    var target=id!==ch?document.getElementById(id):null;
+    if(target)target.scrollIntoView();else if(scrollTo!==false)window.scrollTo(0,0);
+    spy();
+  }
+  var tk=false;addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(function(){tk=false;spy()})}});
+  addEventListener('hashchange',function(){show()});
+  document.getElementById('menuBtn').onclick=function(){document.body.classList.add('open')};
+  document.getElementById('scrim').onclick=function(){document.body.classList.remove('open')};
+  addEventListener('keydown',function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey)return;var t=(e.target.tagName||'').toLowerCase();if(t==='input'||t==='select'||t==='textarea')return;
+    var i=cur();if(e.key==='ArrowRight'&&i<order.length-1)location.hash=order[i+1];if(e.key==='ArrowLeft'&&i>0)location.hash=order[i-1];
+    if(e.key==='Escape')document.body.classList.remove('open');
+  });
+  show(false);
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.cp'); if(!b) return;
+    var el=b.parentNode.querySelector('pre'); var txt=el.innerText;
+    function done(){var o=b.textContent;b.textContent='Copied';b.classList.add('ok');setTimeout(function(){b.textContent=o;b.classList.remove('ok')},1400)}
+    function fallback(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r)}
+    try{navigator.clipboard.writeText(txt).then(done,fallback)}catch(x){fallback()}
+  });
+}
+</script>
+</body></html>
