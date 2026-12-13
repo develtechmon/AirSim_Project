@@ -1,0 +1,11 @@
+date,watch,context,acted,why,roll_pitch_rads,yaw_rads,tilt_deg,height_m,fc_mode,detect_ms,fc_detect_ms,why_not
+2026-12-12T21:52:07,on,flying,True,yaw rate,1.88,8.39,2.0,20.29,POSHOLD,31,40,
+2026-12-12T21:52:19,on,flying,True,roll/pitch rate + tilt,18.93,5.44,68.3,20.29,POSHOLD,31,40,
+2026-12-12T21:52:33,on,flying,True,yaw rate,2.12,12.15,5.9,20.39,POSHOLD,32,40,
+2026-12-12T21:52:46,on,flying,True,roll/pitch rate + yaw rate + tilt,41.29,9.09,134.1,20.41,POSHOLD,47,40,
+2026-12-12T21:59:01,on,flying,False,tilt,1.63,0.05,55.2,0.78,ALT_HOLD,46,40,not armed / not in the air; mode ALT_HOLD (needs POSHOLD / LOITER); height 0.8 m < 8 m; throttle stick not middle (CH3 988)
+2026-12-12T21:59:02,on,flying,False,roll/pitch rate,11.06,0.82,2.7,-0.59,ALT_HOLD,46,40,not armed / not in the air; mode ALT_HOLD (needs POSHOLD / LOITER); height -0.6 m < 8 m; throttle stick not middle (CH3 988)
+2026-12-12T21:59:03,on,flying,False,roll/pitch rate,7.2,0.64,4.1,-0.9,ALT_HOLD,32,40,not armed / not in the air; mode ALT_HOLD (needs POSHOLD / LOITER); height -0.9 m < 8 m; throttle stick not middle (CH3 988)
+2026-12-12T21:59:04,on,flying,False,roll/pitch rate,6.72,0.45,3.9,-0.76,ALT_HOLD,47,40,not armed / not in the air; mode ALT_HOLD (needs POSHOLD / LOITER); height -0.8 m < 8 m; throttle stick not middle (CH3 988)
+2026-12-12T21:59:06,on,flying,False,roll/pitch rate,5.66,0.36,4.3,-0.1,ALT_HOLD,46,40,not armed / not in the air; mode ALT_HOLD (needs POSHOLD / LOITER); height -0.1 m < 8 m; throttle stick not middle (CH3 988)
+2026-12-12T21:59:07,on,flying,False,roll/pitch rate,5.45,0.33,3.9,0.66,POSHOLD,31,40,not armed / not in the air; height 0.7 m < 8 m; throttle stick not middle (CH3 1800)

@@ -1,0 +1,4 @@
+date,watch,context,acted,why,roll_pitch_rads,yaw_rads,tilt_deg,height_m,fc_mode,detect_ms,fc_detect_ms,after_hit_start_ms
+2026-12-13T12:18:20,on,button hit 1 spin hard,False,yaw rate,0.0,6.02,0.0,10.31,GUIDED,61,60,3222
+2026-12-13T12:18:29,on,button hit 2 bird hard,False,roll/pitch rate + tilt,17.94,0.83,65.2,10.34,GUIDED,63,60,109
+2026-12-13T12:18:47,on,button hit 3 flip hard,False,roll/pitch rate,18.22,0.0,35.9,10.35,GUIDED,47,40,93

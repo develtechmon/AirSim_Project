@@ -1,0 +1,12 @@
+time_s,event,channel,value,fc_mode,armed,height_m
+0.00,fc,,,LOITER,0,0.00
+0.21,fc,,,ALT_HOLD,0,0.04
+1.01,fc,,,ALT_HOLD,1,0.01
+8.73,switch,9,1000,ALT_HOLD,1,0.03
+9.01,fc,,,ALT_HOLD,0,0.03
+11.64,switch,7,2000,ALT_HOLD,0,0.00
+12.32,switch,7,1000,ALT_HOLD,0,0.00
+13.01,switch,9,2000,ALT_HOLD,0,0.00
+14.00,fc,,,ALT_HOLD,1,0.01
+26.62,switch,9,1000,ALT_HOLD,1,0.09
+27.01,fc,,,ALT_HOLD,0,0.09

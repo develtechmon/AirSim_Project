@@ -1,0 +1,34 @@
+n,type,level,mode,date,trigger,detect_ms,fc_detect_ms,guided_ms,first_cmd_ms,trig_roll_pitch_rads,trig_yaw_rads,trig_tilt_deg,peak_rate_rads,peak_tilt_deg,height_before_m,lowest_m,height_lost_m,b_handover_s,recovered,recovered_s,rescued,ended,back_mode,drift_m,returned,return_s,back_err_m,volt,planned_turns,turns,impact_s,hit_cut
+1,watch,,ppo-policy,2026-12-13T13:20:34,yaw rate,31,40,31,2,2.04,8.35,2.3,9.44,9.2,20.43,20.43,0.0,0.5,True,0.5,False,recovered,POSHOLD,1.36,True,4.4,0.1,15.3,,,,
+2,watch,,ppo-policy,2026-12-13T13:20:48,roll/pitch rate + tilt,32,40,31,2,19.61,5.14,53.3,21.13,77.2,20.45,20.39,0.06,0.37,True,0.59,False,recovered,POSHOLD,2.59,True,6.1,0.11,15.3,,,,
+3,watch,,ppo-policy,2026-12-13T13:21:03,yaw rate,46,40,32,2,1.9,12.76,4.7,13.29,19.0,20.56,20.56,0.0,0.66,True,0.87,False,recovered,POSHOLD,2.61,True,7.2,0.16,15.3,,,,
+4,watch,,ppo-policy,2026-12-13T13:21:19,roll/pitch rate + yaw rate + tilt,48,40,32,1,55.38,9.18,134.7,60.88,134.7,20.58,20.58,0.0,0.36,True,0.57,False,recovered,POSHOLD,0.64,True,7.6,0.16,15.3,,,,
+5,spin,easy,ppo-policy,2026-12-13T13:24:48,,,,,,,,,5.7,0.1,13.31,13.31,0.0,0.47,True,0.47,False,recovered,POSHOLD,0.21,True,2.0,0.08,15.3,1.41,1.41,2.27,False
+6,flip,medium,ppo-policy,2026-12-13T13:24:57,,,,,,,,,20.17,177.9,13.33,10.03,3.3,0.29,True,0.51,False,recovered,POSHOLD,1.1,True,5.0,0.11,15.3,1.86,1.88,0.75,False
+7,flip,medium,ppo-policy,2026-12-13T13:26:16,,,,,,,,,19.83,171.4,13.15,10.44,2.71,0.08,True,0.36,False,recovered,POSHOLD,0.92,True,4.8,0.11,15.3,2.01,2.04,0.81,False
+8,flip,hard,ppo-policy,2026-12-13T13:26:38,,,,,,,,,19.82,172.3,13.08,8.79,4.29,0.46,True,0.65,False,recovered,POSHOLD,11.94,True,11.8,0.15,15.3,2.71,2.77,1.09,False
+9,flip,easy,ppo-policy,2026-12-13T13:26:58,,,,,,,,,19.92,175.7,13.09,10.56,2.54,0.5,True,0.65,False,recovered,POSHOLD,8.51,True,10.6,0.16,15.3,1.46,1.46,0.59,False
+10,flip,medium,ppo-policy,2026-12-13T13:27:07,,,,,,,,,19.86,178.5,13.11,9.77,3.34,0.47,True,0.64,False,recovered,POSHOLD,1.13,True,4.9,0.12,15.3,1.88,1.9,0.76,False
+11,flip,medium,ppo-policy,2026-12-13T13:27:23,,,,,,,,,19.73,177.9,13.02,9.67,3.34,0.4,True,0.48,False,recovered,POSHOLD,10.83,True,11.5,0.13,15.3,2.2,2.2,0.89,False
+12,flip,medium,ppo-policy,2026-12-13T13:30:19,,,,,,,,,20.23,166.8,13.04,10.29,2.75,0.19,True,0.33,False,recovered,POSHOLD,1.08,True,4.8,0.09,15.3,2.17,2.18,0.87,False
+13,bird,medium,ppo-policy,2026-12-13T13:30:26,,,,,,,,,19.14,159.2,12.96,10.62,2.34,0.34,True,0.6,False,recovered,POSHOLD,2.87,True,5.3,0.08,15.3,1.03,1.05,0.47,False
+14,spin,medium,ppo-policy,2026-12-13T13:30:32,,,,,,,,,5.85,0.7,12.91,12.91,0.0,0.48,True,0.48,False,recovered,POSHOLD,0.61,True,2.0,0.16,15.3,1.81,1.82,2.73,False
+15,flip,medium,ppo-policy,2026-12-13T13:30:40,,,,,,,,,20.3,175.9,12.96,9.22,3.74,0.44,True,0.58,False,recovered,POSHOLD,1.42,True,5.3,0.12,15.3,1.83,1.85,0.73,False
+16,bird,medium,ppo-policy,2026-12-13T13:30:50,,,,,,,,,18.92,157.6,12.87,11.41,1.46,0.65,True,0.88,False,recovered,POSHOLD,4.78,True,6.8,0.15,15.3,1.07,1.07,0.48,False
+17,spin,medium,ppo-policy,2026-12-13T13:30:56,,,,,,,,,5.9,1.1,12.91,12.82,0.09,0.42,True,0.42,False,recovered,POSHOLD,0.44,True,2.0,0.11,15.3,1.87,1.88,2.77,False
+18,flip,medium,ppo-policy,2026-12-13T13:31:04,,,,,,,,,19.49,177.4,12.93,9.57,3.36,0.39,True,0.56,False,recovered,POSHOLD,1.22,True,5.0,0.12,15.3,1.86,1.88,0.75,False
+19,bird,medium,ppo-policy,2026-12-13T13:31:13,,,,,,,,,18.93,158.1,12.84,10.7,2.15,0.28,True,0.44,False,recovered,POSHOLD,2.62,True,5.4,0.07,15.3,0.94,0.95,0.43,False
+20,spin,medium,ppo-policy,2026-12-13T13:31:21,,,,,,,,,5.92,1.2,12.81,12.81,0.0,0.48,True,0.48,False,recovered,POSHOLD,1.18,True,4.2,0.03,15.3,1.86,1.87,2.77,False
+21,flip,medium,ppo-policy,2026-12-13T13:31:29,,,,,,,,,20.35,177.4,12.82,9.08,3.74,0.4,True,0.59,False,recovered,POSHOLD,1.1,True,5.4,0.11,15.3,1.86,1.88,0.74,False
+22,bird,medium,ppo-policy,2026-12-13T13:31:39,,,,,,,,,17.76,151.8,12.74,11.1,1.64,0.4,True,0.48,False,recovered,POSHOLD,4.18,True,7.1,0.13,15.3,0.92,0.97,0.43,False
+23,flip,medium,ppo-policy,2026-12-13T13:31:50,,,,,,,,,20.23,177.7,12.73,10.47,2.26,0.54,True,0.72,False,recovered,POSHOLD,5.57,True,7.9,0.17,15.3,2.16,2.19,0.87,False
+24,bird,medium,ppo-policy,2026-12-13T13:31:58,,,,,,,,,18.17,148.6,12.77,10.64,2.13,0.33,True,0.56,False,recovered,POSHOLD,2.62,True,5.3,0.08,15.3,1.06,1.07,0.47,False
+25,spin,easy,ppo-policy,2026-12-13T13:33:12,,,,,,,,,5.8,0.1,12.73,12.73,0.0,0.43,True,0.43,False,recovered,POSHOLD,0.11,True,2.0,0.07,15.3,1.67,1.67,2.57,False
+26,watch,,ppo-policy,2026-12-13T13:41:50,yaw rate,46,40,31,2,2.58,8.13,4.4,8.89,16.4,20.22,20.22,0.0,0.44,True,0.51,False,recovered,POSHOLD,1.01,True,3.1,0.16,15.3,,,,
+27,watch,,ppo-policy,2026-12-13T13:42:04,roll/pitch rate + yaw rate + tilt,31,40,31,1,21.48,6.12,58.2,22.99,87.1,20.24,20.15,0.09,0.35,True,0.62,False,recovered,POSHOLD,3.28,True,6.4,0.14,15.3,,,,
+28,watch,,ppo-policy,2026-12-13T13:42:17,yaw rate,32,40,31,1,1.85,12.34,5.3,13.68,17.4,20.34,20.33,0.01,0.65,True,0.75,False,recovered,POSHOLD,2.6,True,4.9,0.08,15.3,,,,
+29,watch,,ppo-policy,2026-12-13T13:42:32,roll/pitch rate + yaw rate + tilt,31,40,31,2,51.7,8.52,141.0,63.58,141.0,20.37,20.36,0.0,0.35,True,0.41,False,recovered,POSHOLD,0.55,True,8.0,0.14,15.3,,,,
+30,watch,,ppo-policy,2026-12-13T13:46:55,yaw rate,31,40,31,1,2.97,8.07,5.7,8.82,8.9,20.4,20.4,0.0,0.51,True,0.51,False,recovered,POSHOLD,1.53,True,4.3,0.06,15.3,,,,
+31,watch,,ppo-policy,2026-12-13T13:47:09,roll/pitch rate + tilt,47,40,30,2,21.45,5.89,59.5,23.58,95.3,20.41,20.25,0.16,0.4,True,0.4,False,recovered,POSHOLD,3.01,True,6.4,0.13,15.3,,,,
+32,watch,,ppo-policy,2026-12-13T13:47:22,yaw rate,47,40,31,1,1.55,12.43,4.6,12.95,14.4,20.49,20.47,0.01,0.64,True,0.67,False,recovered,POSHOLD,2.21,True,4.8,0.11,15.3,,,,
+33,watch,,ppo-policy,2026-12-13T13:47:37,roll/pitch rate + yaw rate + tilt,47,40,31,2,56.49,11.9,127.6,60.52,127.6,20.52,20.52,0.0,0.45,True,0.64,False,recovered,POSHOLD,0.8,True,7.8,0.13,15.3,,,,

@@ -1,0 +1,11 @@
+date,watch,context,acted,why,roll_pitch_rads,yaw_rads,tilt_deg,height_m,fc_mode,detect_ms,fc_detect_ms,readings,why_not
+2026-12-13T10:11:38,on,flying,True,yaw rate,2.63,8.07,4.0,20.56,POSHOLD,32,40,,
+2026-12-13T10:11:49,on,flying,True,roll/pitch rate + tilt,21.28,4.98,61.9,20.57,POSHOLD,31,40,,
+2026-12-13T10:12:03,on,flying,True,yaw rate,2.34,12.12,7.1,20.65,POSHOLD,46,40,,
+2026-12-13T10:12:16,on,flying,True,roll/pitch rate + yaw rate + tilt,52.6,17.18,125.4,20.73,POSHOLD,31,40,,
+2026-12-13T10:18:33,on,flying,True,yaw rate,1.5,7.07,6.0,20.25,POSHOLD,46,40,,
+2026-12-13T10:18:56,on,flying,True,roll/pitch rate,5.8,4.57,15.8,20.31,POSHOLD,47,40,,
+2026-12-13T10:19:22,on,short spike,False,roll/pitch rate,8.17,0.22,11.4,20.33,POSHOLD,,,2,only 2 reading(s) over a limit (needs 3 in a row)
+2026-12-13T10:20:01,on,flying,True,roll/pitch rate,10.79,0.07,41.7,20.33,POSHOLD,47,40,,
+2026-12-13T10:23:00,on,flying,True,roll/pitch rate + yaw rate + tilt,17.87,8.36,54.4,20.33,POSHOLD,46,40,,
+2026-12-13T10:25:08,on,flying,True,roll/pitch rate,20.12,0.12,44.3,20.59,POSHOLD,32,40,,
